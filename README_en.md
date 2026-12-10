@@ -32,7 +32,7 @@ For `ve arkcli ...`, `ve` translates the caller metadata. The Agent does not dup
 | `volcengine-core` | Core | `volcengine-billing-and-cost-management`, `volcengine-cli`, `volcengine-troubleshooting`, `volcengine-knowledge-search`, `volcengine-find-skills`, `volcengine-feedback` | Yes |
 | `volcengine-ark` | AI | `volcengine-ark` | No |
 | `volcengine-storage` | Storage | `volcengine-tosutil`, `volcengine-tls`, `volcengine-tls-logcollector` | No |
-| `volcengine-database` | Database | `volcengine-db-supabase`, `volcengine-context-search` | No |
+| `volcengine-database` | Database | `volcengine-rds-mysql`, `volcengine-db-supabase`, `volcengine-context-search` | No |
 | `volcengine-containers-middleware` | Containers and Middleware | `volcengine-vefaas` | No |
 | `volcengine-security` | Security | `volcengine-compliance`, `volcengine-cloud-trail` | No |
 | `volcengine-identity-access-control` | Identity and Access Control | `volcengine-landing-zone` | No |
@@ -61,6 +61,7 @@ are maintained in their plugins; the sync script generates the copies.
 | [`volcengine-tosutil`](./plugins/volcengine-storage/skills/volcengine-tosutil/SKILL.md) | `volcengine-storage` | Manage TOS buckets and objects with the tosutil command-line tool. |
 | [`volcengine-tls`](./plugins/volcengine-storage/skills/volcengine-tls/SKILL.md) | `volcengine-storage` | Operate Volcengine TLS log service with volclog: contract-first discover/describe/exec, log search, analysis, ingest, export, and error recovery. |
 | [`volcengine-tls-logcollector`](./plugins/volcengine-storage/skills/volcengine-tls-logcollector/SKILL.md) | `volcengine-storage` | Design, validate, deploy, and troubleshoot TLS LogCollector collection on Linux hosts or Kubernetes through volclog. |
+| [`volcengine-rds-mysql`](./plugins/volcengine-database/skills/volcengine-rds-mysql/SKILL.md) | `volcengine-database` | Manage tenant RDS MySQL through Toolkit ve with instance and node inventory, endpoint routing, pricing, provisioning, accounts, backup and recovery, parameter prechecks, upgrades, and DBW slow-log, audit-status, SQL-ticket, and database-directory queries. |
 | [`volcengine-db-supabase`](./plugins/volcengine-database/skills/volcengine-db-supabase/SKILL.md) | `volcengine-database` | Manage Volcengine AI-native BaaS Supabase workspaces, SQL, Auth, Realtime, and Edge Functions. |
 | [`volcengine-context-search`](./plugins/volcengine-database/skills/volcengine-context-search/SKILL.md) | `volcengine-database` | Query and manage Context Search scenes, agent conversations, multimodal data, models, and inference services with a dependency-free OpenAPI script. |
 | [`volcengine-vefaas`](./plugins/volcengine-containers-middleware/skills/volcengine-vefaas/SKILL.md) | `volcengine-containers-middleware` | Deploy veFaaS applications and MCP servers, and manage functions, sandboxes, and OpenAPI calls through the vefaas CLI. |

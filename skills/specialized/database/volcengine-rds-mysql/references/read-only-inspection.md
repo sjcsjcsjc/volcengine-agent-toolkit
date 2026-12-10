@@ -1,0 +1,125 @@
+# 只读核验与字段解释
+
+按当前问题读取对应部分。所有命令遵循主 skill 的调用方标识与作用域规则；查询配置、参数预检与准备信息均止于分析。
+
+## 指定实例集合与结果完整性
+
+1. 保留用户指定的实例集合、地域、项目和时间窗。为每个实例记录查询状态，字段均关联到本次返回的同一实例；缺失项留为未知。多个 ID 的精确集合逐个用 `InstanceId` 查询，或完整枚举列表后按 ID 本地过滤；未经 `--help` 确认的复数/批量参数可能被静默忽略并返回未过滤列表。
+2. 完整列表按唯一 ID 计数。兼容数组内容相同时只选一份；有差异时保留并核查，不能相加或静默覆盖。
+3. 汇总成功且完整的子结果。部分失败时给已知小计、未知实例与缺失字段，不报告未经证实的全量合计。
+4. 可靠 `Total` 可用于相同查询范围的数量，但不能替代逐记录的版本、角色、地区等分组。分页过程中集合变化时说明采集范围和不一致。个别接口（如 `DescribeBinlogFiles`）的 `Total` 只是当页条数，续查靠 `Context`，不能当全量总数。
+5. 原值为 `null`、`[]`、缺失、`false`、`0` 时分别保留。成功且 `Total=0` 说明该次目录未返回记录；错误响应没有取得目录。
+6. 按指定 ID 核对单个实例时优先 `DescribeDBInstanceAttribute`，从 `Result.DBInstanceAttribute` 取配置与状态。精确查询的 `InstanceNotFound`（HTTP 404）按请求失败记录并保留错误码。`DescribeDBInstances` 过滤同一 ID 的成功空列表只说明不在该筛选集合，不能替代精确查询的失败结论，也不能把失败项计入成功汇总。
+
+## 实例、数据库节点与代理
+
+- 从属性的实际配置对象读取 `InstanceName`、`DBEngineVersion`、`InstanceType`、`NodeSpec`、`StorageType`、`StorageSpace`、`InstanceStatus`、`DeletionProtection`。用版本/形态/存储字段分组，不从名字推断。旧详情仅用于明确指定或兼容核验的任务，不能要求新任务必查已弃用入口。
+- `LocalSSD` 为本地盘，`CloudESSD_FlexPL` / `CloudESSD_PL0` 为云盘；保留原存储类型。规格按实例实际值比较，不因同组就假定相同。
+- 数据库节点按完整节点集合中的 `(InstanceId, NodeId)` 去重。角色取真实节点记录的 `NodeType`，`Primary` / `Secondary` / `ReadOnly` 分别是主、备、独立只读节点；不用 ID 前缀、终端或代理代替拓扑。
+- 节点数组的返回顺序不稳定，主节点不一定在首位。按 `NodeId` 或 `NodeType` 定位目标节点，不按位置取第一条、最后一条或推断主备顺序。
+- 形态取 `InstanceType`。`DoubleNode` 增加独立只读节点后仍按该字段归类；三节点不必然是 `MultiNode`。
+- 分别对每个实例取完整节点的不同 `ZoneId`；至少两个不同有效值才能确认跨可用区。缺失节点或可用区时标为无法完整判断，不能合并多个实例的可用区后替各自下结论。
+- `NodeNumber` 需与真实节点集合核对，可能是字符串；数据库节点总数不含代理 CPU、读权重条目或地址。
+- 代理状态读 `DescribeDBProxy` 的 `Result.ProxyDetail`，分别取 `DBProxyStatus`、`ProxyResourceInfo.CurrentProxyCpuNum` 与 `Charged`。`MinProxyCpuNum` / `MaxProxyCpuNum` 不是当前 CPU；实例 `Running` 不能替代代理状态，`Charged` 也不代表实际账单金额。
+
+## 默认终端、自定义终端与客户端地址
+
+1. 按同实例返回的 `EndpointId` / `EndpointName` 精确查找目标，不能按名称中的 proxy、direct 或 load 推断设置。
+2. 默认终端优先核对 `ConnectionInfoTags` 中的 `Default` 及终端类型。名字为空或 ID 后缀仅是线索；没有明确标记时核对详情/契约，不选择第一个自定义终端。
+3. 逐项报告 `ConnectionMode`、`ReadWriteMode`、`EnableReadWriteSplitting`。代理开通不表示默认终端经过代理；`Proxy` 不自动表示读写分离开启。
+4. 终端数按唯一 `EndpointId`，地址数在每个终端内统计。`Address` / `Addresses` 内容相同时只计一次；核对网络类型、域名/IP、端口及所属终端后去重。
+5. 客户端连接取该终端地址记录中的 `Domain`、`IPAddress` 和 `Port`；`EndpointProxyPort` 是代理端口，不能替代客户端端口。不拼接域名，不默认固定端口，也不用 `{ID}` 之类占位符或模板代替实际取值。
+6. 网络信息取该地址/所属实例实际返回的 `NetworkType`、`VpcId`、`SubnetId` 等字段，并注明来源；地址记录通常只含 `SubnetId`，`VpcId` 需从实例详情读取。只有完整地址集合无 `Public` 才能说未配置公网终端地址；配置核验不等于真实连通或认证成功。
+7. 高级配置按字段分别报告 `AutoAddNewNodes`、`ConnectionPoolType`、`MultiStatementsMode`、`OverloadProtection`、`ImplicitTransSplit`、`ExplicitTransSplit`、`EnableConnectionPersistent`，按需补充 `IdleConnectionReclaim`。保留枚举与布尔类型，不将未返回补成默认值。
+
+## 读路由、权重与复制延迟
+
+- 完整保留 `ReadOnlyNodeWeight` 的每个条目及 `Weight`。它是读路由配置；其中的 `NodeType` 表示路由角色，不是数据库拓扑角色。
+- 将非空 `NodeId` 与同实例当轮真实节点关联。匹配到 `Secondary` 才能称备节点读路由，匹配到真实 `ReadOnly` 才能称独立只读节点；无法匹配时说明缺口。
+- 空 `Primary` 条目或同一节点的多个路由角色不增加数据库节点数。不要用权重列表长度统计节点。
+- `Primary` 的 `Weight=0` 表示读权重为零，不表示写权重为零。`ReadWriteMode=ReadWrite` 支持写请求路由到主节点；`ReadOnly` 不支持写请求。账号权限与连接实测仍分别验证。
+- `EnableReadWriteSplitting`、路由目标与权重分别核查。开关开启但只含主节点，不能断言读流量已分散到备节点；配置了路由也不证明当轮实际流量。
+- 保留 `ReadOnlyNodeDistributionType`；`RoundRobinAuto` 为自动分配权重的轮询，`LoadSchedule` 为负载调度。字段未返回时不要补 `Default`。
+- 读取每个实际 `Secondary` 节点的复制状态字段（如 `SlaveIORunning`、`SlaveSQLRunning`）与 `SyncDelay`；节点接口未返回复制状态时标为未知，不能补为正常或只凭 `SyncDelay` 推断复制线程状态。
+- `SyncDelay` 为毫秒，所属实例目标终端的 `ReadOnlyNodeMaxDelayTime` 为秒。先统一单位，再判断是否严格大于有效阈值；等于不算超过，`-1` 表示不启用该阈值，不作有限阈值比较。
+- 记录本轮采样/查询时间。未查全节点不能断言无超阈值节点；一次正常不能保证以后无延迟，也不能承诺节点一定不会被摘除。
+
+## 管理目录与关联白名单
+
+- RDS `DescribeDatabases` / `DescribeDBAccounts` 返回的是 RDS 管理目录，不是所有 MySQL 系统库、系统账号的全集。分别按完整成功结果计数。
+- 用户要求 `Total`、`Databases`、`DatabasesInfo` 原值时逐项报告，即使一个为 `null`、另一个为 `[]`。不要将 `null` 判为调用失败，也不要将失败补为零。
+- DBW 目录通过数据库连接查询，与 RDS 管理目录具有不同前提与口径。要求比较时逐实例分别执行两种接口，成功、失败及记录数独立报告。
+- 白名单须限定目标 `InstanceId`、业务 `RegionId` 与项目；读取实际规则再核查 IP/CIDR、`0.0.0.0/0` 和来源匹配。
+- 可用 `DescribeAllowListDetail` 的 `AssociatedInstances` 反查白名单绑定实例，作为实例关联查询的交叉核对；对已知绑定实例做对照查询可验证 `InstanceId` 过滤确实生效。
+- 逐实例关联条数之和与按 `AllowListId` 去重的唯一列表数分别给出。共享白名单关联多个实例时，每个实例的关联均应计入。
+- 没有关联允许规则时，只能说来源没有匹配到已返回规则；规则未取得或查询失败时无法判断。规则匹配不等于网络可达或数据库登录成功。
+
+## 参数值、合法性预检与单位
+
+1. 对每个目标实例/节点读取 `ParameterValue`、`CheckingCode`、`ForceRestart`，按需保留 `ParameterDefaultValue` / `ParameterDescription`。默认值不替代当前值，主备值不替代独立只读节点值。`Expression` 是表达式元数据，不是当前运行值；保留原值，不执行或自行计算来覆盖 `ParameterValue`。
+2. 根据当轮 `CheckingCode` 的范围、枚举或明确约束分别判断每个候选值。保留小数精度，不能用 MySQL 通用范围代替云服务限制。混合约束如 `[0|100-200000]` 表示离散值 0 或区间 100～200000，不能误读成连续的 0～200000；约束格式无法确定时继续查契约或标明不能判定。
+3. “预检，暂不修改”仅查询元数据并比较。范围内/枚举内合法不表示服务端所有校验通过、已提交或已生效，不调用 `ModifyDBInstanceParameters`、重启或不存在的通用 dry-run。
+4. `ForceRestart` 是变更的重启需求标记，不是重启历史；未返回不能补 `false`。
+5. 指定 `NodeId` 时，参数响应的 `Result.InstanceId` 实测可能返回该节点 ID。用请求的 `(InstanceId, NodeId)` 及同实例节点清单核验归属，分别保留请求实例和返回标识；不能仅因返回值不等于根实例 ID 就判定查询了错误实例，也不能放过与请求节点及实例均无关联的标识。
+
+| 参数 | 单位与解释边界 |
+| --- | --- |
+| `slow_query_log` | 日志开关；开启不证明存在慢 SQL，空慢日志也不能证明开关关闭 |
+| `long_query_time` | 秒；合法范围取当轮 `CheckingCode`，不按毫秒解释 |
+| `max_connections` | 同时客户端连接数上限；不表示当前实际连接数或保证稳定承载这么多活跃连接 |
+| `innodb_buffer_pool_size` | 字节；MiB = 字节 / 1048576，是配置大小而非内存使用率 |
+| `character_set_server` | 服务器默认字符集；保留 `utf8` / `utf8mb3` / `utf8mb4` 原值，不替换命名，不推断已有库表字符集 |
+| `lower_case_table_names` | 当前实例参数与重启标记分别读取，不能仅凭版本猜值 |
+
+改变服务器默认字符集不会自动转换已有库表的数据和字符集；已有对象须独立检查及转换，查询/预检不授权这类变更。
+
+## 备份候选、状态与策略
+
+- 备份总数按完整集合中的 `(InstanceId, BackupId)` 去重，兼容 `Backups` / `BackupsInfo` 不相加；按实际 `BackupRegion`、`BackupType`、`CreateType` 分组。
+- 找最新成功全量备份时，先限定目标实例和用户地域，筛选 `BackupStatus=Success`、`BackupType=Full`，再比较 `BackupEndTime`。接口默认按开始时间排序，不能直接取第一条；并列最新可一起报告。
+- `DescribeBackups` 的地域筛选需核对记录的 `BackupRegion`，不能只凭请求地域认为全部是本地备份。分页或排序不能排除更晚候选时继续读取。
+- 所有输出字段来自同一选中记录。`BackupFileSize` 为 Byte；`BackupMethod`、`BackupStatus`、`DownloadStatus` 和 `IsEncrypted` 分开读取。快照大小零不证明内容为空，`NotDownload` 不代表备份失败。
+- 指定 `BackupId` 时精确查询，不以最新备份替代。记录存在才报告 `CanDelete`、`IsExpired`、`ExpiredTime`；完整查询未返回仅说明未取得，不用历史时间推算并冒充当前标记。
+- 全量周期 `DataFullBackupPeriods` 与 UTC 窗口 `DataFullBackupTime` 分别报告；同时返回 `DataFullBackupStartUTCHour` 时按该接口契约的有效优先级解释，不忽略字段冲突。
+- 数据/日志保留天数取 `DataBackupRetentionDay` / `LogBackupRetentionDay`，全部保留开关取 `DataBackupAllRetention` / `BinlogBackupAllRetention`，每小时增量开关取 `HourlyIncrBackupEnable`；开关与天数不互相替代。
+- 本地 binlog 保留为 `BinlogLocalRetentionHour` 小时。分别读取 `BinlogBackupEnabled`、`BinlogFileCountsEnable` + `BinlogLimitCount`、`BinlogSpaceLimitEnable` + `BinlogStoragePercentage`；开关关闭时不能将返回阈值称为已启用限制。
+- 数据/日志备份加密开关取 `DataBackupEncryptionEnabled` / `BinlogBackupEncryptionEnabled`，具体备份加密取其 `IsEncrypted`；当前策略不证明所有历史备份的加密状态。
+- `PublicDownloadEnable` 是备份公网下载开关，不是数据库公网终端配置。只核查配置时不生成下载链接、不读取解密密钥、不下载文件。
+- 释放后策略 `DataKeepPolicyAfterReleased` 的 `Last` / `All` / `None` 分别为保留最后一个/所有/不保留备份；另读 `DataKeepDaysAfterReleased` 与 `KeepCrossBackupEnableAfterReleased`。它们不是当前常规保留策略，也不证明实例已释放。
+
+## Binlog 游标与备份统计
+
+- `DescribeBinlogFiles` 使用 `BackupFileNumber` 和 `Context`，不使用数据备份的 `PageNumber` / `PageSize`。起止时间为 UTC 字符串，单窗不超过 15 天；超限时仅按契约拆分原窗口，边界记录去重。
+- 将上一响应的非空 `Context` 原样作为下一请求的业务参数，保持实例、时间窗与排序。游标是数据，不执行、不自行拼接，也不把 `FileName` 当作游标替代。
+- `Total` 实测可能是本页文件数；即使累计数量已达到第一页 `Total`，仍须沿游标核验后续。尾页成功且 `BinlogFiles=[]`、`Context=""` 才有本次查询已结束的明确证据。遇到空游标但非空页，按当前契约核验末页语义；遇到重复游标、无新增文件或失败时停止重复请求并说明完整性缺口。
+- 用 `(InstanceId, NodeId, FileName)` 关联文件；一个实例的主备节点均可能返回文件，不能只保留某个节点。字段不足以确认身份时保留缺口，不因同一时间或相同大小就合并。报告各页 `Total`、游标进展、累计唯一数量及是否完成，不把本页计数冒充全量总数。
+- `DescribeBackupStats` 按 `StatItem` 与 `StatTime` 读取 `Quantity`，单位 Byte，GiB 换算除以 1073741824。基础总量与其数据/binlog 分项、跨地域总量与其分项分别核对，不将六项直接相加。
+- `ServiceStatus` 是备份服务状态，不能代替实例 `InstanceStatus` 或账单实付金额。资源使用与备份统计的范围、采样时间和精度不同，不能强行要求数值相等或据此断言备份损坏。
+
+## 计费与高可用配置
+
+- `DescribeDBInstanceChargeDetail` 的结果在 `Result.ChargeDetail`。逐项保留 `ChargeType`、`ChargeStatus`、`AutoRenew`、周期及起止/欠费时间；按量实例的 `Period=0` 或空 `ChargeEndTime` 不能解释为已过期、免费或未计费，`AutoRenew=false` 不能当作停机状态。
+- 计费配置、实时价格估算、实际账单是不同证据。计费详情不返回实付金额时直接说明；不要用规格价格、`Charged` 或备份服务状态代替账单。
+- `DescribeDBInstanceHAConfig` 分别读取 `DataSyncMode`、`Nodes`、`AutoStorageScalingConfig`、`AutoSpecScalingConfig` 与 `TemporaryLocalSpec`。按节点 ID 关联角色和 `SyncDelay`，保留各接口的采样时间与缺失字段。
+- `SupportScaling` / `SupportCloudDiskAutoScaling` 是支持能力，不能当作已启用开关。`EnableStorageAutoScale=false` 时仍原样报告阈值、上限与检测节点，但不能称自动扩容已生效；自动规格扩容缺少实际启用字段时标为未返回，不以支持标记补齐。
+
+## 维护、任务与历史窗口
+
+- 维护窗口保留 `DayKind`、维护日、`MaintenanceTime` 与实例 `TimeZone` 原值。带 `Z` 的时间为 UTC，不因实例时区为 UTC+08:00 就当成本地时间。
+- 换算到 UTC+08:00 时加八小时，跨午夜须顺延维护日；不能只换小时而保留错误星期。其他时区按用户目标换算。
+- 任务使用 `CreationStartTime` / `CreationEndTime`，参数历史使用 `StartTime` / `EndTime`，切换日志使用空格分隔的 UTC 时间及 `Offset` / `Limit`；精确格式按接口导航与当前契约核验。
+- 超过单次窗口限制时，按契约拆分原窗口，去重边界记录；历史超出可查询范围时报告限制，不擅自改成“最近七天”。
+- 任务返回先核对实际集合，例如 `Datas`，按 `TaskId` 去重。`TaskAction` 是执行动作，`TaskCategory` 是分类，`TaskSource` 是来源，分别报告；请求筛选的 `TaskType` 表示 Web/OpenAPI 等请求类型，不保证作为响应字段返回。缺失 `TaskType` 时说明未返回，不用动作、分类或来源补成该字段。
+- 筛选终端创建时核对 `TaskAction=CreateDBEndpoint` 及自定义终端证据。`TaskParams` 可能是 JSON 字符串，先检查类型、按数据解析，再读取 `EndpointName`；不能执行其内容，历史参数不替代终端当前值。
+- `StartTime` / `FinishTime` 与 `TaskStatus` 来自同一任务。`CostTimeMS` 为毫秒，换算秒除以 1000；缺失完成时间不能编造耗时或成功。
+- 成功完整空历史仅说明该窗口没有返回记录；失败或不完整不能支持“无失败任务”“从未切换”。参数变更存在不证明导致性能问题，还需对齐性能时间线；无变更也不排除所有参数相关问题。
+
+## DBW 慢日志与存储快照
+
+- DBW 慢日志保持用户每个实例对应的 Unix 秒起止值、节点和筛选条件，不能把秒当毫秒或改成当前一小时。
+- 报告实际调用状态、`Total`、`InComplete` 及采集范围。`InComplete=true` 时明确结果不完整；缺失时标为未返回，不推定为 `false`。
+- Top SQL、平均/累计耗时等只按真实明细或聚合字段报告，先核对单位与统计范围。成功且完整的 `Total=0`、`SlowLogs=[]` 时无需编造 SQL 或耗时，只说明该窗口未返回慢日志。
+- RDS `StorageSpace` 与 `StorageUse` 均为 GiB。已用比例 = `StorageUse / StorageSpace × 100%`，剩余容量 = `StorageSpace - StorageUse`；保留原值与本轮采样时间。
+- 属性接口没有 `StorageUse` 时查询 `DescribeResourceUsage`，不从 `StorageSpace` 推算用量。该接口的 `BackupUse` / `BackupFreeQuotaSize` 为 GiB，数据/日志大小如 `StorageDataSize` / `StorageLogSize`、`BackupDataSize` / `BackupLogSize` 为 Byte；先按字段契约换算，再比较，不能把总量与组成项重复累计。
+- 分母零、缺失或非法时不计算比例；返回值不一致时说明并核查，不能把 `StorageUse` 当百分比或自动修正异常值。
+- 单点容量不能确定增长速率或磁盘满日期。只有实际趋势证据才能按采样跨度、增长率和假设估算，不能由快照给出确定的扩容值。

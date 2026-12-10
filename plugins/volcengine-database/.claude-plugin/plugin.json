@@ -1,6 +1,6 @@
 {
   "name": "volcengine-database",
-  "description": "Build and operate database-backed applications on Volcengine managed database platforms, and query and manage Context Search scenes, data, and agents through the production OpenAPI.",
+  "description": "Manage tenant RDS MySQL resources through Toolkit, build applications on Volcengine managed database platforms, and query and manage Context Search scenes, data, and agents.",
   "version": "1.9.0",
   "author": {
     "name": "Volcengine Team"
@@ -13,10 +13,14 @@
     "cloud",
     "数据库",
     "database",
+    "mysql",
+    "rds",
+    "rdsmysqlv2",
     "postgresql",
     "supabase",
     "aidap",
     "baas",
+    "volcengine-rds-mysql",
     "volcengine-db-supabase",
     "volcengine-context-search"
   ],

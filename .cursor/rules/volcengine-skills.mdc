@@ -24,6 +24,7 @@ Optional catalogued skills:
 - `volcengine-tosutil` — `volcengine-storage`; Manage TOS buckets and objects with the tosutil command-line tool.
 - `volcengine-tls` — `volcengine-storage`; Operate Volcengine TLS log service with volclog: contract-first discover/describe/exec, log search, analysis, ingest, export, and error recovery.
 - `volcengine-tls-logcollector` — `volcengine-storage`; Design, validate, deploy, and troubleshoot TLS LogCollector collection on Linux hosts or Kubernetes through volclog.
+- `volcengine-rds-mysql` — `volcengine-database`; Manage tenant RDS MySQL through Toolkit ve with instance and node inventory, endpoint routing, pricing, provisioning, accounts, backup and recovery, parameter prechecks, upgrades, and DBW slow-log, audit-status, SQL-ticket, and database-directory queries.
 - `volcengine-db-supabase` — `volcengine-database`; Manage Volcengine AI-native BaaS Supabase workspaces, SQL, Auth, Realtime, and Edge Functions.
 - `volcengine-context-search` — `volcengine-database`; Query and manage Context Search scenes, agent conversations, multimodal data, models, and inference services with a dependency-free OpenAPI script.
 - `volcengine-vefaas` — `volcengine-containers-middleware`; Deploy veFaaS applications and MCP servers, and manage functions, sandboxes, and OpenAPI calls through the vefaas CLI.

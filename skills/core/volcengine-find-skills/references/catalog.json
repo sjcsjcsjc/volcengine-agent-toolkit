@@ -199,11 +199,18 @@
       "domain": "数据库",
       "domain_en": "Database",
       "default": false,
-      "description": "Build and operate database-backed applications on Volcengine managed database platforms, and query and manage Context Search scenes, data, and agents through the production OpenAPI.",
-      "short_description": "Operate Volcengine databases and Context Search",
-      "keywords": ["数据库", "database", "postgresql", "supabase", "aidap", "baas"],
-      "default_prompts": ["Create and configure a Volcengine Supabase workspace."],
+      "description": "Manage tenant RDS MySQL resources through Toolkit, build applications on Volcengine managed database platforms, and query and manage Context Search scenes, data, and agents.",
+      "short_description": "Manage RDS MySQL, Supabase, and Context Search",
+      "keywords": ["数据库", "database", "mysql", "rds", "rdsmysqlv2", "postgresql", "supabase", "aidap", "baas"],
+      "default_prompts": ["Manage my RDS MySQL instances and diagnose connection issues through Toolkit.", "Create and configure a Volcengine Supabase workspace."],
       "skills": [
+        {
+          "name": "volcengine-rds-mysql",
+          "path": "plugins/volcengine-database/skills/volcengine-rds-mysql",
+          "summary": "Manage tenant RDS MySQL through Toolkit ve with instance and node inventory, endpoint routing, pricing, provisioning, accounts, backup and recovery, parameter prechecks, upgrades, and DBW slow-log, audit-status, SQL-ticket, and database-directory queries.",
+          "summary_zh": "通过 Toolkit ve 管理租户 RDS MySQL，核验实例节点、终端读路由、连接白名单，完成选型变配、账号授权、备份恢复、参数预检升级及 DBW 慢日志、审计状态、SQL 工单与目录查询。",
+          "keywords": ["rds", "mysql", "rdsmysqlv2", "RDS MySQL", "云数据库 MySQL", "租户", "实例", "节点", "终端", "读权重", "盘点", "选型", "价格", "变配", "连接", "白名单", "数据库账号", "授权", "备份", "恢复", "PITR", "参数", "预检", "升级", "蓝绿部署", "慢查询", "复制延迟", "dbw", "数据库工作台", "审计", "审计日志", "工单", "audit", "ticket", "目录", "connection", "allowlist", "backup", "restore", "troubleshooting"]
+        },
         {
           "name": "volcengine-db-supabase",
           "path": "plugins/volcengine-database/skills/volcengine-db-supabase",

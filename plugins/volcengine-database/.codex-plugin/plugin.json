@@ -1,7 +1,7 @@
 {
   "name": "volcengine-database",
   "version": "1.9.0",
-  "description": "Build and operate database-backed applications on Volcengine managed database platforms, and query and manage Context Search scenes, data, and agents through the production OpenAPI.",
+  "description": "Manage tenant RDS MySQL resources through Toolkit, build applications on Volcengine managed database platforms, and query and manage Context Search scenes, data, and agents.",
   "author": {
     "name": "Volcengine Team",
     "email": "volcengine@bytedance.com",
@@ -15,18 +15,22 @@
     "cloud",
     "数据库",
     "database",
+    "mysql",
+    "rds",
+    "rdsmysqlv2",
     "postgresql",
     "supabase",
     "aidap",
     "baas",
+    "volcengine-rds-mysql",
     "volcengine-db-supabase",
     "volcengine-context-search"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Volcengine Database",
-    "shortDescription": "Operate Volcengine databases and Context Search",
-    "longDescription": "Build and operate database-backed applications on Volcengine managed database platforms, and query and manage Context Search scenes, data, and agents through the production OpenAPI.",
+    "shortDescription": "Manage RDS MySQL, Supabase, and Context Search",
+    "longDescription": "Manage tenant RDS MySQL resources through Toolkit, build applications on Volcengine managed database platforms, and query and manage Context Search scenes, data, and agents.",
     "developerName": "Volcengine Team",
     "category": "Cloud",
     "capabilities": [
@@ -35,6 +39,7 @@
       "Write"
     ],
     "defaultPrompt": [
+      "Manage my RDS MySQL instances and diagnose connection issues through Toolkit.",
       "Create and configure a Volcengine Supabase workspace."
     ],
     "websiteURL": "https://github.com/volcengine/volcengine-agent-toolkit",
