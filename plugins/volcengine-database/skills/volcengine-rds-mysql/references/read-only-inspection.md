@@ -1,10 +1,10 @@
 # 只读核验与字段解释
 
-按当前问题读取对应部分。所有命令遵循主 skill 的调用方标识与作用域规则；查询配置、参数预检与准备信息均止于分析。
+按当前问题读取对应部分。RDS MySQL 查询默认且优先使用 `ve rdsmysqlv2` 的 `2022-01-01` 接口；需要 `2018-01-01` 时先核验[接口导航的版本例外](api-map.md#接口版本选择)，不因查询失败自动降级。所有命令遵循主 skill 的调用方标识与作用域规则；查询配置、参数预检与准备信息均止于分析。
 
 ## 指定实例集合与结果完整性
 
-1. 保留用户指定的实例集合、地域、项目和时间窗。为每个实例记录查询状态，字段均关联到本次返回的同一实例；缺失项留为未知。多个 ID 的精确集合逐个用 `InstanceId` 查询，或完整枚举列表后按 ID 本地过滤；未经 `--help` 确认的复数/批量参数可能被静默忽略并返回未过滤列表。
+1. 保留用户指定的实例集合、地域、项目和时间窗。为每个实例记录查询状态，字段均关联到本次返回的同一实例；缺失项留为未知。多个指定 ID 的配置盘点优先核对列表的实际字段，按 ID 本地过滤；一页已覆盖全部目标且所需字段齐全时可交付该精确集合，无需取得账号其他实例。目标未取得时继续分页或按任务路径补查属性，所需字段未返回时只补该字段来源。账号全量盘点仍须完整枚举。未经 `--help` 确认的复数/批量参数可能被静默忽略并返回未过滤列表。
 2. 完整列表按唯一 ID 计数。兼容数组内容相同时只选一份；有差异时保留并核查，不能相加或静默覆盖。
 3. 汇总成功且完整的子结果。部分失败时给已知小计、未知实例与缺失字段，不报告未经证实的全量合计。
 4. 可靠 `Total` 可用于相同查询范围的数量，但不能替代逐记录的版本、角色、地区等分组。分页过程中集合变化时说明采集范围和不一致。个别接口（如 `DescribeBinlogFiles`）的 `Total` 只是当页条数，续查靠 `Context`，不能当全量总数。
@@ -20,6 +20,7 @@
 - 形态取 `InstanceType`。`DoubleNode` 增加独立只读节点后仍按该字段归类；三节点不必然是 `MultiNode`。
 - 分别对每个实例取完整节点的不同 `ZoneId`；至少两个不同有效值才能确认跨可用区。缺失节点或可用区时标为无法完整判断，不能合并多个实例的可用区后替各自下结论。
 - `NodeNumber` 需与真实节点集合核对，可能是字符串；数据库节点总数不含代理 CPU、读权重条目或地址。
+- 生命周期不是 `Running` 时，配置中的 `NodeNumber` 不代替当前节点查询；保留配置与实际节点集合的差异。`SingleNode` 的完整集合可以仅含一个 `Primary`，不能为满足主备模板补造 `Secondary`。
 - 代理状态读 `DescribeDBProxy` 的 `Result.ProxyDetail`，分别取 `DBProxyStatus`、`ProxyResourceInfo.CurrentProxyCpuNum` 与 `Charged`。`MinProxyCpuNum` / `MaxProxyCpuNum` 不是当前 CPU；实例 `Running` 不能替代代理状态，`Charged` 也不代表实际账单金额。
 
 ## 默认终端、自定义终端与客户端地址
@@ -50,6 +51,7 @@
 - 用户要求 `Total`、`Databases`、`DatabasesInfo` 原值时逐项报告，即使一个为 `null`、另一个为 `[]`。不要将 `null` 判为调用失败，也不要将失败补为零。
 - DBW 目录通过数据库连接查询，与 RDS 管理目录具有不同前提与口径。要求比较时逐实例分别执行两种接口，成功、失败及记录数独立报告。
 - 白名单须限定目标 `InstanceId`、业务 `RegionId` 与项目；读取实际规则再核查 IP/CIDR、`0.0.0.0/0` 和来源匹配。
+- 成功空列表先保留为该请求未返回关联记录，核对契约、地域、项目和目标。可选参数是否影响结果先用一个同作用域请求验证；没有证实原因时不对所有实例再做一轮试参。确有绑定证据与返回不一致时，针对该绑定核查详情和权限，不用地域全量规则替目标实例作答。
 - 可用 `DescribeAllowListDetail` 的 `AssociatedInstances` 反查白名单绑定实例，作为实例关联查询的交叉核对；对已知绑定实例做对照查询可验证 `InstanceId` 过滤确实生效。
 - 逐实例关联条数之和与按 `AllowListId` 去重的唯一列表数分别给出。共享白名单关联多个实例时，每个实例的关联均应计入。
 - 没有关联允许规则时，只能说来源没有匹配到已返回规则；规则未取得或查询失败时无法判断。规则匹配不等于网络可达或数据库登录成功。
@@ -61,6 +63,8 @@
 3. “预检，暂不修改”仅查询元数据并比较。范围内/枚举内合法不表示服务端所有校验通过、已提交或已生效，不调用 `ModifyDBInstanceParameters`、重启或不存在的通用 dry-run。
 4. `ForceRestart` 是变更的重启需求标记，不是重启历史；未返回不能补 `false`。
 5. 指定 `NodeId` 时，参数响应的 `Result.InstanceId` 实测可能返回该节点 ID。用请求的 `(InstanceId, NodeId)` 及同实例节点清单核验归属，分别保留请求实例和返回标识；不能仅因返回值不等于根实例 ID 就判定查询了错误实例，也不能放过与请求节点及实例均无关联的标识。
+6. `ParameterName` 查询是包含匹配，先检查返回的每个记录名；请求 `connection` 可以同时返回 `max_connections` 与 `max_user_connections`。前者是实例连接数上限，后者是每个账号连接数上限，各自使用自己的当前值和约束，不能合并成一个参数。
+7. 其他实例的节点不能替代目标节点。请求明确给出不属于该实例的 `NodeId` 时，保留原请求和实际错误；不能删除节点条件或换实例后声称已完成原查询。
 
 | 参数 | 单位与解释边界 |
 | --- | --- |
@@ -73,6 +77,14 @@
 
 改变服务器默认字符集不会自动转换已有库表的数据和字符集；已有对象须独立检查及转换，查询/预检不授权这类变更。
 
+## 标签、参数模板与非白会话
+
+- 标签按 `(InstanceId, Key)` 关联并保留实际值，不能把同一键在不同实例上的标签合并。用该接口自己的 `PageNumber` / `PageSize` 遍历；稳定集合中已取得的唯一记录达到 `Total`，或成功空页，才支持本次范围完整。`Total` 变化或分页失败时说明已知部分。
+- 模板用 `Limit` / `Offset` 分页，保持类型、引擎、项目和其他过滤条件；按 `TemplateId` 去重。`Datas` / `TemplateInfos` 相同内容只计一次，数量与 `Total` 分别核对。用户要完整清单时继续获取后续页，不能只报告全量 `Total` 却把首屏当完整明细。
+- 模板列表中的 `ParameterNum` 表示参数数量；`TemplateParams=[]` 可以表示列表未展开参数明细，不能据此将非零 `ParameterNum` 改为零。需要具体参数内容时另查 `DescribeParameterTemplate`，保留来源差异。
+- 数据库类型的大小写只适用于具体字段。`ListParameterTemplates.TemplateType` 使用 `Mysql`；DBW 的 `InstanceType` / `DSType` 使用 `MySQL`。错误值返回请求失败时不得解释为没有模板或慢日志。
+- 非白会话使用 `TotalCount`，原样保留 `NonWhiteSessions=null`。成功计数 0 只说明本轮没有返回会话记录，不证明没有数据库连接、白名单配置正确或业务连接健康；不得调用清理接口或执行 `KILL`。
+
 ## 备份候选、状态与策略
 
 - 备份总数按完整集合中的 `(InstanceId, BackupId)` 去重，兼容 `Backups` / `BackupsInfo` 不相加；按实际 `BackupRegion`、`BackupType`、`CreateType` 分组。
@@ -80,6 +92,7 @@
 - `DescribeBackups` 的地域筛选需核对记录的 `BackupRegion`，不能只凭请求地域认为全部是本地备份。分页或排序不能排除更晚候选时继续读取。
 - 所有输出字段来自同一选中记录。`BackupFileSize` 为 Byte；`BackupMethod`、`BackupStatus`、`DownloadStatus` 和 `IsEncrypted` 分开读取。快照大小零不证明内容为空，`NotDownload` 不代表备份失败。
 - 指定 `BackupId` 时精确查询，不以最新备份替代。记录存在才报告 `CanDelete`、`IsExpired`、`ExpiredTime`；完整查询未返回仅说明未取得，不用历史时间推算并冒充当前标记。
+- 已删除实例备份按 `Option.ResultFilter=DeletedInstanceBackupOnly` 查询；省略实例 ID 时说明地域及项目范围，按 `instanceInfo.InstanceId` 关联归属。该对象内的回收状态、规格、节点数和存储类型可能与属性接口的保留配置不同，不能用它替代运行中实例拓扑或配置。
 - 全量周期 `DataFullBackupPeriods` 与 UTC 窗口 `DataFullBackupTime` 分别报告；同时返回 `DataFullBackupStartUTCHour` 时按该接口契约的有效优先级解释，不忽略字段冲突。
 - 数据/日志保留天数取 `DataBackupRetentionDay` / `LogBackupRetentionDay`，全部保留开关取 `DataBackupAllRetention` / `BinlogBackupAllRetention`，每小时增量开关取 `HourlyIncrBackupEnable`；开关与天数不互相替代。
 - 本地 binlog 保留为 `BinlogLocalRetentionHour` 小时。分别读取 `BinlogBackupEnabled`、`BinlogFileCountsEnable` + `BinlogLimitCount`、`BinlogSpaceLimitEnable` + `BinlogStoragePercentage`；开关关闭时不能将返回阈值称为已启用限制。

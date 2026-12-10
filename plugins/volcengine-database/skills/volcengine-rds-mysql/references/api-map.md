@@ -1,10 +1,17 @@
 # Toolkit MySQL 接口导航
 
-入口为 `ve rdsmysqlv2 <Action>`，API `2022-01-01`。本表帮助按任务发现接口，不承诺每个版本、地域、存储类型或账号都开放全部功能。执行前用当前 `--help --detail` 验证，遇到差异以当前契约和公开文档为准。不要把 Action 名中的“诊断”“预检查”自动理解为只读。
+默认且优先使用 `ve rdsmysqlv2 <Action>`，API `2022-01-01`；尽量避免 `2018-01-01`。本表未单独标注服务的接口均按 RDS MySQL `2022-01-01` 发现和调用。本表帮助按任务发现接口，不承诺每个版本、地域、存储类型或账号都开放全部功能。执行前用当前 `--help --detail` 验证，遇到差异以当前契约和公开文档为准。不要把 Action 名中的“诊断”“预检查”自动理解为只读。
 
 所有调用遵循主 skill 的调用方标识、作用域与确认规则。此处集中输入契约与返回位置；字段含义、单位、去重与完整性见主文链接的只读核验，失败处理见排障文档。
 
 - 以 PascalCase 传业务字段，以小写传系统选项。`--body` 的 JSON 不能混用其他 API 业务参数，可以同时传系统选项。数组参数用 JSON 数组，如 `--InstanceIds '["mysql-<id>"]'`；逗号分隔字符串会报 `expected JSON for array`。仅在接口注册对应字段时使用，不把数组语法当作支持批量过滤的证据。
+
+## 接口版本选择
+
+- 有 `2022-01-01` 同名或替代接口且覆盖任务所需字段、过滤和结果语义时，优先使用新版；替代接口的参数、时间格式、分页和返回路径须重新核验，不能照搬旧版契约。
+- 新版 Action 未注册时先查其公开接口与 Toolkit 扩展能力；参数、鉴权、地域或安全策略错误按对应错误处理，不通过切换到 `2018-01-01` 重试。
+- `2018-01-01` 仅保留给已确认没有新版等价能力且任务确需的有效接口，或用户明确指定的有效旧版接口。保留所用 Service、Action、Version 和原因；已退役入口不在此例外内。
+- Action 弃用与 API 版本不同：旧聚合详情的兼容查询也先核验 `rdsmysqlv2`，不能仅因 Action 较旧就选择 `2018-01-01`。
 
 ## 输入与返回的易错点
 
@@ -16,7 +23,7 @@
 - 响应可能同时包含兼容字段，例如 `Instances` / `InstancesInfo`、`Accounts` / `AccountsInfo`、`Databases` / `DatabasesInfo`、`Backups` / `BackupsInfo`、`InstanceParameters` / `Parameters`。先检查类型和内容，确定为同一集合后只选一份统计；不要相加。字段为空、类型不同或内容不一致时保留差异，不强行当作别名。
 - 实例详情可能同时返回 `ConnectionInfo` / `Endpoints` 和 `NodeDetailInfo` / `Nodes`。同样按内容核验，不能将兼容字段重复计为更多终端或节点。
 - 报价响应可能同时返回数值字段和 `DescribeDBInstancePriceDetailStr` 中的字符串金额。它们是同一报价的不同表达，不能重复累计；结合 `BillingMethod`、币种、数量和 `PayablePrice` 解释价格，不因明细 `UnitPrice` 为零或为空就认定整单免费。
-- 查询过程中资源可能被其他操作释放。列表、详情和节点状态不一致时，用同一 ID 回读并保留采集时间；列表不再返回而详情为 `Released` 时，应按生命周期变化说明，不能把曾经的 `Running` 当作当前可用，也不能仅凭接口成功判定实例健康。
+- 查询过程中资源可能被其他操作释放。列表、属性和节点状态不一致时，用同一 ID 回读并保留采集时间；列表不再返回而属性为 `Released` / `Recycled` 时，按当轮生命周期说明。属性仍可能保留规格、节点数与存储配置，这些不证明节点仍存在或实例仍可用。
 - `rdsmysqlv2` 的成功响应可能标记 `ResponseMetadata.Service=rds_mysql`、`Version=2022-01-01`。这是当前服务的响应标识，不是使用退役的 `2018-01-01` CLI 入口的理由。
 
 ## 常用只读契约
@@ -35,8 +42,11 @@
 | `DescribeDBInstanceNodes` | `InstanceId`；实际返回先检查 `Result.NodeInfos`，核对 `NodeId`、`NodeType`、`ZoneId` 和复制字段 |
 | `DescribeDBInstanceEndpoints` | `InstanceId`；按完整终端记录查找目标 ID、名称与默认标记 |
 | `DescribeDBInstanceParameters` | `InstanceId`、可选 `ParameterName` / `NodeId`；`ParameterName` 为包含匹配，例如 `connection` 会同时命中 `max_connections` 与 `max_user_connections`，按精确 `ParameterName` 筛选后再取值；未指定节点时契约只承诺主备参数，不代表所有独立只读节点 |
+| `DescribeTagsByResource` | 必填 `InstanceIds` JSON 数组、`PageNumber` / `PageSize`（1～100）；集合为 `TagResources`，计数为 `Total`；逐记录核对 `InstanceId`，多标签实例不能只取首屏就宣称完整 |
+| `ListParameterTemplates` | `Limit`（1～100，默认 10）/ `Offset`（从 0 起）分页，不接受实例列表的分页语义；类型字段为 `TemplateType=Mysql`，不是 DBW 的 `MySQL`；兼容集合为 `Datas` / `TemplateInfos`，配合 `Total`，按 `TemplateId` 去重；列表的 `ParameterNum` 与 `TemplateParams` 分别解释 |
+| `DescribeNonWhiteSessionList` | 必填 `InstanceIds` JSON 数组，最多 10 个实例；结果为 `NonWhiteSessions` 与 `TotalCount`，没有 `Total`；该接口没有分页字段，成功 `null` 与计数 0 分别保留；查询不授权调用 `CleanNonWhiteSession` |
 | `DescribeDBProxy` | `InstanceId`；结果在 `Result.ProxyDetail`，读取其中 `DBProxyStatus`、`Charged`、`ProxyResourceInfo.CurrentProxyCpuNum` / `MinProxyCpuNum` / `MaxProxyCpuNum`；代理关闭时为 `Shutdown` 且当前 CPU 为 0 |
-| `DescribeBackups` | `InstanceId`（帮助标注可选但服务端必填，缺省返回 `MissingParameter`；ID 无效返回 `InvalidParameter` 而非空列表）、可选 `BackupId` / `BackupStatus` / `BackupType` / `BackupMethod` / `CreateType`，`PageNumber` / `PageSize`；默认按开始时间排序，不是完成时间；`BackupId` 与 `InstanceId` 不匹配时返回空集，不能跨实例取备份 |
+| `DescribeBackups` | 常规查询必填 `InstanceId`，缺省返回 `MissingParameter`；仅 `Option.ResultFilter=DeletedInstanceBackupOnly` 时允许省略，并可用 `ProjectName` 限定已删除实例备份。可选 `BackupId` / `BackupStatus` / `BackupType` / `BackupMethod` / `CreateType`，`PageNumber` / `PageSize`（1～1000）；默认按开始时间排序，不是完成时间。`BackupId` 与 `InstanceId` 不匹配时可成功返回 `Total=0` 且不返回数组，不能跨实例取备份；无效实例 ID 的错误与成功空结果分别记录 |
 | `DescribeTasks` | `TaskId` 或 `CreationStartTime` + `CreationEndTime` 二选一；时间为 UTC `yyyy-MM-ddTHH:mm:ssZ`，单窗跨度不超过 7 天（超过返回 `InvalidParameter`）；`PageNumber` 与 `PageSize` 均必填（缺任一返回 `MissingParameter`）；集合字段为 `Datas`；`DescribeTaskDetail` 结果在 `Result.TaskInfo`；`DescribePlannedEvents` 返回 `PlannedEvents` + `Total` |
 | `DescribeDBInstanceParametersLog` | `InstanceId`、`StartTime` / `EndTime` 为 UTC `yyyy-MM-ddTHH:mm:ssZ`；使用 `PageNumber` / `PageSize`；集合字段为 `ParameterChangeLogs` |
 | `DescribeFailoverLogs` | `InstanceId`、`StartTime` / `EndTime` 为 UTC `yyyy-MM-dd HH:mm:ss`；使用 `Offset` / `Limit`，偏移量从 0 起；兼容集合 `Datas` / `FailoverQueryInfos` 内容相同时只计一次 |
@@ -59,7 +69,7 @@
 
 ## DBW 慢日志与连接目录
 
-已验证入口为 `ve dbw`，当前 API 版本为 `2018-01-01`。这是 DBW 的有效版本，不适用 RDS 旧版本退役规则。
+以下已验证入口为 `ve dbw`，API 版本为 `2018-01-01`，作为必要的版本例外保留。任务可由已核验的 `2022-01-01` 等价接口完成时优先使用新版；明确查询 DBW 目录、审计、工单等特有信息，或新版没有等价能力时再使用下表。DBW 是独立服务，不能直接把这些调用的版本改为 `2022-01-01`，也不能用 RDS 控制面字段替代 DBW 状态。
 
 | 任务 | Toolkit 接口与关键差异 |
 | --- | --- |
@@ -163,6 +173,6 @@ VPC/子网信息通过 Toolkit 的 `ve vpc` 发现 `DescribeVpcs`、`DescribeSub
 ## 发现缺失能力
 
 1. 在当前 `ve rdsmysqlv2 --help` 中找 Action，再查其详细契约。
-2. CLI 缺失但公开 API 可能存在时，使用 Toolkit 的 API Explorer/接口查找能力，验证 Service、Action、Version、方法和结构。
+2. CLI 缺失但公开 API 可能存在时，使用 Toolkit 的 API Explorer/接口查找能力，优先查 `2022-01-01` 的同名或替代接口，验证 Service、Action、Version、方法和结构；未注册不表示必须使用 `2018-01-01`。
 3. 仅在公开接口已验证且公共 CLI 扩展流程适用时使用 Toolkit 扩展调用。不要靠猜 `ExecuteSQL`、`DescribeSlowLogs` 或内部 Action 尝试。
 4. 已确认无 Toolkit 可调用入口时，明确说明不能自动执行什么，继续使用已有查询和租户提供证据分析。
