@@ -4,7 +4,7 @@ description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节
 license: MIT
 allowed-tools: Bash, Read
 metadata:
-  version: "1.18.0"
+  version: "1.19.0"
   openclaw:
     requires:
       bins:
@@ -129,7 +129,7 @@ VE_CALLER_TYPE=ai_agent VE_CALLER_NAME="<agent-id>" VE_SKILL_NAME=volcengine-rds
 - 原样保留 `null`、`[]`、缺失、`false` 和 `0`；区分无权限、请求失败、未查询、截断和成功空结果。仅成功且范围完整的查询支持“没有”结论，部分失败只给已知小计与缺口。
 - 同一失败原因连续出现两次即停止扩展试探：权限被拒（`AccessDenied`）、入口/包装脚本缺陷、参数或枚举不被接受时，只保留最初的真实错误，改用一次身份或作用域核验确认通道，然后交付已完成项与明确缺口；不批量换 Action、换实例或重复同一请求期待不同结果。`--help` 归为接口确认，不计入试探，但同一 Action 的帮助不必重复读取。该停止只适用于**探索性试探**；题目明确列出的必答盘点项不适用，必须逐项尝试并在允许的降级路径下完成，无法完成的单项标注缺口，不能以停止规则放弃整个清单。认证或权限拒绝后不再换目标重试；包装器 `not found` 按上条降级。
 - 配置、支持能力、启用状态、实际负载和业务验证分别判断；DBW 功能/连接状态不替代 RDS 生命周期，控制面 `Running` 不证明业务可用。
-- 同一资源在运行列表、属性、回收站与备份元数据中的枚举和字段可能不同（如回收站 `InstanceType=HA` 对应属性 `DoubleNode`，备份 `instanceInfo` 可能写 `Basic`）。保留查询来源与差异，不用一个口径改写另一个；回收站实例仍返回的属性或 `InOperation` 节点不证明节点仍在运行。已删除备份口径（`ResultFilter=DeletedInstanceBackupOnly`）与实例级必须分别调用；同一 `DescribeBackups` 响应的 `Backups` 与 `BackupsInfo` 是同一集合的兼容字段，不是“已删除 vs 实例级”两个口径，不能把同一响应的两个数组当成两种来源。VPC/子网判断必须有实际 `CidrBlock` 或 `SubnetId`；未取得 CIDR 时只能写“未知”，不得用 IP 的前三段或 `/24` 断言同子网/不同子网。
+- 同一资源在运行列表、属性、回收站与备份元数据中的枚举和字段可能不同（如回收站 `InstanceType=HA` 对应属性 `DoubleNode`，备份 `instanceInfo` 可能写 `Basic`）。保留查询来源与差异，不用一个口径改写另一个；回收站实例仍返回的属性或 `InOperation` 节点不证明节点仍在运行。已删除备份口径（`ResultFilter=DeletedInstanceBackupOnly`）与实例级必须分别调用；同一 `DescribeBackups` 响应的 `Backups` 与 `BackupsInfo` 是同一集合的兼容字段，不是“已删除 vs 实例级”两个口径，不能把同一响应的两个数组当成两种来源。VPC/子网判断必须有实际 `CidrBlock` 或 `SubnetId`；未取得 CIDR 时只能写“未知”，不得用 IP 的前三段或 `/24` 断言同子网/不同子网。维护窗口 `DayOfWeek`/`MaintenanceTime` 与带 `Z` 的计划事件窗口比较时，先确认窗口时区语义；UTC 星期转本地会顺延，不能把本地周一与 UTC 周一混用；无法确认时并列 UTC 与本地两种解释，标待核验，不单方断言匹配。
 - 价格响应的 `Currency` 可能为空，且同一实例重复调用也可能一次有值、一次为空，必须逐次回执记录，不跨调用或跨实例补币种；`UnitPrice=0` 不代表免费；分项、顶层金额与字符串版是同一报价，不重复累计，询价不是账单。DBW 与 RDS、实例级与已删除备份的同一 `BackupId` 字段也可能不同，按来源分别报告。
 - 脱敏输出密码、密钥、下载签名和日志中的业务数据。需要时将大结果保存为脱敏文件，保留完整性说明；不把全文塞进对话。
 
