@@ -4,7 +4,7 @@ description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节
 license: MIT
 allowed-tools: Bash, Read
 metadata:
-  version: "1.17.0"
+  version: "1.18.0"
   openclaw:
     requires:
       bins:
@@ -121,7 +121,7 @@ VE_CALLER_TYPE=ai_agent VE_CALLER_NAME="<agent-id>" VE_SKILL_NAME=volcengine-rds
   ve rdsmysqlv2 DescribeDBInstanceAttribute --InstanceId 'mysql-<id>' --output json
 ```
 
-- 同时检查退出码和 `ResponseMetadata.Error`；保存 RequestId、Action、作用域、采集时间和业务结果。成功退出不保证业务成功；非 JSON 错误保留原文，不继续读取结果对象。按[排障文档的错误分支](references/troubleshooting.md#错误与失败处理)处理失败。
+- 同时检查退出码、stdout 和 stderr；保存 RequestId、Action、作用域、采集时间和业务结果。`MissingParameter`、`InvalidParameter`、`InstanceNotFound` 等非 JSON 错误可能只写 stderr、stdout 为空，必须保留原始 code/message/status，不能因 stdout 为空就当作无数据或成功空结果。成功退出不保证业务成功；非 JSON 错误保留原文，不继续读取结果对象。按[排障文档的错误分支](references/troubleshooting.md#错误与失败处理)处理失败。
 - 先读完整 JSON，再根据真实字段选择 `--query`。不猜 `Result` 内的数组名、总数字段或任务状态路径，不用 `--output off` 丢弃创建 ID 和任务 ID。
 - 列表遵循各 API 的分页与结束契约，不把所有 `Total` 当全量总数；计数和汇总需覆盖完整作用域。字段关联、去重、binlog 游标、单位换算与统计解释见[只读核验](references/read-only-inspection.md)。
 - 原样保留 `null`、`[]`、缺失、`false` 和 `0`；区分无权限、请求失败、未查询、截断和成功空结果。仅成功且范围完整的查询支持“没有”结论，部分失败只给已知小计与缺口。
