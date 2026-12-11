@@ -4,7 +4,7 @@ description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节
 license: MIT
 allowed-tools: Bash, Read
 metadata:
-  version: "1.19.0"
+  version: "1.20.0"
   openclaw:
     requires:
       bins:
@@ -79,7 +79,7 @@ VE_CALLER_TYPE=ai_agent VE_CALLER_NAME="<agent-id>" VE_SKILL_NAME=volcengine-rds
 | 用户任务 | 首选证据与动作 | 按需读取 |
 | --- | --- | --- |
 | 概念、产品限制、版本与架构 | 官方正文，保留适用版本和存储类型 | [租户流程](references/tenant-workflows.md) |
-| 盘点配置、节点、代理、终端与地址 | 属性、节点、终端按所属实例关联，核对计数口径 | [只读核验](references/read-only-inspection.md) |
+| 盘点配置、节点、代理、终端与地址 | 属性、节点、终端按所属实例关联，核对计数口径；终端逐条保留 EndpointId、EndpointProxyPort、地址与 ReadOnlyNodeWeight | [只读核验](references/read-only-inspection.md) |
 | 查看任务、参数历史、切换记录 | 按接口转换时间格式，保留原时间窗和完整性 | [只读核验](references/read-only-inspection.md) |
 | 标签、参数模板、非白会话 | 分别核验数组、分页和计数字段；查询会话不授权清理 | [接口导航](references/api-map.md)、[只读核验](references/read-only-inspection.md) |
 | 参数合法性预检、数据备份与 binlog 盘点 | 当轮元数据、完整候选、各接口分页与策略字段，止于分析 | [只读核验](references/read-only-inspection.md) |

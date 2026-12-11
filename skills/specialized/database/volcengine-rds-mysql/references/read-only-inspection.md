@@ -37,6 +37,7 @@
 ## 读路由、权重与复制延迟
 
 - 完整保留 `ReadOnlyNodeWeight` 的每个条目及 `Weight`。它是读路由配置；其中的 `NodeType` 表示路由角色，不是数据库拓扑角色。主节点也可能以 `NodeType=ReadOnly` 出现在权重中，必须回到节点接口按真实 `NodeType` 判断。
+- 枚举终端时逐条保留 `EndpointId`、`EndpointName`、`EndpointType`、`ConnectionMode`、`EndpointProxyPort`、`Address`/`Addresses`、`ReadWriteMode` 与 `ReadOnlyNodeWeight`；`EndpointProxyPort` 是代理端口，不等于数据库端口（如 3306）。同名终端用 `EndpointId` + 地址/`EndpointProxyPort` 区分，不能只靠名称。
 - 反例：本轮 C/F 的终端权重把 Primary 或 Secondary 标成 `NodeType=ReadOnly`，但 `DescribeDBInstanceNodes` 只返回 Primary/Secondary，没有 `ReadOnly` 节点；不能因为权重里出现 `ReadOnly` 就判定存在独立只读节点。独立只读节点必须以节点接口的 `NodeType=ReadOnly` 为准。
 - 将非空 `NodeId` 与同实例当轮真实节点关联。匹配到 `Secondary` 才能称备节点读路由，匹配到真实 `ReadOnly` 才能称独立只读节点；无法匹配时说明缺口。
 - 空 `Primary` 条目或同一节点的多个路由角色不增加数据库节点数。不要用权重列表长度统计节点。`Weight` 是权重值而不是百分比，可能大于 100；同名 `EndpointName` 可以重复，`EndpointId` 才是唯一键，必须按 ID/端口区分。
