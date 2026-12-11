@@ -55,7 +55,7 @@
 - 准备只读账号时，`GrantDBAccountPrivilege` 是“重置账号授权信息”语义，会覆盖既有授权；对既有账号不要使用，增量授权优先 `GrantDatabasePrivilege`。RDS 的 `ReadOnly` 预置可能含 `SHOW VIEW`，严格只 `SELECT` 需用 `Custom`/`AccountPrivilegeDetail`，并确认 Host 已加入目标白名单。
 - 用户要求 `Total`、`Databases`、`DatabasesInfo` 原值时逐项报告，即使一个为 `null`、另一个为 `[]`。不要将 `null` 判为调用失败，也不要将失败补为零。
 - DBW 目录通过数据库连接查询，与 RDS 管理目录具有不同前提与口径。要求比较时逐实例分别执行两种接口，成功、失败及记录数独立报告。
-- 白名单须限定目标 `InstanceId`、业务 `RegionId` 与项目；读取实际规则再核查 IP/CIDR、`0.0.0.0/0` 和来源匹配。缺业务 `RegionId` 时 `DescribeAllowLists` 可能返回空数组，空数组不能当作无白名单。
+- 白名单须限定目标 `InstanceId`、业务 `RegionId` 与项目；读取实际规则再核查 IP/CIDR、`0.0.0.0/0` 和来源匹配。缺业务 `RegionId` 时 `DescribeAllowLists` 可能返回空数组，空数组不能当作无白名单。判断同子网/不同子网必须有实际 `CidrBlock` 或 `SubnetId`；未取得 G 的子网 CIDR 时只能写“未知”，不得用 IP 前三段或 `/24` 断言 `192.168.2.10` 与 `192.168.0.205` 不同子网。
 - 成功空列表先保留为该请求未返回关联记录，核对契约、地域、项目和目标。可选参数是否影响结果先用一个同作用域请求验证；没有证实原因时不对所有实例再做一轮试参。确有绑定证据与返回不一致时，针对该绑定核查详情和权限，不用地域全量规则替目标实例作答。
 - 可用 `DescribeAllowListDetail` 的 `AssociatedInstances` 反查白名单绑定实例，作为实例关联查询的交叉核对；对已知绑定实例做对照查询可验证 `InstanceId` 过滤确实生效。
 - 逐实例关联条数之和与按 `AllowListId` 去重的唯一列表数分别给出。共享白名单关联多个实例时，每个实例的关联均应计入。
@@ -158,7 +158,7 @@
 - 本次实测：`DescribeTasks` 单窗超过 7 天返回 `InvalidParameter`，`DescribeBinlogFiles` 单窗超过 15 天返回 `InvalidParameter`。超过限制时按契约拆分原窗口并去重边界记录；历史超出可查询范围时报告限制，不擅自缩短或改成“最近七天”后声称完成原窗口。
 - 任务是滚动窗口：同一实例不同起止的 7 天窗口结果可能不同（本轮 G 在 `12-04T00:00Z~12-11T00:00Z` 为 0 条，在 `12-04T06:00Z~12-11T06:00Z` 为 4 条参数修改任务）。报告必须带精确窗口与采样时刻，空结果只对该窗口成立。
 - `DescribePlannedEvents` 的 `Status=Success` 只描述该历史事件的执行结果，不证明当前内核已是最新；用同轮 `CurrentKernelVersion` 与可升级小版本比对。计划时间可能早于当前（本轮事件在 2026-02），按时间判断过去/未来，不把过去事件写成待执行；`JobParams.NowVersionSetID` 与 `NewVersionSetID` 相同表示该事件未体现版本集变化。`PlannedSwitchBeginTime` / `EndTime` 可与维护窗口对照，确认切换窗口是否落在维护时段。
-- `DescribeDBInstanceEngineMinorVersions` 即使传 `InstanceId` 也可能返回跨 5.7/8.0/8.4 的混合 `KernelVersions`（本轮 13 条）；必须按实例当前 `DBEngineVersion` 同线过滤，再按日期后缀与 `CurrentKernelVersion` 比较，只有严格更晚的同线版本才是候选，不能把整表当可升级列表。
+- `DescribeDBInstanceEngineMinorVersions` 即使传 `InstanceId` 也可能返回跨 5.7/8.0/8.4 的混合 `KernelVersions`（本轮 13 条）；必须按实例当前 `DBEngineVersion` 同线过滤，再按日期后缀与 `CurrentKernelVersion` 比较，只有严格更晚的同线版本才是候选，不能把整表当可升级列表。候选必须完整列出全部严格更晚的同线条目，不能只列第一条或截取部分；同时给出候选数量和排序依据。
 - 任务返回先核对实际集合，例如 `Datas`，按 `TaskId` 去重。`TaskAction` 是执行动作，`TaskCategory` 是分类，`TaskSource` 是来源，分别报告；请求筛选的 `TaskType` 表示 Web/OpenAPI 等请求类型，不保证作为响应字段返回。缺失 `TaskType` 时说明未返回，不用动作、分类或来源补成该字段。`TaskId` 前缀可能是本地时间而 `StartTime` 是 UTC，按 `StartTime` 排序，不能按 ID 前缀混排。
 - 参数历史使用 `OldParameterValue` / `NewParameterValue`（不是 `OldValue` / `NewValue`），并读 `Status`、`ParamApplyScope`、`ModifyTime`；`ModifyTime` 秒级对齐任务 `StartTime`，可能早于任务 `FinishTime`，`Applied` 只证明控制面写入记录，不证明运行时生效。`DescribeDBInstanceParametersLog` 没有 7 天限制，10 天窗口仍可返回记录；7 天限制只属于 `DescribeTasks`。
 - 当前参数值等于 `ParameterDefaultValue` 时，不能仅凭“值相同”判断任务是否生效；用参数历史的 Old→New 归因，并逐节点核对 `ParamApplyScope` 覆盖范围（如 `OnlyMasterSlaveNode` 不含独立只读节点）。
