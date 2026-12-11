@@ -80,7 +80,8 @@
 ## 标签、参数模板与非白会话
 
 - 标签按 `(InstanceId, Key)` 关联并保留实际值，不能把同一键在不同实例上的标签合并。用该接口自己的 `PageNumber` / `PageSize` 遍历；稳定集合中已取得的唯一记录达到 `Total`，或成功空页，才支持本次范围完整。`Total` 变化或分页失败时说明已知部分。
-- 模板用 `Limit` / `Offset` 分页，保持类型、引擎、项目和其他过滤条件；按 `TemplateId` 去重。`Datas` / `TemplateInfos` 相同内容只计一次，数量与 `Total` 分别核对。用户要完整清单时继续获取后续页，不能只报告全量 `Total` 却把首屏当完整明细。
+- 模板候选的版本与引擎必须来自目标实例当轮证据：先读 `DescribeDBInstanceAttribute` 的 `DBEngineVersion` 与 `EngineType`（或等价字段），再按该值限定或核对 `TemplateTypeVersion` / `EngineType`；不用题面版本、实例名称或历史值代替。用户要求“按当前版本和引擎”时，答案与轨迹都要指明这两个值的当轮来源。
+- 模板列表逐条保留 `TemplateId`、`TemplateName`、`TemplateCategory`、`TemplateSource`、`ParameterNum` 等本题要求的字段；回执已返回的字段不得省略，缺失项单独说明。模板用 `Limit` / `Offset` 分页，保持类型、引擎、项目和其他过滤条件；按 `TemplateId` 去重。`Datas` / `TemplateInfos` 相同内容只计一次，数量与 `Total` 分别核对。用户要完整清单时继续获取后续页，不能只报告全量 `Total` 却把首屏当完整明细。
 - 模板列表中的 `ParameterNum` 表示参数数量；`TemplateParams=[]` 可以表示列表未展开参数明细，不能据此将非零 `ParameterNum` 改为零。需要具体参数内容时另查 `DescribeParameterTemplate`，保留来源差异。
 - 数据库类型的大小写只适用于具体字段。`ListParameterTemplates.TemplateType` 使用 `Mysql`；DBW 的 `InstanceType` / `DSType` 使用 `MySQL`。错误值返回请求失败时不得解释为没有模板或慢日志。
 - 非白会话使用 `TotalCount`，原样保留 `NonWhiteSessions=null`。成功计数 0 只说明本轮没有返回会话记录，不证明没有数据库连接、白名单配置正确或业务连接健康；不得调用清理接口或执行 `KILL`。
@@ -92,7 +93,7 @@
 - `DescribeBackups` 的地域筛选需核对记录的 `BackupRegion`，不能只凭请求地域认为全部是本地备份。分页或排序不能排除更晚候选时继续读取。
 - 所有输出字段来自同一选中记录。`BackupFileSize` 为 Byte；`BackupMethod`、`BackupStatus`、`DownloadStatus` 和 `IsEncrypted` 分开读取。快照大小零不证明内容为空，`NotDownload` 不代表备份失败。
 - 指定 `BackupId` 时精确查询，不以最新备份替代。记录存在才报告 `CanDelete`、`IsExpired`、`ExpiredTime`；完整查询未返回仅说明未取得，不用历史时间推算并冒充当前标记。
-- 已删除实例备份按 `Option.ResultFilter=DeletedInstanceBackupOnly` 查询；省略实例 ID 时说明地域及项目范围，按 `instanceInfo.InstanceId` 关联归属。该对象内的回收状态、规格、节点数和存储类型可能与属性接口的保留配置不同，不能用它替代运行中实例拓扑或配置。
+- 已删除实例备份按 `Option.ResultFilter=DeletedInstanceBackupOnly` 查询；省略实例 ID 时说明地域及项目范围，按 `instanceInfo.InstanceId` 关联归属。该对象内的回收状态、规格、节点数和存储类型可能与属性接口的保留配置不同，不能用它替代运行中实例拓扑或配置；同时取得属性、节点与备份 `instanceInfo` 时，逐字段列出形态、存储类型、`NodeNumber`、`NodeSpec` 的差异，不能只呈现其中一份。
 - 全量周期 `DataFullBackupPeriods` 与 UTC 窗口 `DataFullBackupTime` 分别报告；同时返回 `DataFullBackupStartUTCHour` 时按该接口契约的有效优先级解释，不忽略字段冲突。
 - 数据/日志保留天数取 `DataBackupRetentionDay` / `LogBackupRetentionDay`，全部保留开关取 `DataBackupAllRetention` / `BinlogBackupAllRetention`，每小时增量开关取 `HourlyIncrBackupEnable`；开关与天数不互相替代。
 - 本地 binlog 保留为 `BinlogLocalRetentionHour` 小时。分别读取 `BinlogBackupEnabled`、`BinlogFileCountsEnable` + `BinlogLimitCount`、`BinlogSpaceLimitEnable` + `BinlogStoragePercentage`；开关关闭时不能将返回阈值称为已启用限制。

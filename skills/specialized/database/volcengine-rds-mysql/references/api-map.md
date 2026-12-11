@@ -82,6 +82,7 @@
 | 全量 SQL 状态 | `ve dbw DescribeFullSqlStatus`；必填 `DSType`、`FollowInstanceID`、`RegionId`；读 `DetailStatus`、`SqlRetentionDay`。`CLOSE` 与 `0` 表示功能未开启，不代表没有 SQL 或没有负载 |
 | 审计配置 | `ve dbw DescribeAuditLogConfig`；`InstanceId`、`InstanceType=MySQL`；未开启审计时返回 `AuditLogDisabled`（HTTP 400、非 0 退出），属于功能状态，不是权限或参数错误 |
 | 审计日志明细 | `ve dbw DescribeAuditLogDetail`；`InstanceId`、`InstanceType`、`RegionId`、秒级 `StartTime` / `EndTime`、`MaxResults` / `NextToken`；审计未开启或 DBW 未联动时可能对已存在实例返回 `InstanceNotFound`（404），不能据此推断 RDS 实例不存在，须回读 RDS 详情 |
+| 审计盘点（多入口） | 按任务范围分别核验审计状态、全量 SQL 状态、审计配置与审计明细四类入口；缺任一类时说明未调用及原因，不以其中一类的结果替代其余入口。功能未开启（`CLOSE`、`AuditLogDisabled`）只表示对应功能状态，不等于无 SQL 或无负载 |
 | SQL 工单 | `ve dbw DescribeTickets` / `DescribeTicketDetail` / `DescribeWorkflow`；`ListType=All` / `CreatedByMe` / `ApprovedByMe`；只读查询，不审批、不执行工单。工单列表是 DBW 账号/项目范围，不等于目标实例的变更历史，按工单详情中的实例/对象核对后再引用 |
 | 慢查询建议 | `ve dbw ListSlowQueryAdviceApi` / `SlowQueryAdviceTaskHistoryApi`；需 `SummaryId` 等参数；当前契约未完整核验，先读 `--help --detail`，不猜参数 |
 
@@ -156,6 +157,8 @@ VPC/子网信息通过 Toolkit 的 `ve vpc` 发现 `DescribeVpcs`、`DescribeSub
 | 灾备 | `DescribeDisasterRecoveryRegions`（返回 `Regions` 对象数组）、`DescribeDBDisasterRecoveryInstances`（必填 `InstanceId`） | `CreateDrDBInstance`、`RebuildDrInstance`、`SwitchDrInstanceToMaster` |
 
 `DescribeDBBlueGreenInstance` / `DescribeDBDisasterRecoveryInstances` 在无蓝绿关系或未配置灾备时可能返回空 `Result` 对象；`DescribeUpgradeEngineMajorVersionPrecheckResult` 的 `PrecheckResults` 可能为 `null`。空对象、`null` 与接口失败分别表述，不能据此断言实例异常。
+
+用户要“切换预检查结果/兼容性阻塞项”时，即使尚未确认存在蓝绿关系，也要实际调用 `DescribeDBSwitchBlueGreenPrecheck` 并保留其原始回执或真实错误分支；`DescribeDBBlueGreenInstance` 只给关系与状态，不能替代预检查结果。`SwitchDBPrecheckBlueGreen` 是会创建任务的有状态动作，与只读预检查分开，未授权不调用。
 
 ## 资源使用与费用
 

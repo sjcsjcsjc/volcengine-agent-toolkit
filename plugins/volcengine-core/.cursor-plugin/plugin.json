@@ -2,7 +2,7 @@
   "name": "volcengine-core",
   "displayName": "Volcengine Core",
   "description": "Core Volcengine discovery, documentation search, CLI operations, troubleshooting, and voluntary community feedback skills.",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "author": {
     "name": "Volcengine Team",
     "email": "volcengine@bytedance.com"
@@ -32,5 +32,15 @@
   "skills": "./skills/",
   "logo": "assets/logo.svg",
   "hooks": "./hooks/hooks-cursor.json",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "ARK_API_KEY": {
+        "type": "string",
+        "title": "Volcengine Ark Agent Plan API key",
+        "description": "Sent in the X-Api-Key header to the volcengine-ark-mcp MCP server."
+      }
+    }
+  }
 }
