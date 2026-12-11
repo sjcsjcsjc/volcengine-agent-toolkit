@@ -1,0 +1,1209 @@
+plugins/volcengine-database/skills/volcengine-rds-mysql/references/read-only-inspection.md
+  s_c71ee9879916fa::t_1c3f98c7b0452b 72 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_Tdf4jgaC8tufb3DZg6VaFIL7","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":72}]}]}
+  s_c71ee9879916fa::t_b42f1e77ddf173 106 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_ICyjtrA7tvolaSqQRmFtAVwB","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":106}]}]}
+  s_c71ee9879916fa::t_51bd0bc0f4534b 25 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_IFhAuxX203Xg5EmYZ4dDZ5VE","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":25}]}]}
+  s_c71ee9879916fa::t_4bb676828f47a1 45 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_VXt5uAioK8N8xi8bOOKjjUBh","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":45}]}]}
+  s_c71ee9879916fa::t_c7cf825e0ec2dd 149 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_jF4eWvtFMR02lxrlMEYKCu3d","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":149}]}]}
+  s_c71ee9879916fa::t_cc317c18b0ef2b 87 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_QlCr8uSRBVogqbxtiY7TKU9h","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":87}]}]}
+  s_c71ee9879916fa::t_f4bb4ba0764573 137-139 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_b0camuD1ENTCu8xLDFCfH67t","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[137,139]}]}]}
+  s_c71ee9879916fa::t_f4d98f3b43326e 41 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_fp0la8DgIWz3pxoEBxdujB0F","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":41}]}]}
+  s_c71ee9879916fa::t_544a20686c9c6f 62 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_0jZxPAqjA4BOweqUQH0AfBVG","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":62}]}]}
+  s_c71ee9879916fa::t_dccb25fe5b619d 115-124 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_1lpPpxwaSBrHm7ueK1p10Jlk","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[115,124]}]}]}
+  s_c71ee9879916fa::t_4db8587122b3a8 84-86,88 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_pkCEaax4Ji6CjDz49loLMMwU","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[84,86]},{"Single":88}]}]}
+  s_c71ee9879916fa::t_b955f12fdb1666 132 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_Cp6i5ExDhHLyrsMKBHGWhT0V","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":132}]}]}
+  s_c71ee9879916fa::t_05d89996b5b8e2 61 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_gruaPZDW1ESunGAyPZVCaM4f","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":61}]}]}
+  s_c71ee9879916fa::t_ddf3e1149ad87c 39 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_QG6Uj0xZ1B8VzIvpt5jDpLzL","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":39}]}]}
+  s_c71ee9879916fa::t_47fd39609f7819 59-60 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_BTVYaW7g8tmLEJAb0b4Yt3Fw","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[59,60]}]}]}
+  s_c71ee9879916fa::t_d4dd1fe4535a21 13 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_TDJmLi0qddoTUdBs3mIHW2Hf","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":13}]}]}
+plugins/volcengine-database/skills/volcengine-rds-mysql/references/tenant-workflows.md
+  s_c71ee9879916fa::t_fb39e423249668 87 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_xC942ePQurRAxgPDCPRf6CaG","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":87}]}]}
+  s_c71ee9879916fa::t_f849b8db7fb12f 65-66 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_URnAbAFCZTrSNjwZ6jzArUhl","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[65,66]}]}]}
+  s_c71ee9879916fa::t_8454d9fec9caef 11-12 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_dswZrbuHq1PMJB8RUetYczvT","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[11,12]}]}]}
+  s_c71ee9879916fa::t_3631092ac56ca9 75 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_6OrM0BmWQZim8LZHY1U5z53J","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":75}]}]}
+plugins/volcengine-database/skills/volcengine-rds-mysql/references/api-map.md
+  s_c71ee9879916fa::t_5cc35479c0436b 23-24 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_erbRxTqD6MK1CxG5emM1I3IW","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[23,24]}]}]}
+  s_c71ee9879916fa::t_5d17e87e8b95b6 18 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_6r9ukfzgD3ZUd9u1pJACHt4t","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":18}]}]}
+  s_c71ee9879916fa::t_f946ebc4060b57 57-58 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_V7z9CzJYidbiYtBhVWqCo5jO","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[57,58]}]}]}
+  s_c71ee9879916fa::t_93bc6c94f3a3fc 27-28 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_l5MYWQQLTJNEX7U5l3ETCBcI","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[27,28]}]}]}
+  s_c71ee9879916fa::t_3867e1a5ea1f43 130 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_dtiT8xQc1sXe7z4GbpHtN63s","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":130}]}]}
+plugins/volcengine-database/skills/volcengine-rds-mysql/references/troubleshooting.md
+  s_c71ee9879916fa::t_01519ea6e46503 11,13-17 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_8o33kzoQbWC9hocNzTSAoVMj","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":11},{"Range":[13,17]}]}]}
+  s_c71ee9879916fa::t_86aaa0a34176d2 18 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_gWmoNFII8IHo5Y7RhlJ7jpZE","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":18}]}]}
+plugins/volcengine-database/skills/volcengine-rds-mysql/SKILL.md
+  s_c71ee9879916fa::t_03ec1cc0dc818a 126-127 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_ApCrnoskPdTiULR3UELTfGoS","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[126,127]}]}]}
+  s_c71ee9879916fa::t_7d54bde5fb458d 26-27,29-31,34 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_eeTSsdtDvqGJYCI35qEfQ66S","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[26,27]},{"Range":[29,31]},{"Single":34}]}]}
+  s_c71ee9879916fa::t_598408baf14af6 32-33 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_fvg8flYCbZbQQaSSS56h4czm","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[32,33]}]}]}
+  s_c71ee9879916fa::t_2f598620cd1862 154 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_ZDxD2rLTertfFI2xV42bJy6A","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":154}]}]}
+  s_c71ee9879916fa::t_d43ff7c33932f7 135 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_kRgwHnpwrRuDdXVrQ7tv2yCJ","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":135}]}]}
+  s_c71ee9879916fa::t_cd0748243ffec6 155 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_papvP4VcPqtG8dlbkiWlcA8Z","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":155}]}]}
+  s_c71ee9879916fa::t_bfb4677a76a668 7 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_oH6nXZ3ulLKWAHpsYi7ng0iR","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":7}]}]}
+  s_c71ee9879916fa::t_70678773a95989 161 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_nMLAc5UbsvTzjrQeRKtXt1Ry","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":161}]}]}
+  s_c71ee9879916fa::t_344f054112b612 28 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_v2UHklqElyVQXTrkXZsRPFJr","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":28}]}]}
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "f4a28009b8f178b6aa139fb6d6c412eeba514b5a",
+  "prompts": {},
+  "sessions": {
+    "s_c71ee9879916fa": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6b1b850e35618448265faf55",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "sunjiachao.st <sunjiachao.st@bytedance.com>"
+    }
+  },
+  "attestation_metadata": {
+    "plugins/volcengine-database/skills/volcengine-rds-mysql/SKILL.md": [
+      {
+        "hash": "s_c71ee9879916fa::t_03ec1cc0dc818a",
+        "line_ranges": [
+          {
+            "Range": [
+              126,
+              127
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_ApCrnoskPdTiULR3UELTfGoS",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  126,
+                  127
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_7d54bde5fb458d",
+        "line_ranges": [
+          {
+            "Range": [
+              26,
+              27
+            ]
+          },
+          {
+            "Range": [
+              29,
+              31
+            ]
+          },
+          {
+            "Single": 34
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_eeTSsdtDvqGJYCI35qEfQ66S",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  26,
+                  27
+                ]
+              },
+              {
+                "Range": [
+                  29,
+                  31
+                ]
+              },
+              {
+                "Single": 34
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_598408baf14af6",
+        "line_ranges": [
+          {
+            "Range": [
+              32,
+              33
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_fvg8flYCbZbQQaSSS56h4czm",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  32,
+                  33
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_2f598620cd1862",
+        "line_ranges": [
+          {
+            "Single": 154
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_ZDxD2rLTertfFI2xV42bJy6A",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 154
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_d43ff7c33932f7",
+        "line_ranges": [
+          {
+            "Single": 135
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_kRgwHnpwrRuDdXVrQ7tv2yCJ",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 135
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_cd0748243ffec6",
+        "line_ranges": [
+          {
+            "Single": 155
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_papvP4VcPqtG8dlbkiWlcA8Z",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 155
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_bfb4677a76a668",
+        "line_ranges": [
+          {
+            "Single": 7
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_oH6nXZ3ulLKWAHpsYi7ng0iR",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_70678773a95989",
+        "line_ranges": [
+          {
+            "Single": 161
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_nMLAc5UbsvTzjrQeRKtXt1Ry",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 161
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_344f054112b612",
+        "line_ranges": [
+          {
+            "Single": 28
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_v2UHklqElyVQXTrkXZsRPFJr",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 28
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "plugins/volcengine-database/skills/volcengine-rds-mysql/references/api-map.md": [
+      {
+        "hash": "s_c71ee9879916fa::t_5cc35479c0436b",
+        "line_ranges": [
+          {
+            "Range": [
+              23,
+              24
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_erbRxTqD6MK1CxG5emM1I3IW",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  23,
+                  24
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_5d17e87e8b95b6",
+        "line_ranges": [
+          {
+            "Single": 18
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_6r9ukfzgD3ZUd9u1pJACHt4t",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 18
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_f946ebc4060b57",
+        "line_ranges": [
+          {
+            "Range": [
+              57,
+              58
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_V7z9CzJYidbiYtBhVWqCo5jO",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  57,
+                  58
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_93bc6c94f3a3fc",
+        "line_ranges": [
+          {
+            "Range": [
+              27,
+              28
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_l5MYWQQLTJNEX7U5l3ETCBcI",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  27,
+                  28
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_3867e1a5ea1f43",
+        "line_ranges": [
+          {
+            "Single": 130
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_dtiT8xQc1sXe7z4GbpHtN63s",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 130
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "plugins/volcengine-database/skills/volcengine-rds-mysql/references/read-only-inspection.md": [
+      {
+        "hash": "s_c71ee9879916fa::t_1c3f98c7b0452b",
+        "line_ranges": [
+          {
+            "Single": 72
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_Tdf4jgaC8tufb3DZg6VaFIL7",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 72
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_b42f1e77ddf173",
+        "line_ranges": [
+          {
+            "Single": 106
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_ICyjtrA7tvolaSqQRmFtAVwB",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 106
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_51bd0bc0f4534b",
+        "line_ranges": [
+          {
+            "Single": 25
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_IFhAuxX203Xg5EmYZ4dDZ5VE",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 25
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_4bb676828f47a1",
+        "line_ranges": [
+          {
+            "Single": 45
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_VXt5uAioK8N8xi8bOOKjjUBh",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 45
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_c7cf825e0ec2dd",
+        "line_ranges": [
+          {
+            "Single": 149
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_jF4eWvtFMR02lxrlMEYKCu3d",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 149
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_cc317c18b0ef2b",
+        "line_ranges": [
+          {
+            "Single": 87
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_QlCr8uSRBVogqbxtiY7TKU9h",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 87
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_f4bb4ba0764573",
+        "line_ranges": [
+          {
+            "Range": [
+              137,
+              139
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_b0camuD1ENTCu8xLDFCfH67t",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  137,
+                  139
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_f4d98f3b43326e",
+        "line_ranges": [
+          {
+            "Single": 41
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_fp0la8DgIWz3pxoEBxdujB0F",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 41
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_544a20686c9c6f",
+        "line_ranges": [
+          {
+            "Single": 62
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_0jZxPAqjA4BOweqUQH0AfBVG",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 62
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_dccb25fe5b619d",
+        "line_ranges": [
+          {
+            "Range": [
+              115,
+              124
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_1lpPpxwaSBrHm7ueK1p10Jlk",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  115,
+                  124
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_4db8587122b3a8",
+        "line_ranges": [
+          {
+            "Range": [
+              84,
+              86
+            ]
+          },
+          {
+            "Single": 88
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_pkCEaax4Ji6CjDz49loLMMwU",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  84,
+                  86
+                ]
+              },
+              {
+                "Single": 88
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_b955f12fdb1666",
+        "line_ranges": [
+          {
+            "Single": 132
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_Cp6i5ExDhHLyrsMKBHGWhT0V",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 132
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_05d89996b5b8e2",
+        "line_ranges": [
+          {
+            "Single": 61
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_gruaPZDW1ESunGAyPZVCaM4f",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 61
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_ddf3e1149ad87c",
+        "line_ranges": [
+          {
+            "Single": 39
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_QG6Uj0xZ1B8VzIvpt5jDpLzL",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 39
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_47fd39609f7819",
+        "line_ranges": [
+          {
+            "Range": [
+              59,
+              60
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_BTVYaW7g8tmLEJAb0b4Yt3Fw",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  59,
+                  60
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_d4dd1fe4535a21",
+        "line_ranges": [
+          {
+            "Single": 13
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_TDJmLi0qddoTUdBs3mIHW2Hf",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 13
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "plugins/volcengine-database/skills/volcengine-rds-mysql/references/tenant-workflows.md": [
+      {
+        "hash": "s_c71ee9879916fa::t_fb39e423249668",
+        "line_ranges": [
+          {
+            "Single": 87
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_xC942ePQurRAxgPDCPRf6CaG",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 87
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_f849b8db7fb12f",
+        "line_ranges": [
+          {
+            "Range": [
+              65,
+              66
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_URnAbAFCZTrSNjwZ6jzArUhl",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  65,
+                  66
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_8454d9fec9caef",
+        "line_ranges": [
+          {
+            "Range": [
+              11,
+              12
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_dswZrbuHq1PMJB8RUetYczvT",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  11,
+                  12
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_3631092ac56ca9",
+        "line_ranges": [
+          {
+            "Single": 75
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_6OrM0BmWQZim8LZHY1U5z53J",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 75
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "plugins/volcengine-database/skills/volcengine-rds-mysql/references/troubleshooting.md": [
+      {
+        "hash": "s_c71ee9879916fa::t_01519ea6e46503",
+        "line_ranges": [
+          {
+            "Single": 11
+          },
+          {
+            "Range": [
+              13,
+              17
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_8o33kzoQbWC9hocNzTSAoVMj",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 11
+              },
+              {
+                "Range": [
+                  13,
+                  17
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_c71ee9879916fa::t_86aaa0a34176d2",
+        "line_ranges": [
+          {
+            "Single": 18
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_gWmoNFII8IHo5Y7RhlJ7jpZE",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 18
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "remote_transcripts": {
+    "s_c71ee9879916fa": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_01519ea6e46503": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_03ec1cc0dc818a": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_05d89996b5b8e2": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_1c3f98c7b0452b": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_2f598620cd1862": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_344f054112b612": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_3631092ac56ca9": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_3867e1a5ea1f43": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_47fd39609f7819": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_4bb676828f47a1": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_4db8587122b3a8": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_51bd0bc0f4534b": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_544a20686c9c6f": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_598408baf14af6": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_5cc35479c0436b": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_5d17e87e8b95b6": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_70678773a95989": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_7d54bde5fb458d": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_8454d9fec9caef": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_86aaa0a34176d2": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_93bc6c94f3a3fc": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_9b475bbb74f4a1": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_afb8ffa5ad5b19": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_b42f1e77ddf173": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_b955f12fdb1666": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_bfb4677a76a668": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_c7cf825e0ec2dd": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_cc317c18b0ef2b": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_cd0748243ffec6": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_d43ff7c33932f7": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_d4dd1fe4535a21": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_dccb25fe5b619d": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_ddf3e1149ad87c": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_f4bb4ba0764573": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_f4d98f3b43326e": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_f849b8db7fb12f": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_f946ebc4060b57": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_fb39e423249668": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    }
+  }
+}
