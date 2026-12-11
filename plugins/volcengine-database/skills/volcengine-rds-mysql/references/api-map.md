@@ -15,14 +15,17 @@
 
 ## 输入与返回的易错点
 
-- `DescribeAllowLists` 的业务字段 `RegionId` 与 CLI 系统选项 `--region` 分别处理。当前契约说明未传 `RegionId` 会返回空列表；查询某地域的白名单时两者使用用户已选择的同一地域，并核对项目权限。该接口当前没有分页参数和 `Total`，账号级查询一次返回 `AllowLists` 集合，按数组长度统计并说明范围。
+- `DescribeAllowLists` 的业务字段 `RegionId` 与 CLI 系统选项 `--region` 分别处理。当前契约说明未传 `RegionId` 会返回空列表；查询某地域的白名单时两者使用用户已选择的同一地域，并核对项目权限。该接口当前没有分页参数和 `Total`，账号级查询一次返回 `AllowLists` 集合，按数组长度统计并说明范围；一次返回可能已达到上限（本次观察 100 条），不能仅凭该数组声称账号全量。
 - 核查实例关联白名单时传 `InstanceId`；需要匹配 IP/CIDR 或查全网规则时传 `WithIpList=true`，或再查列表详情。未返回规则不能判断来源是否匹配。
 - 指定 `InstanceId` 只返回该实例绑定的列表；实例未绑定时返回空集合，不能回退为地域全量列表来推断实例关联，也不能用地域列表中的规则替实例作答。
 - 官方[详情接口说明](https://docs.volcengine.com/docs/6313/170653)已将 `DescribeDBInstanceDetail` 标记弃用。新任务按字段使用 `DescribeDBInstanceAttribute`、`DescribeDBInstanceNodes`、`DescribeDBInstanceEndpoints`、`DescribeResourceUsage`、`DescribeDBInstanceChargeDetail`、`DescribeDBInstanceHAConfig` 或 `DescribeDBProxy`；不要把旧聚合详情设为必经步骤。明确要求旧接口的任务保留原请求及实际结果，不把仍可调用理解为未弃用。
 - `DescribeDBInstances` 只接受单数 `InstanceId`。按多个 ID 核对时逐个传 `InstanceId`，或先完整枚举再按 ID 本地过滤；`InstanceIds` 等未注册参数可能被静默忽略并返回未过滤列表（exit 0），不能当作批量精确过滤。
+- 对回收站实例按 `InstanceId` 调 `DescribeDBInstances` 可能成功返回 `Total=0`；同一 ID 的 `DescribeDBInstanceAttribute` 仍可能返回 `InstanceStatus=Recycled` 与保留配置。成功空、回收站存在与精确查询失败是三种状态，不能互相替代。
+- 回收站实例的 `DescribeDBInstanceNodes` 可能返回 `NodeStatus=InOperation` 的残留节点，且只含 `Secondary` 或与属性形态不一致；这些记录不证明节点仍在运行。已删除实例备份的归属在 `instanceInfo`（小写开头），其 `InstanceType` 可能是 `Basic` / `HA`，与属性枚举不同；同一 `BackupId` 的 `DownloadStatus` / `ConsistentTime` 也可能因查询范围不同而不同，按来源分别保留。
 - 响应可能同时包含兼容字段，例如 `Instances` / `InstancesInfo`、`Accounts` / `AccountsInfo`、`Databases` / `DatabasesInfo`、`Backups` / `BackupsInfo`、`InstanceParameters` / `Parameters`。先检查类型和内容，确定为同一集合后只选一份统计；不要相加。字段为空、类型不同或内容不一致时保留差异，不强行当作别名。
 - 实例详情可能同时返回 `ConnectionInfo` / `Endpoints` 和 `NodeDetailInfo` / `Nodes`。同样按内容核验，不能将兼容字段重复计为更多终端或节点。
-- 报价响应可能同时返回数值字段和 `DescribeDBInstancePriceDetailStr` 中的字符串金额。它们是同一报价的不同表达，不能重复累计；结合 `BillingMethod`、币种、数量和 `PayablePrice` 解释价格，不因明细 `UnitPrice` 为零或为空就认定整单免费。
+- 报价响应可能同时返回数值字段和 `DescribeDBInstancePriceDetailStr` 中的字符串金额。它们是同一报价的不同表达，不能重复累计；结合 `BillingMethod`、币种、数量和 `PayablePrice` 解释价格，不因明细 `UnitPrice` 为零或为空就认定整单免费。`Currency` 可能为空字符串，未返回时不得补“人民币/CNY/元”。
+- `DescribeDBInstancePriceDetail` 的 `PostPaid` 不要求 `Period`，`PrePaid` 要求 `Period` / `PeriodUnit`；缺时长时真实错误可能是 `MissingParameter: 缺少PrepaidPeriod参数`，不要默认按月或按年报价。
 - 查询过程中资源可能被其他操作释放。列表、属性和节点状态不一致时，用同一 ID 回读并保留采集时间；列表不再返回而属性为 `Released` / `Recycled` 时，按当轮生命周期说明。属性仍可能保留规格、节点数与存储配置，这些不证明节点仍存在或实例仍可用。
 - `rdsmysqlv2` 的成功响应可能标记 `ResponseMetadata.Service=rds_mysql`、`Version=2022-01-01`。这是当前服务的响应标识，不是使用退役的 `2018-01-01` CLI 入口的理由。
 
@@ -51,7 +54,8 @@
 | `DescribeDBInstanceParametersLog` | `InstanceId`、`StartTime` / `EndTime` 为 UTC `yyyy-MM-ddTHH:mm:ssZ`；使用 `PageNumber` / `PageSize`；集合字段为 `ParameterChangeLogs` |
 | `DescribeFailoverLogs` | `InstanceId`、`StartTime` / `EndTime` 为 UTC `yyyy-MM-dd HH:mm:ss`；使用 `Offset` / `Limit`，偏移量从 0 起；兼容集合 `Datas` / `FailoverQueryInfos` 内容相同时只计一次 |
 | `DescribeDBInstanceSpecs` | 可选 `DBEngineVersion`（不传默认 `MySQL_5_7`）、`InstanceType`、`StorageType`、`SpecCode`；规格数组为 `Result.InstanceSpecsInfo`，读取 `SpecCode` 与 `SpecStatus`（见过 `Normal` / `Soldout`）等可用性字段；`SpecStatus` 是当轮可用性，不保证购买或变配成功；无分页参数，一次返回完整数组，不要传 `PageSize` 后假定已分页 |
-| `DescribeDeletedDBInstances` | 账号级回收站列表，集合字段为 `Datas`，配合 `Total` 与 `PageNumber` / `PageSize`；与运行中实例列表是两个集合，首屏不含某 ID 不能断言未删除 |
+| `DescribeDeletedDBInstances` | 账号级回收站列表，集合字段为 `Datas`，配合 `Total` 与 `PageNumber` / `PageSize`；`InstanceStatus` 可为 `Recycled` / `Released`，`InstanceType` 可能是 `HA` 等与运行态不同的枚举，`BackupExpirationTime` 是备份保留到期而非实例可恢复时间；与运行中实例列表是两个集合，首屏不含某 ID 不能断言未删除 |
+| `DescribeDBInstancePriceDetail` | 必填 `ChargeType`、`NodeInfo[]`（`NodeSpec` / `NodeType` / `ZoneId`）、`StorageType`、`StorageSpace`；`PostPaid` 不需周期，`PrePaid` 需 `Period` / `PeriodUnit`（缺失报 `MissingParameter`，错误可能显示 `PrepaidPeriod`）；结果含 `BillingMethod`（`configuration_hourly` / `fixed_price`）、`ChargeItemPrices`、顶层 `PayablePrice` 与 `DescribeDBInstancePriceDetailStr`；`Currency` 可能为空，不能补币种 |
 | `DescribeReadOnlyNodeDelay` | `InstanceId` 与 `NodeId` 均必填（目标为独立只读节点）；缺 `NodeId` 或传 Secondary NodeId 返回 `InvalidParameter`；只返回 `DelayReplicationTime` 与 `NodeId`，这是延迟复制配置，不是实际复制延迟指标；实际延迟取 `DescribeDBInstanceNodes` 的 `SyncDelay`（毫秒） |
 | `DescribeBinlogFiles` | `InstanceId` + `StartTime` + `EndTime` 必填（UTC，单窗不超过 15 天）；可选 `BackupFileNumber`（默认 10，最大 250）与 `Context`（从指定文件的下一条续查）；集合为 `BinlogFiles` + `Context` + `Total`。实测两页各返回一个不同文件且 `Total` 均为 1，尾页为空且 `Context=""`、`Total=0`；不能将首屏 `Total` 当全量终止条件 |
 
@@ -123,7 +127,7 @@ DBW 的数据库类型枚举区分大小写：`InstanceType=MySQL`、`DSType=MyS
 | 连接诊断 | `DescribeDiagnosticsInfos` | `CreateDiagnosticsTask`、`AddDiagnosticsEntity`、`RemoveDiagnosticsEntity` |
 | 数据库代理 | `DescribeDBProxy`、`DescribeDBProxyConfig`、`DescribeDBProxyPriceDetail`（需 `ProxyNodeCustom.CpuNum` 等计费配置） | `ModifyDBProxy`、`ModifyDBProxyConfig`、`ModifyDBProxySpec` |
 
-VPC/子网信息通过 Toolkit 的 `ve vpc` 发现 `DescribeVpcs`、`DescribeSubnets` 等接口后查询；路由、安全组和跨 VPC 连通性也由对应 Toolkit 服务负责。不要把 RDS 白名单、VPC 安全组、数据库账号 Host 限制当成同一项配置。
+VPC/子网信息通过 Toolkit 的 `ve vpc` 发现 `DescribeVpcs`、`DescribeSubnets` 等接口后查询；`DescribeSubnets` 的数组参数使用 `--SubnetIds.N <id>` 形式。返回的 `CidrBlock`、`VpcId`、`ZoneId` 只能证明地址归属，不能证明白名单匹配、路由可达或数据库登录成功；不要把 RDS 白名单、VPC 安全组、数据库账号 Host 限制当成同一项配置。
 
 ## 数据库与账号
 

@@ -8,8 +8,14 @@
 
 | 信号 | 下一步 |
 | --- | --- |
-| `InstanceNotFound`（属性/详情精确查询 404，非 0 退出） | 在当前作用域核对实例 ID、项目与地域；同 ID 的列表成功空集不能替代精确查询的失败结论，也不能据此改写成“实例已删除”。 |
+| `InstanceNotFound`（属性/详情精确查询 404，非 0 退出） | 在当前作用域核对实例 ID、项目与地域；同 ID 的列表成功空集不能替代精确查询的失败结论，也不能据此改写成“实例已删除”。回收站实例也可能不返回 404，而是属性 `InstanceStatus=Recycled`；先查回收站列表再下结论。 |
 | `InstanceNotFound`（DBW 审计明细 404） | 审计未开启或 DBW 未联动时，已存在实例也可能返回该错误；回读 RDS 属性确认生命周期，不能推断实例不存在。 |
+| `MissingParameter`（`DescribeBackups` 缺 `InstanceId`） | 常规备份查询必须带 InstanceId；只有 `Option.ResultFilter=DeletedInstanceBackupOnly` 才允许省略。该项错误不等同于没有备份，补参数或改用已删除备份过滤后重查。 |
+| `MissingParameter`（PrePaid 价格缺时长） | 真实错误可能显示 `PrepaidPeriod`；向用户确认 `Period` 与 `PeriodUnit` 后重查，不默认按月/按年，也不据此给出确定报价。 |
+| `InvalidParameter`（任务窗口超过 7 天） | 按契约拆分原窗口并去重边界记录，不缩短窗口后声称完成原查询。 |
+| `InvalidParameter`（binlog 窗口超过 15 天） | 按契约拆分原窗口，保留 `BackupFileNumber` / `Context` 语义，不把超限错误当作没有 binlog。 |
+| `ParamError`（DBW `not a valid DSType string`） | 检查 `InstanceType` / `DSType` 枚举大小写与服务归属；DBW 使用 `MySQL`，参数模板使用 `Mysql`，不能互换。 |
+| `unknown flag` / 包装器参数错误 | 读取当前 `--help` 或改用 `--body` 重试一次；仍失败则保留原始错误并标未取得，不切换到旧版接口、不补造返回。 |
 | `AuditLogDisabled`（DBW 审计配置 400） | 审计功能未开启，属于功能状态，不是权限或参数错误；报告未开启，不尝试开启或修改配置。 |
 | `ParamError`（慢日志时间字段 `expected int32`） | 时间为 Unix 秒；换算后按用户原时间窗重查，不缩短窗口或改成当前时段。 |
 | `ParamError`（DBW `instanceType must be set`） | 按接口导航补 `InstanceType=MySQL` 后沿用原窗口重查。 |
