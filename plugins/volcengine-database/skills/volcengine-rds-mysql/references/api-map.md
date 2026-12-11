@@ -49,13 +49,15 @@
 | `ListParameterTemplates` | `Limit`（1～100，默认 10）/ `Offset`（从 0 起）分页，不接受实例列表的分页语义；类型字段为 `TemplateType=Mysql`，不是 DBW 的 `MySQL`；兼容集合为 `Datas` / `TemplateInfos`，配合 `Total`，按 `TemplateId` 去重；列表的 `ParameterNum` 与 `TemplateParams` 分别解释 |
 | `DescribeNonWhiteSessionList` | 必填 `InstanceIds` JSON 数组，最多 10 个实例；结果为 `NonWhiteSessions` 与 `TotalCount`，没有 `Total`；该接口没有分页字段，成功 `null` 与计数 0 分别保留；查询不授权调用 `CleanNonWhiteSession` |
 | `DescribeDBProxy` | `InstanceId`；结果在 `Result.ProxyDetail`，读取其中 `DBProxyStatus`、`Charged`、`ProxyResourceInfo.CurrentProxyCpuNum` / `MinProxyCpuNum` / `MaxProxyCpuNum`；代理关闭时为 `Shutdown` 且当前 CPU 为 0 |
-| `DescribeBackups` | 常规查询必填 `InstanceId`，缺省返回 `MissingParameter`；仅 `Option.ResultFilter=DeletedInstanceBackupOnly` 时允许省略，并可用 `ProjectName` 限定已删除实例备份。可选 `BackupId` / `BackupStatus` / `BackupType` / `BackupMethod` / `CreateType`，`PageNumber` / `PageSize`（1～1000）；默认按开始时间排序，不是完成时间。`BackupId` 与 `InstanceId` 不匹配时可成功返回 `Total=0` 且不返回数组，不能跨实例取备份；无效实例 ID 的错误与成功空结果分别记录 |
-| `DescribeTasks` | `TaskId` 或 `CreationStartTime` + `CreationEndTime` 二选一；时间为 UTC `yyyy-MM-ddTHH:mm:ssZ`，单窗跨度不超过 7 天（超过返回 `InvalidParameter`）；`PageNumber` 与 `PageSize` 均必填（缺任一返回 `MissingParameter`）；集合字段为 `Datas`；`DescribeTaskDetail` 结果在 `Result.TaskInfo`；`DescribePlannedEvents` 返回 `PlannedEvents` + `Total` |
+| `DescribeBackups` | 常规查询必填 `InstanceId`，缺省返回 `MissingParameter`；仅 `Option.ResultFilter=DeletedInstanceBackupOnly` 时允许省略，并可用 `ProjectName` 限定已删除实例备份。可选 `BackupId` / `BackupStatus` / `BackupType` / `BackupMethod` / `CreateType`，`PageNumber` / `PageSize`（1～1000）；默认按开始时间排序，不是完成时间。`BackupId` 与 `InstanceId` 不匹配时可成功返回 `Total=0` 且不返回数组，不能跨实例取备份；无效实例 ID 的错误与成功空结果分别记录。已删除备份口径的 `DownloadStatus` 可能统一为 `Success`（本轮 1000/1000），不能当真实下载状态；账号级 `Total` 会随备份增长（本轮 1033→1035），页数按当轮 Total 计算 |
+| `DescribeTasks` | `TaskId` 或 `CreationStartTime` + `CreationEndTime` 二选一；时间为 UTC `yyyy-MM-ddTHH:mm:ssZ`，单窗跨度不超过 7 天（超过返回 `InvalidParameter`）；`PageNumber` 与 `PageSize` 均必填（缺任一返回 `MissingParameter`）；集合字段为 `Datas`；`DescribeTaskDetail` 结果在 `Result.TaskInfo`；`DescribePlannedEvents` 返回 `PlannedEvents` + `Total`。任务是滚动窗口，同一实例不同起止的 7 天窗口结果可能不同，空结果必须带精确窗口 |
 | `DescribeDBInstanceParametersLog` | `InstanceId`、`StartTime` / `EndTime` 为 UTC `yyyy-MM-ddTHH:mm:ssZ`；使用 `PageNumber` / `PageSize`；集合字段为 `ParameterChangeLogs` |
-| `DescribeFailoverLogs` | `InstanceId`、`StartTime` / `EndTime` 为 UTC `yyyy-MM-dd HH:mm:ss`；使用 `Offset` / `Limit`，偏移量从 0 起；兼容集合 `Datas` / `FailoverQueryInfos` 内容相同时只计一次 |
+| `DescribeFailoverLogs` | `InstanceId`、`StartTime` / `EndTime` 为空格分隔 `yyyy-MM-dd HH:mm:ss`（文档写 UTC，本次实例实测按本地 UTC+8 解释，需用 `Details` 内 +08:00 时间戳与 Unix 秒核验）、`Offset` / `Limit`；无 7 天限制；`Datas` 与 `FailoverQueryInfos` 内容重复只计一次；外层 `OldMaster` / `NewMaster` 可能与 `Details` 内 old/new 不一致，以内层为准 |
 | `DescribeDBInstanceSpecs` | 可选 `DBEngineVersion`（不传默认 `MySQL_5_7`）、`InstanceType`、`StorageType`、`SpecCode`；规格数组为 `Result.InstanceSpecsInfo`，读取 `SpecCode` 与 `SpecStatus`（见过 `Normal` / `Soldout`）等可用性字段；`SpecStatus` 是当轮可用性，不保证购买或变配成功；无分页参数，一次返回完整数组，不要传 `PageSize` 后假定已分页 |
 | `DescribeDeletedDBInstances` | 账号级回收站列表，集合字段为 `Datas`，配合 `Total` 与 `PageNumber` / `PageSize`；`InstanceStatus` 可为 `Recycled` / `Released`，`InstanceType` 可能是 `HA` 等与运行态不同的枚举，`BackupExpirationTime` 是备份保留到期而非实例可恢复时间；与运行中实例列表是两个集合，首屏不含某 ID 不能断言未删除 |
-| `DescribeDBInstancePriceDetail` | 必填 `ChargeType`、`NodeInfo[]`（`NodeSpec` / `NodeType` / `ZoneId`）、`StorageType`、`StorageSpace`；`PostPaid` 不需周期，`PrePaid` 需 `Period` / `PeriodUnit`（缺失报 `MissingParameter`，错误可能显示 `PrepaidPeriod`）；结果含 `BillingMethod`（`configuration_hourly` / `fixed_price`）、`ChargeItemPrices`、顶层 `PayablePrice` 与 `DescribeDBInstancePriceDetailStr`；`Currency` 可能为空，不能补币种 |
+| `DescribeDBInstancePriceDetail` | 必填 `ChargeType`、`NodeInfo[]`（`NodeSpec` / `NodeType` / `ZoneId`）、`StorageType`、`StorageSpace`；`PostPaid` 不需周期，`PrePaid` 需 `Period` / `PeriodUnit`（缺失报 `MissingParameter`，错误可能显示 `PrepaidPeriod`）；结果含 `BillingMethod`（`configuration_hourly` / `fixed_price`）、`ChargeItemPrices`、顶层 `PayablePrice` 与 `DescribeDBInstancePriceDetailStr`；`Currency` 可能为空且同一实例重复调用可能变化，逐次记录，不能补币种 |
+| `DescribeDBProxyPriceDetail` | `InstanceId` 必填，`ProxyNodeCustom.CpuNum` 服务端要求合法值；返回 `ChargeItemPrices`（Proxy）与顶层金额、`Currency`。实测 2 CPU 为 0 元免费档，3/4 CPU 才有金额；`Charged=true` 不等于价格大于 0，代理价格与实例报价的币种相互独立 |
+| `DescribeDBInstanceEngineMinorVersions` | `InstanceId` / `InstanceIds` 可选；只返回 `KernelVersions` 数组，无分页与 `Total`。即使传 `InstanceId` 也可能混有 5.7/8.0/8.4 条目（本轮 13 条），必须按当前 `DBEngineVersion` 同线过滤并与 `CurrentKernelVersion` 比较 |
 | `DescribeReadOnlyNodeDelay` | `InstanceId` 与 `NodeId` 均必填（目标为独立只读节点）；缺 `NodeId` 或传 Secondary NodeId 返回 `InvalidParameter`；只返回 `DelayReplicationTime` 与 `NodeId`，这是延迟复制配置，不是实际复制延迟指标；实际延迟取 `DescribeDBInstanceNodes` 的 `SyncDelay`（毫秒） |
 | `DescribeBinlogFiles` | `InstanceId` + `StartTime` + `EndTime` 必填（UTC，单窗不超过 15 天）；可选 `BackupFileNumber`（默认 10，最大 250）与 `Context`（从指定文件的下一条续查）；集合为 `BinlogFiles` + `Context` + `Total`。实测两页各返回一个不同文件且 `Total` 均为 1，尾页为空且 `Context=""`、`Total=0`；不能将首屏 `Total` 当全量终止条件 |
 
@@ -145,7 +147,7 @@ VPC/子网信息通过 Toolkit 的 `ve vpc` 发现 `DescribeVpcs`、`DescribeSub
 | --- | --- | --- |
 | 数据/日志备份 | `DescribeBackupPolicy`、`DescribeBackups`、`DescribeBackupStats`、`DescribeBinlogFiles` | `CreateBackup`、`CreateBinlogBackup`、`ModifyBackupPolicy`、`ModifyBackupName`、`DeleteDataBackup` |
 | PITR 与恢复 | `DescribeRecoverableTime`、备份状态、目标实例详情 | `RestoreToNewInstance`、`RestoreToExistedInstance`、`RebuildDBInstance` |
-| 跨地域备份 | `DescribeAvailableCrossRegion`（必填业务 `RegionId`，返回 `Regions` 数组）、`DescribeCrossBackupPolicy`（返回扁平 `BackupEnabled` / `LogBackupEnabled` 等）、`DescribeCrossRegionBackupDBInstances` | `ModifyCrossBackupPolicy`、`RestoreToCrossRegionInstance` |
+| 跨地域备份 | `DescribeAvailableCrossRegion`（必填业务 `RegionId`，返回 `Regions` 数组，本次 cn-beijing 为 cn-shanghai/cn-guangzhou）、`DescribeCrossBackupPolicy`（实例级，返回扁平 `BackupEnabled` / `LogBackupEnabled` / `CrossBackupAllRetention`）、`DescribeCrossRegionBackupDBInstances`（账号级但按源地域分区、含历史实例，`PageNumber` 可能不推进，需按 InstanceId 去重；可用 `--InstanceId` 过滤做单实例交叉核对） | `ModifyCrossBackupPolicy`、`RestoreToCrossRegionInstance` |
 | 下载与加密 | `DescribeBackupEncryptionStatus`（返回 `DataEncryptionStatus` / `LogEncryptionStatus`）、`DescribeBackupDecryptionKey`、`GetBackupDownloadLink` | `ModifyBackupEncryptionPolicy`、`ModifyBackupPublicAccessPolicy`、`DownloadBackup` |
 
 查询解密密钥与生成下载链接会返回敏感内容，不属于普通盘点所需证据。只在用户明确需要时使用，不输出密钥、签名 URL 或访问令牌。禁止将备份明文或含业务数据的文件提交进仓库。
@@ -155,12 +157,16 @@ VPC/子网信息通过 Toolkit 的 `ve vpc` 发现 `DescribeVpcs`、`DescribeSub
 | 任务 | 查询 | 有状态动作 |
 | --- | --- | --- |
 | 参数与模板 | `DescribeDBInstanceParameters`、`DescribeDBInstanceParametersLog`、`ListParameterTemplates`（`Limit` / `Offset` 分页，不是 `PageNumber` / `PageSize`；兼容集合 `Datas` / `TemplateInfos` + `Total`，不重复计数）、`DescribeParameterTemplate`、`DescribeApplyParameterTemplate`、`DescribeDBNodeParameterDifferences` | `ModifyDBInstanceParameters`、`CreateParameterTemplate`、`ModifyParameterTemplate`、`CopyParameterTemplate`、`SaveAsParameterTemplate`、`DeleteParameterTemplate` |
-| 引擎升级 | `DescribeDBInstanceEngineMinorVersions`（`KernelVersions`）、`DescribeUpgradeEngineMajorVersionPrecheckResult`（`PrecheckResults`） | `UpgradeDBInstanceEngineMajorVersionPrecheck`、`UpgradeDBInstanceEngineMajorVersion`、`UpgradeDBInstanceEngineMinorVersion`、`ModifyDBInstanceAutoUpgradeEngineMinorVersion` |
+| 引擎升级 | `DescribeDBInstanceEngineMinorVersions`（`KernelVersions`，可能混跨大版本，需按当前同线过滤）、`DescribeUpgradeEngineMajorVersionPrecheckResult`（`PrecheckResults`） | `UpgradeDBInstanceEngineMajorVersionPrecheck`、`UpgradeDBInstanceEngineMajorVersion`、`UpgradeDBInstanceEngineMinorVersion`、`ModifyDBInstanceAutoUpgradeEngineMinorVersion` |
 | 高可用与复制 | `DescribeDBInstanceHAConfig`、`DescribeFailoverLogs`、`DescribeReadOnlyNodeDelay` | `SwitchDBInstanceHA`、`ModifyDBInstanceSyncMode`、`ModifyReadOnlyNodeDelayReplicationTime`、`MigrateToOtherZone`、`ModifyDBInstanceGlobalReadOnly` |
 | 蓝绿部署 | `DescribeDBBlueGreenInstance`、`DescribeDBBlueGreenDifferences`、`DescribeDBSwitchBlueGreenPrecheck` | `CreateDBBlueGreenInstance`、`RebuildDBGreenInstance`、`SwitchDBPrecheckBlueGreen`、`SwitchDBBlueGreen`、`DeleteDBBlueGreenRelation` |
 | 灾备 | `DescribeDisasterRecoveryRegions`（返回 `Regions` 对象数组）、`DescribeDBDisasterRecoveryInstances`（必填 `InstanceId`） | `CreateDrDBInstance`、`RebuildDrInstance`、`SwitchDrInstanceToMaster` |
 
 `DescribeDBBlueGreenInstance` / `DescribeDBDisasterRecoveryInstances` 在无蓝绿关系或未配置灾备时可能返回空 `Result` 对象；`DescribeUpgradeEngineMajorVersionPrecheckResult` 的 `PrecheckResults` 可能为 `null`。空对象、`null` 与接口失败分别表述，不能据此断言实例异常。
+
+`DescribePlannedEvents` 的 `Status=Success` 只描述该历史事件的执行结果，不证明当前内核已是最新；`JobParams.NowVersionSetID` 与 `NewVersionSetID` 相同表示该事件未体现版本集变化；计划时间可能早于当前，按时间判断过去/未来，不把过去事件写成待执行。
+
+参数接口未返回 `lower_case_table_names` 时，先查属性接口的 `LowerCaseTableNames`；属性有值时以属性为准并标注来源，两者都缺失才标未知，不能判 0。
 
 用户要“切换预检查结果/兼容性阻塞项”时，即使尚未确认存在蓝绿关系，也要实际调用 `DescribeDBSwitchBlueGreenPrecheck` 并保留其原始回执或真实错误分支；`DescribeDBBlueGreenInstance` 只给关系与状态，不能替代预检查结果。`SwitchDBPrecheckBlueGreen` 是会创建任务的有状态动作，与只读预检查分开，未授权不调用。
 
