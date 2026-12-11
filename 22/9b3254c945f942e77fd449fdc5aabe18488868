@@ -1,0 +1,66 @@
+plugins/volcengine-database/skills/volcengine-rds-mysql/SKILL.md
+  s_c71ee9879916fa::t_8fba38a60c3451 34-35 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"call_vBtRs7amkgTpOw62P2VNPcxB","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[34,35]}]}]}
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "229b3254c945f942e77fd449fdc5aabe18488868",
+  "prompts": {},
+  "sessions": {
+    "s_c71ee9879916fa": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6b1b850e35618448265faf55",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "sunjiachao.st <sunjiachao.st@bytedance.com>"
+    }
+  },
+  "attestation_metadata": {
+    "plugins/volcengine-database/skills/volcengine-rds-mysql/SKILL.md": [
+      {
+        "hash": "s_c71ee9879916fa::t_8fba38a60c3451",
+        "line_ranges": [
+          {
+            "Range": [
+              34,
+              35
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "call_vBtRs7amkgTpOw62P2VNPcxB",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  34,
+                  35
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "remote_transcripts": {
+    "s_c71ee9879916fa": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_c71ee9879916fa::t_8fba38a60c3451": {
+      "tool": "trae",
+      "conversation_id": "6b1b850e35618448265faf55",
+      "session_id": "6b1b850e35618448265faf55",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    }
+  }
+}
