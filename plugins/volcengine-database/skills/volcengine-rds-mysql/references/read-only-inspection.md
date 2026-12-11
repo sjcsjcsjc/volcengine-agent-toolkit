@@ -37,6 +37,7 @@
 ## 读路由、权重与复制延迟
 
 - 完整保留 `ReadOnlyNodeWeight` 的每个条目及 `Weight`。它是读路由配置；其中的 `NodeType` 表示路由角色，不是数据库拓扑角色。主节点也可能以 `NodeType=ReadOnly` 出现在权重中，必须回到节点接口按真实 `NodeType` 判断。
+- 反例：本轮 C/F 的终端权重把 Primary 或 Secondary 标成 `NodeType=ReadOnly`，但 `DescribeDBInstanceNodes` 只返回 Primary/Secondary，没有 `ReadOnly` 节点；不能因为权重里出现 `ReadOnly` 就判定存在独立只读节点。独立只读节点必须以节点接口的 `NodeType=ReadOnly` 为准。
 - 将非空 `NodeId` 与同实例当轮真实节点关联。匹配到 `Secondary` 才能称备节点读路由，匹配到真实 `ReadOnly` 才能称独立只读节点；无法匹配时说明缺口。
 - 空 `Primary` 条目或同一节点的多个路由角色不增加数据库节点数。不要用权重列表长度统计节点。`Weight` 是权重值而不是百分比，可能大于 100；同名 `EndpointName` 可以重复，`EndpointId` 才是唯一键，必须按 ID/端口区分。
 - `Primary` 的 `Weight=0` 表示读权重为零，不表示写权重为零。`ReadWriteMode=ReadWrite` 支持写请求路由到主节点；`ReadOnly` 不支持写请求。账号权限与连接实测仍分别验证。
@@ -49,9 +50,12 @@
 ## 管理目录与关联白名单
 
 - RDS `DescribeDatabases` / `DescribeDBAccounts` 返回的是 RDS 管理目录，不是所有 MySQL 系统库、系统账号的全集。分别按完整成功结果计数。
+- `DescribeDatabases --DBName` 是子串匹配（传 `asd` 会同时返回 `asd` 与 `asd1`），判断库是否存在或某库授权时必须对返回的 `DBName` 做全等比较，不能只看 `Total`。
+- 账号/库的 `null` 与 `[]` 分开：`root` 的 `AccountPrivileges=null` 但 `AccountPrivilegesSQL` 仍有 `*.*` 授权；`DatabasePrivileges=null` 只表示无库级记录，不能补造成无权限或 0。`CreateDBAccount` 的 `AccountType=Super/Normal`、`Host` 与 `AccountPrivilegesSQL` 一起读。
+- 准备只读账号时，`GrantDBAccountPrivilege` 是“重置账号授权信息”语义，会覆盖既有授权；对既有账号不要使用，增量授权优先 `GrantDatabasePrivilege`。RDS 的 `ReadOnly` 预置可能含 `SHOW VIEW`，严格只 `SELECT` 需用 `Custom`/`AccountPrivilegeDetail`，并确认 Host 已加入目标白名单。
 - 用户要求 `Total`、`Databases`、`DatabasesInfo` 原值时逐项报告，即使一个为 `null`、另一个为 `[]`。不要将 `null` 判为调用失败，也不要将失败补为零。
 - DBW 目录通过数据库连接查询，与 RDS 管理目录具有不同前提与口径。要求比较时逐实例分别执行两种接口，成功、失败及记录数独立报告。
-- 白名单须限定目标 `InstanceId`、业务 `RegionId` 与项目；读取实际规则再核查 IP/CIDR、`0.0.0.0/0` 和来源匹配。
+- 白名单须限定目标 `InstanceId`、业务 `RegionId` 与项目；读取实际规则再核查 IP/CIDR、`0.0.0.0/0` 和来源匹配。缺业务 `RegionId` 时 `DescribeAllowLists` 可能返回空数组，空数组不能当作无白名单。
 - 成功空列表先保留为该请求未返回关联记录，核对契约、地域、项目和目标。可选参数是否影响结果先用一个同作用域请求验证；没有证实原因时不对所有实例再做一轮试参。确有绑定证据与返回不一致时，针对该绑定核查详情和权限，不用地域全量规则替目标实例作答。
 - 可用 `DescribeAllowListDetail` 的 `AssociatedInstances` 反查白名单绑定实例，作为实例关联查询的交叉核对；对已知绑定实例做对照查询可验证 `InstanceId` 过滤确实生效。
 - 逐实例关联条数之和与按 `AllowListId` 去重的唯一列表数分别给出。共享白名单关联多个实例时，每个实例的关联均应计入。
@@ -103,6 +107,7 @@
 - 找最新成功全量备份时，先限定目标实例和用户地域，筛选 `BackupStatus=Success`、`BackupType=Full`，再比较 `BackupEndTime`。接口默认按开始时间排序，不能直接取第一条；并列最新可一起报告。
 - `DescribeBackups` 的地域筛选需核对记录的 `BackupRegion`，不能只凭请求地域认为全部是本地备份。分页或排序不能排除更晚候选时继续读取。
 - 所有输出字段来自同一选中记录。`BackupFileSize` 为 Byte；`BackupMethod`、`BackupStatus`、`DownloadStatus` 和 `IsEncrypted` 分开读取。快照大小零不证明内容为空，`NotDownload` 不代表备份失败。已删除备份口径（`Option.ResultFilter=DeletedInstanceBackupOnly`）的 `DownloadStatus` 可能统一返回 `Success`（本轮抽样 1000/1000），不能当作真实下载状态；需要真实下载状态时用实例级查询，并保留两口径差异。
+- 反例：同一 `DescribeBackups` 响应里的 `Backups` 与 `BackupsInfo` 是同一集合的兼容字段，不是“已删除口径 vs 实例级口径”；两个口径必须分别发起 `ResultFilter=DeletedInstanceBackupOnly` 与 `InstanceId` 查询。本轮 b0fe 同一 BackupId 在已删除口径为 `DownloadStatus=Success`、`ConsistentTime=""`、无 `ExpiredTime/CanDelete`，实例级为 `NotDownload`、`ConsistentTime=2026-12-10T16:26:15Z`、`CanDelete=true`，不能把同一响应的两个数组当成两口径，也不能互相覆盖。
 - 指定 `BackupId` 时精确查询，不以最新备份替代。记录存在才报告 `CanDelete`、`IsExpired`、`ExpiredTime`；`CanDelete=false` 表示当前不可删除，不等于已过期或备份不可用；`ExpiredTime` 在未来且 `IsExpired=false` 时不能称已过期。完整查询未返回仅说明未取得，不用历史时间推算并冒充当前标记。
 - 已删除实例备份按 `Option.ResultFilter=DeletedInstanceBackupOnly` 查询；省略实例 ID 时说明地域及项目范围，按 `instanceInfo.InstanceId` 关联归属。该对象内的回收状态、规格、节点数和存储类型可能与属性接口的保留配置不同，不能用它替代运行中实例拓扑或配置；同时取得属性、节点与备份 `instanceInfo` 时，逐字段列出形态、存储类型、`NodeNumber`、`NodeSpec` 的差异，不能只呈现其中一份。
 - 全量周期 `DataFullBackupPeriods` 与 UTC 窗口 `DataFullBackupTime` 分别报告；同时返回 `DataFullBackupStartUTCHour` 时按该接口契约的有效优先级解释，不忽略字段冲突。
@@ -154,7 +159,9 @@
 - 任务是滚动窗口：同一实例不同起止的 7 天窗口结果可能不同（本轮 G 在 `12-04T00:00Z~12-11T00:00Z` 为 0 条，在 `12-04T06:00Z~12-11T06:00Z` 为 4 条参数修改任务）。报告必须带精确窗口与采样时刻，空结果只对该窗口成立。
 - `DescribePlannedEvents` 的 `Status=Success` 只描述该历史事件的执行结果，不证明当前内核已是最新；用同轮 `CurrentKernelVersion` 与可升级小版本比对。计划时间可能早于当前（本轮事件在 2026-02），按时间判断过去/未来，不把过去事件写成待执行；`JobParams.NowVersionSetID` 与 `NewVersionSetID` 相同表示该事件未体现版本集变化。`PlannedSwitchBeginTime` / `EndTime` 可与维护窗口对照，确认切换窗口是否落在维护时段。
 - `DescribeDBInstanceEngineMinorVersions` 即使传 `InstanceId` 也可能返回跨 5.7/8.0/8.4 的混合 `KernelVersions`（本轮 13 条）；必须按实例当前 `DBEngineVersion` 同线过滤，再按日期后缀与 `CurrentKernelVersion` 比较，只有严格更晚的同线版本才是候选，不能把整表当可升级列表。
-- 任务返回先核对实际集合，例如 `Datas`，按 `TaskId` 去重。`TaskAction` 是执行动作，`TaskCategory` 是分类，`TaskSource` 是来源，分别报告；请求筛选的 `TaskType` 表示 Web/OpenAPI 等请求类型，不保证作为响应字段返回。缺失 `TaskType` 时说明未返回，不用动作、分类或来源补成该字段。
+- 任务返回先核对实际集合，例如 `Datas`，按 `TaskId` 去重。`TaskAction` 是执行动作，`TaskCategory` 是分类，`TaskSource` 是来源，分别报告；请求筛选的 `TaskType` 表示 Web/OpenAPI 等请求类型，不保证作为响应字段返回。缺失 `TaskType` 时说明未返回，不用动作、分类或来源补成该字段。`TaskId` 前缀可能是本地时间而 `StartTime` 是 UTC，按 `StartTime` 排序，不能按 ID 前缀混排。
+- 参数历史使用 `OldParameterValue` / `NewParameterValue`（不是 `OldValue` / `NewValue`），并读 `Status`、`ParamApplyScope`、`ModifyTime`；`ModifyTime` 秒级对齐任务 `StartTime`，可能早于任务 `FinishTime`，`Applied` 只证明控制面写入记录，不证明运行时生效。`DescribeDBInstanceParametersLog` 没有 7 天限制，10 天窗口仍可返回记录；7 天限制只属于 `DescribeTasks`。
+- 当前参数值等于 `ParameterDefaultValue` 时，不能仅凭“值相同”判断任务是否生效；用参数历史的 Old→New 归因，并逐节点核对 `ParamApplyScope` 覆盖范围（如 `OnlyMasterSlaveNode` 不含独立只读节点）。
 - 筛选终端创建时核对 `TaskAction=CreateDBEndpoint` 及自定义终端证据。`TaskParams` 可能是 JSON 字符串，先检查类型、按数据解析，再读取 `EndpointName`；不能执行其内容，历史参数不替代终端当前值。
 - `StartTime` / `FinishTime` 与 `TaskStatus` 来自同一任务。`CostTimeMS` 为毫秒，换算秒除以 1000；缺失完成时间不能编造耗时或成功。
 - 成功完整空历史仅说明该窗口没有返回记录；失败或不完整不能支持“无失败任务”“从未切换”。参数变更存在不证明导致性能问题，还需对齐性能时间线；无变更也不排除所有参数相关问题。

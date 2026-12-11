@@ -4,7 +4,7 @@ description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节
 license: MIT
 allowed-tools: Bash, Read
 metadata:
-  version: "1.12.0"
+  version: "1.14.0"
   openclaw:
     requires:
       bins:
@@ -31,8 +31,9 @@ metadata:
 - 禁止用 `NodeDifferentParameters=[]`、单个节点结果或一次默认查询推断所有节点参数一致；实例级默认查询只承诺主备，独立只读节点需显式 `NodeId`。
 - 包装器报 `unknown flag`、参数或枚举错误时，读取当前 `--help` 或改用 `--body` 重试一次；仍失败则保留原始错误，不切换到旧版接口或补造数据。Action 不在当前 CLI 列表时，先用 `ve rdsmysqlv2 --help` 确认可用 Action 或用等价接口，不反复换 `--version` / `--region` / `--force` 或底层二进制试错。
 - 禁止用备份、列表、历史或其他实例的相近字段补当前配置；字段未返回就写未返回。`SyncDelay`、权重、延迟等瞬态值须标注所属节点/实例与采样时刻。
-- 不直接调用底层二进制、SDK 或手写 HTTP 替代 `ve`；包装器缺陷保留真实错误并说明缺口，不绕行。
+- 不直接调用底层二进制、SDK 或手写 HTTP 替代 `ve`；包装器缺陷保留真实错误并说明缺口，不绕行。包装器/入口异常、凭据不可用或环境禁止读取凭据时立即停止：不改用同目录底层二进制、其他 `ve` 副本、SDK 或手写 HTTP，不读取 `/var/run/secrets/iam/credential` 等凭据文件，也不把 AK/SK/Token 注入环境；只保留最初真实错误并报告缺口。
 - 未在当轮回执或官方正文核验的单位、保留语义、枚举含义，标为待核验，不用确定语气。
+- 工具输出被截断、省略或只显示部分数组时，必须用 `--query`、分页、单条查询或保存脱敏文件后读取补齐；不得把自己脚本里的字面量、历史值或记忆值打印出来冒充当轮回执。
 
 ## Toolkit 执行边界
 
