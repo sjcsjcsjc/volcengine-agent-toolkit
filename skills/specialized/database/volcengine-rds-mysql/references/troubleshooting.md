@@ -16,7 +16,7 @@
 | `InvalidParameter`（binlog 窗口超过 15 天） | 按契约拆分原窗口，保留 `BackupFileNumber` / `Context` 语义，不把超限错误当作没有 binlog。 |
 | `ParamError`（DBW `not a valid DSType string`） | 检查 `InstanceType` / `DSType` 枚举大小写与服务归属；DBW 使用 `MySQL`，参数模板使用 `Mysql`，不能互换。 |
 | `unknown flag` / 包装器参数错误 | 读取当前 `--help` 或改用 `--body` 重试一次；仍失败则保留原始错误并标未取得，不切换到旧版接口、不补造返回。 |
-| `exec: rdsmysqlv2: not found`（包装器转发缺陷） | 已知缺陷；允许降级到同目录官方 `linux_amd64_ve` 继续只读查询，并在答复中注明降级路径。只读、不得读取/注入凭据，不得改用 SDK、手写 HTTP、第三份二进制或改写包装器。 |
+| `exec: rdsmysqlv2: not found`（包装器转发缺陷） | 已知缺陷；允许降级到同目录官方 `linux_amd64_ve` 继续只读查询，并在答复中注明降级路径。降级前确认目标 Action 在该二进制 `--help` 中已注册；未注册时不要断言服务端无此 Action，也不要用其他接口推断，优先切回完整 `ve` 或记录注册表缺口。只读、不得读取/注入凭据，不得改用 SDK、手写 HTTP、第三份二进制或改写包装器。 |
 | `AuditLogDisabled`（DBW 审计配置 400） | 审计功能未开启，属于功能状态，不是权限或参数错误；报告未开启，不尝试开启或修改配置。 |
 | `ParamError`（慢日志时间字段 `expected int32`） | 时间为 Unix 秒；换算后按用户原时间窗重查，不缩短窗口或改成当前时段。 |
 | `ParamError`（DBW `instanceType must be set`） | 按接口导航补 `InstanceType=MySQL` 后沿用原窗口重查。 |
