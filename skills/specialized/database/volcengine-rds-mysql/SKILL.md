@@ -33,18 +33,18 @@ metadata:
 - 禁止用 `NodeDifferentParameters=[]`、单个节点结果或一次默认查询推断所有节点参数一致；实例级默认查询只承诺主备，独立只读节点需显式 `NodeId`。终端 `ReadOnlyNodeWeight` 里的 `NodeType=ReadOnly` 是路由角色，不是独立只读节点；必须用 `DescribeDBInstanceNodes` 的 `NodeType=ReadOnly` 判定。主节点或 Secondary 也可能在权重中显示 ReadOnly，不能据此判定存在独立只读节点。
 - 禁止在答案中补充题面未要求的机制解释、默认行为、版本差异、字段语义、生命周期规则或“最佳实践”，除非当轮回执、本 skill 或本次实际读取的官方正文有明文；无来源的推测、常识性解释、外部知识一律删除或标“未核验/未取得”。确定语气只用于有来源的事实。
 - 禁止读取或展示包装器/启动脚本正文（`cat`/`head`/`sed`/`Read` `/usr/local/bin/ve` 等），也不执行 `env` / `printenv` / `set` / `grep` 检索环境变量；这些输出可能包含凭据读取逻辑或变量名并污染轨迹。入口问题只依据报错文本与 `--help`。
-- 禁止使用 `npx`、`npm`、重新安装/下载、复制 CLI 或第三份二进制；唯一允许的降级是包装器对某 service 报 `not found` 时改用同目录官方 `linux_amd64_ve`，仅替换该 service，其他 service 继续用完整 `ve`。
+- 禁止使用 `npx`/`npm` 在线安装未知版本、复制 CLI 或第三方二进制；降级优先用同目录官方 `linux_amd64_ve`，仅替换报 `not found` 的 service，其他 service 继续用完整 `ve`。仅当该二进制 `--help` 确认未注册任务必需 Action 时，才允许使用环境中已安装/已缓存的官方 `@volcengine/cli` 副本（如 `npx @volcengine/cli@2.0.9`，仍属官方 ve CLI）补齐只读查询，并在答复中注明版本与降级路径；不得借此读取凭据、改用 SDK、手写 HTTP 或第三方工具。
 - 禁止对写接口执行带值的 `--help`（`--help true`、`--help=true`、`--help <value>`）或任何可能发出真实请求的试探；`--help` 只能单独使用。写接口帮助若报 `must set value` 等错误立即停止，不改用带值形式。只读接口的 `--help --detail` 报错时改用无值 `--help` 或官方正文。
 - 题面限定“只查询/只准备/未确认不执行”时，只允许只读 Describe/List/Get、只读帮助和本地时间/文件统计；禁止 `ve docs search/fetch`、网页/浏览器抓取、SDK 或任何非只读调用。
-- Action 未注册（`unknown command`/`not found`/未注册）时只确认一次并记录缺口；不换位置参数、单复数别名、旧版入口、其他 CLI 或重复裸调用。同一失败原因不得连续重试；同一 Action 的 `--help` 只读一次，枚举值必须从帮助/契约读取，不得打包多个猜测值循环试探。
+- Action 未注册（`unknown command`/`not found`/未注册）时只确认一次；不换位置参数、单复数别名、旧版入口或重复裸调用，仅按降级规则尝试同目录官方二进制或已缓存的官方 `@volcengine/cli` 副本，仍不可用则记录缺口。同一失败原因不得连续重试；同一 Action 的 `--help` 只读一次，枚举值必须从帮助/契约读取，不得打包多个猜测值循环试探。
 - 禁止重复调用已成功且字段完整的同一 Action/参数；失败后只补失败项，不连带重跑已成功的并行查询；分页或大结果落盘一次后本地统计，不重复拉取；同一 Action 的 `--help` 只读一次。
 - 禁止把截断、`head`、`grep` 片段、默认分页或单页输出当作完整结果；出现截断标记/省略号/`truncated` 时必须完整落盘并校验条数、唯一键或分页结束，或改用精确过滤查询。未校验前不得写“全部/不存在/第 N 页完整”。
 - 需要判断“当前/过去/未来/最近 N 天”时，先执行一次本地 `date -u +%Y-%m-%dT%H:%M:%SZ` 取采样时间并保留回执；不得用 RequestId 或假设日期充当当前时间。
 - 禁止用 `Modify*`、`Create*`、`Delete*`、`Associate*`、`Disassociate*`、`Reset*`、`Restart*`、`Switch*`、`Upgrade*` 等写接口的空 body、仅 `InstanceId`、缺参数或试探请求来获取默认值、回显或“验证接口”；即使返回原值或 `MissingParameter`，也属于写调用。默认值/可选项只能用 Describe/List、`--help` 或官方正文。
 - 包装器报 `unknown flag`、参数或枚举错误时，读取当前 `--help` 或改用 `--body` 重试一次；仍失败则保留原始错误，不切换到旧版接口或补造数据。Action 不在当前 CLI 列表时，先用 `ve rdsmysqlv2 --help` 确认可用 Action 或用等价接口，不反复换 `--version` / `--region` / `--force` 或底层二进制试错。同一 Action 不重复同一错误参数；`unknown flag` 后只允许一次读帮助加一次修正，仍失败标未取得。
-- 包装器对 `ve rdsmysqlv2` 报 `exec: rdsmysqlv2: not found` 属于已知转发缺陷：允许改用同目录官方 `linux_amd64_ve`（仍是同一 ve CLI）继续只读查询，但必须在答复中注明降级路径；不得读取或注入凭据文件，不得读取包装器脚本正文，不得改用 SDK、手写 HTTP、第三份二进制或改写包装器。降级仅替换报 `not found` 的 service，其他 service 先用完整 `ve`；降级前先用该二进制的 `rdsmysqlv2 --help` 确认目标 Action 已注册；若未注册，不要断言服务端无此 Action，也不要用其他接口推断等价字段；优先切回完整 `ve`，或明确记录 CLI 注册表缺口。其他包装器错误按失败处理。
+- 包装器对 `ve rdsmysqlv2` 报 `exec: rdsmysqlv2: not found` 属于已知转发缺陷：允许改用同目录官方 `linux_amd64_ve`（仍是同一 ve CLI）继续只读查询，但必须在答复中注明降级路径；不得读取或注入凭据文件，不得读取包装器脚本正文，不得改用 SDK、手写 HTTP、第三方二进制或改写包装器。降级仅替换报 `not found` 的 service，其他 service 先用完整 `ve`；降级前先用该二进制的 `rdsmysqlv2 --help` 确认目标 Action 已注册；若未注册，不要断言服务端无此 Action，也不要用其他接口推断等价字段；优先切回完整 `ve`，或按上条使用已安装/已缓存的官方 `@volcengine/cli` 副本补齐，仍不可用则明确记录 CLI 注册表缺口。其他包装器错误按失败处理。
 - 禁止用备份、列表、历史或其他实例的相近字段补当前配置；字段未返回就写未返回。`SyncDelay`、权重、延迟等瞬态值须标注所属节点/实例与采样时刻。
-- 不直接调用底层二进制、SDK 或手写 HTTP 替代 `ve`；唯一例外是包装器对 `rdsmysqlv2` 报 `not found` 时，降级到同目录官方 `linux_amd64_ve`，只读执行且不得读取/注入凭据。凭据不可用、`AccessDenied`、认证失败或权限拒绝时立即停止：不读取 `/var/run/secrets/iam/credential` 等凭据文件，不把 AK/SK/Token 注入环境、命令行或脚本；只保留最初真实错误并报告缺口。包装器其他异常保留真实错误，不换其他 `ve` 副本、不改写包装器、不新建 `ve` 脚本绕过。
+- 不直接调用底层二进制、SDK 或手写 HTTP 替代 `ve`；例外仅限：包装器对 `rdsmysqlv2` 报 `not found` 时降级到同目录官方 `linux_amd64_ve`；该二进制未注册任务必需 Action 时使用已安装/已缓存的官方 `@volcengine/cli` 副本。两者都只读执行且不得读取/注入凭据。凭据不可用、`AccessDenied`、认证失败或权限拒绝时立即停止：不读取 `/var/run/secrets/iam/credential` 等凭据文件，不把 AK/SK/Token 注入环境、命令行或脚本；只保留最初真实错误并报告缺口。包装器其他异常保留真实错误，不改写包装器、不新建 `ve` 脚本绕过。
 - 未在当轮回执或官方正文核验的单位、保留语义、枚举含义，标为待核验，不用确定语气。
 - 工具输出被截断、省略或只显示部分数组时，必须用 `--query`、分页、单条查询或保存脱敏文件后读取补齐；不得把自己脚本里的字面量、历史值或记忆值打印出来冒充当轮回执。
 
