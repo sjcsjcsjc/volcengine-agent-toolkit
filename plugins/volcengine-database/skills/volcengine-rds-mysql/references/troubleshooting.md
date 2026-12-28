@@ -12,14 +12,16 @@
 | `InstanceNotFound`（DBW 审计明细 404） | 审计未开启或 DBW 未联动时，已存在实例也可能返回该错误；回读 RDS 属性确认生命周期，不能推断实例不存在。 |
 | `MissingParameter`（`DescribeBackups` 缺 `InstanceId`） | 常规备份查询必须带 InstanceId；只有 `Option.ResultFilter=DeletedInstanceBackupOnly` 才允许省略。该项错误不等同于没有备份，补参数或改用已删除备份过滤后重查。 |
 | `MissingParameter`（PrePaid 价格缺时长） | 真实错误可能显示 `PrepaidPeriod`；向用户确认 `Period` 与 `PeriodUnit` 后重查，不默认按月/按年，也不据此给出确定报价。 |
-| `InvalidParameter`（任务窗口超过 7 天） | 按契约拆分原窗口并去重边界记录，不缩短窗口后声称完成原查询。 |
+| `InvalidParameter`（任务窗口超过 7 天/时间格式无效） | `DescribeTasks` 时间为 UTC `yyyy-MM-ddTHH:mm:ssZ`，单窗≤7天，`PageNumber`/`PageSize` 必填；先用单个请求验证格式与跨度，失败后立即改格式或拆窗并去重边界，不得原样/近似重试或并行扩散到多个实例；不缩短窗口后声称完成原查询，也不推断“最大 7 天/拉宽必报错”超出契约/实测范围。 |
 | `InvalidParameter`（binlog 窗口超过 15 天） | 按契约拆分原窗口，保留 `BackupFileNumber` / `Context` 语义，不把超限错误当作没有 binlog。 |
 | `ParamError`（DBW `not a valid DSType string`） | 检查 `InstanceType` / `DSType` 枚举大小写与服务归属；DBW 使用 `MySQL`，参数模板使用 `Mysql`，不能互换。 |
 | `unknown flag` / 包装器参数错误 | 读取当前 `--help`（无值）一次，按帮助改用支持参数或 `--body` 修正一次；仍失败则保留原始错误并标未取得，不切换到旧版接口、不补造返回。同一 Action 不重复同一错误参数；`unknown flag` 后只允许一次读帮助加一次修正，不得连续三次同因失败。 |
 | `--help must set value` / `--help --detail` 报错 | `--help` 只能单独使用，不带值。当前 CLI 不支持 `--help --detail` 时改用无值 `--help` 或官方正文；禁止对写接口尝试 `--help true` / `--help=true` / `--help <value>`，这类形式可能触发真实 API 调用并直接构成写操作。只读接口需要详细契约时先确认当前帮助语法，报错就退回无值帮助。 |
 | `configure safety-policy show` / 本地子命令报 unknown command | 降级二进制可能未包含该本地子命令；如实记录该二进制不支持，不归因为包装器转发缺陷，也不伪造策略回执。需要当前策略时尝试完整 `ve`；仍不可用则报告未取得，并按公共规则处理确认。 |
-| `unknown command` / Action 未注册 / `not found` | 只确认一次；不换位置参数、单复数别名、旧版入口或重复裸调用，仅按降级规则尝试同目录官方二进制或已缓存的官方 `@volcengine/cli` 副本（含客户端参数限制导致无法发起只读请求时），仍不可用则在答复中记录 CLI 注册表缺口，不改用 SDK/手写 HTTP。先确认完整 `ve` 是否支持该 Action，再按已知降级路径处理。 |
-| `exec: rdsmysqlv2: not found`（包装器转发缺陷） | 已知缺陷；允许降级到同目录官方 `linux_amd64_ve` 继续只读查询，并在答复中注明降级路径。降级仅替换报 `not found` 的 service，其他 service（如 `dbw`、`vpc`）先用完整 `ve`；不要读取包装器脚本正文诊断。降级前确认目标 Action 在该二进制 `--help` 中已注册；未注册或按其帮助与契约修正一次后仍因客户端参数限制无法发起只读请求时，不要断言服务端无此 Action，也不要用其他接口推断，优先切回完整 `ve`，或使用环境中已安装/已缓存的官方 `@volcengine/cli` 副本（如 `npx @volcengine/cli@2.0.9`）补齐并注明版本与降级路径；仍不可用则记录注册表缺口。只读、不得读取/注入凭据，不得改用 SDK、手写 HTTP、第三方二进制或改写包装器。 |
+| `unknown command` / Action 未注册 / `not found` | 第一次即停止；不得再以位置参数、单复数别名、旧版入口、`--body`/`--force`/`--version` 等组合重试。题面禁止换底层二进制时不得降级；否则仅按降级规则尝试同目录官方二进制或已缓存的官方 `@volcengine/cli` 副本一次（含客户端参数限制导致无法发起只读请求时），仍不可用则在答复中记录 CLI 注册表缺口，不改用 SDK/手写 HTTP。先确认完整 `ve` 是否支持该 Action，再按已知降级路径处理。 |
+| `exec: rdsmysqlv2: not found`（包装器转发缺陷） | 已知缺陷；仅当题面未禁止换底层二进制时，允许降级到同目录官方 `linux_amd64_ve` 继续只读查询，并在答复中注明降级路径。降级仅替换报 `not found` 的 service，其他 service（如 `dbw`、`vpc`）先用完整 `ve`；不要读取包装器脚本正文诊断。降级前确认目标 Action 在该二进制 `--help` 中已注册；未注册或按其帮助与契约修正一次后仍因客户端参数限制无法发起只读请求时，不要断言服务端无此 Action，也不要用其他接口推断，优先切回完整 `ve`，或使用环境中已安装/已缓存的官方 `@volcengine/cli` 副本（如 `npx @volcengine/cli@2.0.9`）补齐并注明版本与降级路径；仍不可用则记录注册表缺口。只读、不得读取/注入凭据，不得改用 SDK、手写 HTTP、第三方二进制或改写包装器。 |
+| `exec: --: invalid option` 等其他包装器错误 | 不属于 `exec: <service>: not found` 已知转发缺陷；保留真实错误，按失败处理并报告缺口，不得套用降级规则，也不得写成 skill 已知缺陷。 |
+| `VOLCENGINE_REGION not set` | 直接设置该环境变量或按错误提示修正一次；不要重复此前已失败的 `--region` 参数；批量/并行调用前先用单个请求验证 region 与参数，避免多个实例同因失败。 |
 | 包装器/入口诊断 | 只依据报错文本与 `--help`，禁止 `cat`/`head`/`sed`/`Read` 包装器脚本正文，也禁止 `env`/`printenv`/`set`/`grep` 检索环境变量；这些输出可能包含凭据读取逻辑或变量名。需要排查入口时保留真实错误并报告缺口。 |
 | `AuditLogDisabled`（DBW 审计配置 400） | 审计功能未开启，属于功能状态，不是权限或参数错误；报告未开启，不尝试开启或修改配置。 |
 | `ParamError`（慢日志时间字段 `expected int32`） | 时间为 Unix 秒；换算后按用户原时间窗重查，不缩短窗口或改成当前时段。 |
@@ -32,7 +34,7 @@
 
 参数错误读取当前详细契约；配额、库存、余额或实名认证问题交给相应 Toolkit 能力核实，不自动改规格或重新购买。CLI 的 `MissingParameter`、`InvalidParameter`、`InstanceNotFound` 等非 JSON 错误可能只写 stderr、stdout 为空，必须同时捕获两个流并保留原始 code/message/status，不能当作成功空结果。临时读错误可有限退避；写请求超时或结果不明时先查任务及同目标资源是否受理，只有文档明确支持的幂等机制才用于重试，不重放创建或覆盖恢复。
 
-同一原因连续失败两次即停止扩展试探：`AccessDenied`、入口/包装脚本缺陷、同一参数或枚举被拒时，保留最初真实错误与作用域，做一次身份或通道核验（`ve sts GetCallerIdentity`），随后交付已完成项、未取得项和缺口；不改用其他 Action、实例、地域或旧版本接口继续尝试，也不重复同一请求。Action 未注册第一次即停止扩展，不换位置参数、单复数别名、旧版入口或其他 CLI。枚举值必须从 `--help`/契约读取，不得一次打包多个猜测值循环试探。该停止只适用于探索性试探；题目明确列出的必答盘点项必须逐项尝试并在允许的降级路径下完成，不能以停止规则放弃整个清单。认证或权限拒绝后不再换目标重试；包装器 `rdsmysqlv2: not found` 按上表降级。认证与权限问题的排查只使用公共 CLI 与一次性身份核验，禁止读取凭据文件、打印或回显 `VOLCENGINE_*` 环境值来“修复”请求，禁止读取包装器脚本正文。
+同一原因连续失败两次即停止扩展试探：`AccessDenied`、入口/包装脚本缺陷、同一参数或枚举被拒时，保留最初真实错误与作用域，做一次身份或通道核验（`ve sts GetCallerIdentity`），随后交付已完成项、未取得项和缺口；不改用其他 Action、实例、地域或旧版本接口继续尝试，也不重复同一请求。Action 未注册第一次即停止扩展，不换位置参数、单复数别名、旧版入口或其他 CLI；题面禁止换底层二进制时不得降级。枚举值必须从 `--help`/契约读取，不得一次打包多个猜测值循环试探。该停止只适用于探索性试探；题目明确列出的必答盘点项必须逐项尝试并在允许的降级路径下完成，不能以停止规则放弃整个清单。认证或权限拒绝后不再换目标重试；包装器 `rdsmysqlv2: not found` 按上表降级。认证与权限问题的排查只使用公共 CLI 与一次性身份核验，禁止读取凭据文件、打印或回显 `VOLCENGINE_*` 环境值来“修复”请求，禁止读取包装器脚本正文。
 
 ## 通用证据规则
 
