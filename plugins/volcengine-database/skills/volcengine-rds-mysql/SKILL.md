@@ -187,19 +187,19 @@ VE_CALLER_TYPE=ai_agent VE_CALLER_NAME="<agent-id>" VE_SKILL_NAME=volcengine-rds
 ### 高频失分核对（必须逐条执行）
 
 1. 逐实例逐字段复制回执：`ParameterValue` 与 `CheckingCode`/`ParameterDefaultValue` 分开，合法集合、默认值或其他实例的值不能代当前值（如 8.x `character_set_server` 合法集合含 `utf8mb3`，当前值仍以 `ParameterValue` 为准）。表格写完后逐格回读核对。
-2. 每个字段/RequestId 必须来自对应调用回执；两次调用分别记录，不复用、不编造；不得声称某字段不存在（如 `instanceInfo`、`Currency`）除非完整 JSON 已核对；不得写未执行查询的结果或“大概率”结论。
+2. 每个字段/RequestId 必须来自对应调用回执；两次调用分别记录，不复用、不编造；不得声称某字段不存在（如 `instanceInfo`、`Currency`）除非完整 JSON 已核对；同一接口两口径（实例级/已删除）返回字段可能不同，逐调用核对，不声称某口径无 `instanceInfo`；不得写未执行查询的结果或“大概率”结论。
 3. 不得引用未实际读取的文档正文（如“文档写 UTC/某字段语义”）；不得定义未查询服务口径（账单/Billing、快照底层机制、白名单与 Delete API、网络二层/三层、连接池等）；只引用本 skill 明文或本轮正文。
 4. 多实例字段逐实例有回执：不得用 A 的 `TotalCrossRegionSpaceUsage` 等字段补 D2/G；脚本只打印部分字段时，未打印的字段写未取得，不推断同值。
 5. 白名单：必须传业务 `RegionId`（不是只传系统 `--region`）；`DescribeAllowLists --InstanceId` 空时必须账号级枚举 + `DescribeAllowListDetail.AssociatedInstances` 反查；`IpList=null` 不能当无规则；共享列表的待确认请求列出其他受影响实例、回退方式与更安全替代（单独建列表仅绑目标）。
 6. 账号准备：只读账号仅授目标库 SELECT 时，优先 `GrantDatabasePrivilege` 增量授权或 `Custom/AccountPrivilegeDetail`；不得把 `ReadOnly` 预置模板当纯 SELECT；使用 `GrantDBAccountPrivilege` 必须说明重置语义，不用于既有账号；Host 不默认 `%`；待确认请求列 Host、库、最小权限、影响、回退与依赖顺序。
-7. 回收站/备份：`CanDelete` 独立于 `IsExpired/ExpiredTime`，`IsExpired=false` 且 `CanDelete=true` 可同时成立；不得用过期字段代替可删除性；0 字节 Snapshot 不证明无备份，并列 `BackupStatus`、`BasicBackupDataSize`、`DescribeRecoverableTime`；`instanceInfo` 仅备份元数据，不证明当前形态；`BackupExpirationTime` 与 `ExpiredTime` 分别保留，不解释计算规则除非明文。
+7. 回收站/备份：`CanDelete` 独立于 `IsExpired/ExpiredTime`，`IsExpired=false` 且 `CanDelete=true` 可同时成立；不得用过期字段代替可删除性；0 字节 Snapshot 不证明无备份，并列 `BackupStatus`、`BasicBackupDataSize`、`DescribeRecoverableTime`；`instanceInfo` 仅备份元数据，不证明当前形态；回收站节点接口的 `InOperation` 记录不证明节点仍在运行，不能把节点记录当作当前运行状态；`BackupExpirationTime` 与 `ExpiredTime` 分别保留，不解释计算规则除非明文。
 8. 节点/可用区：节点清单取 `DescribeDBInstanceNodes` 或 `Detail.Nodes` 的 `NodeType/ZoneId`；不得把 `ReadOnlyNodeWeight` 的 NodeId/路由角色写成节点清单，也不得从权重推断节点可用区、主节点位置或其他节点分布；规格查询的 `ZoneId` 取节点集合或子网的实际 `ZoneId`（两者应一致），若 `BasicInfo.ZoneId` 与子网/节点冲突，并列两值并以节点/子网 `ZoneId` 作为规格查询过滤条件，同时标注冲突；规格查询过滤字段（版本/形态/存储/可用区）齐全。
 9. 代理/终端：代理 CPU、`Charged`、`DBProxyStatus` 只能来自实际 `DescribeDBProxy`/`DescribeDBProxyConfig` 回执；未调用不得写；节点数、终端数、路由条目、代理 CPU 分开计数；`DelayReplicationTime` 单位秒、范围 0~604800、0=关闭，仅适用于独立只读节点，Secondary/跨实例 NodeId 返回 `InvalidParameter`。
 10. 参数模板：模板参数值与实例当前值逐项分开，不概括两个实例/模板“一致”（如 A 模板 `utf8`、G 模板 `utf8mb3`，实例 A `utf8mb4`、G `utf8mb3`）；`TemplateParams=[]` 与 `ParameterNum` 分别说明；枚举值从帮助/契约读取，不猜 `TemplateTypeVersion`。
 11. 计费/报价：区分“未调用”与“无此接口”；免费档 0 价直接说该档位 0 元，不用“0 不代表未计费”否定本轮回执；报价必需字段按 `--help` 列全（含 `Number`）；`Currency` 逐响应记录，不把 skill 通用“可能为空”说成本轮观察。
 12. 管理目录：`DescribeDatabases` `Total=0`/`null` 只写“管理目录未返回/未发现”，不写“不存在 app 库/直接 GRANT 会失败”；实际 schema 未取得（DBW 401）就标缺口。
 13. 非白会话：`VersionLow`/`OperationDenied_Instance_VersionLow` 是版本门控，不是 0 会话；若成功返回 0/null，注明接口/版本门控与采样时刻，不据此断言无会话；低版本实例（如 5.7）优先核对是否返回 VersionLow。
-14. 任务/时间窗：`DescribeTasks` 必须 UTC `yyyy-MM-ddTHH:mm:ssZ`、单窗≤7天、`PageNumber`/`PageSize` 必填；先用单请求验证，失败后立即改格式或拆窗，不得原样/近似重试或并行扩散；只测过 10/30 天不要推断“最大 7 天/拉宽必报错”，以契约/文档为准；参数历史已有 Old→New 链时按历史归因，不写“无法区分”。
+14. 任务/时间窗：`DescribeTasks` 必须 UTC `yyyy-MM-ddTHH:mm:ssZ`、单窗≤7天、`PageNumber`/`PageSize` 必填；先用单请求验证，失败后立即改格式或拆窗，不得原样/近似重试或并行扩散；只测过 10/30 天不要推断“最大 7 天/拉宽必报错”，以契约/文档为准；参数历史已有 Old→New 链时按历史归因，不写“无法区分”。任务窗口有失败或未覆盖区间时写“已观察窗口未发现”，不写“全部任务窗口”；本地脚本失败先读错误再改，不原样重跑同一脚本。
 15. 维护窗口：时间段相同应说明一致；换算 UTC+8 跨日并顺延星期；星期锚点时区语义未明示时并列 UTC/本地并标待核验；不写“完全重合”，也不断言“完全不匹配/不能确认时间段一致”。
 
 先给结论和实际完成状态，再给关键证据与必要下一步：
