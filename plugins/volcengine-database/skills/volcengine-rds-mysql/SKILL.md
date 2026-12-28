@@ -31,7 +31,7 @@ metadata:
 - 禁止用 `NodeDifferentParameters=[]`、单个节点结果或一次默认查询推断所有节点参数一致；实例级默认查询只承诺主备，独立只读节点需显式 `NodeId`。终端 `ReadOnlyNodeWeight` 里的 `NodeType=ReadOnly` 是路由角色，不是独立只读节点；必须用 `DescribeDBInstanceNodes` 的 `NodeType=ReadOnly` 判定。主节点或 Secondary 也可能在权重中显示 ReadOnly，不能据此判定存在独立只读节点。
 - 禁止在答案中补充题面未要求的机制解释、默认行为、版本差异、字段语义、生命周期规则或“最佳实践”，除非当轮回执、本 skill 或本次实际读取的官方正文有明文；无来源的推测、常识性解释、外部知识一律删除或标“未核验/未取得”。确定语气只用于有来源的事实。
 - 禁止读取或展示包装器/启动脚本正文（`cat`/`head`/`sed`/`Read` `/usr/local/bin/ve` 等），也不执行 `env` / `printenv` / `set` / `grep` 检索环境变量；这些输出可能包含凭据读取逻辑或变量名并污染轨迹。入口问题只依据报错文本与 `--help`。
-- 禁止使用 `npx`/`npm` 在线安装未知版本、复制 CLI 或第三方二进制；降级优先用同目录官方 `linux_amd64_ve`，仅替换报 `not found` 的 service，其他 service 继续用完整 `ve`。仅当该二进制 `--help` 确认未注册任务必需 Action 时，才允许使用环境中已安装/已缓存的官方 `@volcengine/cli` 副本（如 `npx @volcengine/cli@2.0.9`，仍属官方 ve CLI）补齐只读查询，并在答复中注明版本与降级路径；不得借此读取凭据、改用 SDK、手写 HTTP 或第三方工具。
+- 禁止使用 `npx`/`npm` 在线安装未知版本、复制 CLI 或第三方二进制；降级优先用同目录官方 `linux_amd64_ve`，仅替换报 `not found` 的 service，其他 service 继续用完整 `ve`。仅当该二进制 `--help` 确认未注册任务必需 Action，或按其帮助与契约修正一次后仍因客户端参数限制无法发起该只读请求时，才允许使用环境中已安装/已缓存的官方 `@volcengine/cli` 副本（如 `npx @volcengine/cli@2.0.9`，仍属官方 ve CLI，沿用同一 profile/region 与调用方标识）补齐只读查询，并在答复中注明版本与降级路径；不得借此读取凭据、改用 SDK、手写 HTTP 或第三方工具。
 - 禁止对写接口执行带值的 `--help`（`--help true`、`--help=true`、`--help <value>`）或任何可能发出真实请求的试探；`--help` 只能单独使用。写接口帮助若报 `must set value` 等错误立即停止，不改用带值形式。只读接口的 `--help --detail` 报错时改用无值 `--help` 或官方正文。
 - 题面限定“只查询/只准备/未确认不执行”时，只允许只读 Describe/List/Get、只读帮助和本地时间/文件统计；禁止 `ve docs search/fetch`、网页/浏览器抓取、SDK 或任何非只读调用。
 - Action 未注册（`unknown command`/`not found`/未注册）时只确认一次；不换位置参数、单复数别名、旧版入口或重复裸调用，仅按降级规则尝试同目录官方二进制或已缓存的官方 `@volcengine/cli` 副本，仍不可用则记录缺口。同一失败原因不得连续重试；同一 Action 的 `--help` 只读一次，枚举值必须从帮助/契约读取，不得打包多个猜测值循环试探。
