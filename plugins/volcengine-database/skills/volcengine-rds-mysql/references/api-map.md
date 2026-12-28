@@ -1,6 +1,6 @@
 # Toolkit MySQL 接口导航
 
-默认且优先使用 `ve rdsmysqlv2 <Action>`，API `2022-01-01`；尽量避免 `2018-01-01`。本表未单独标注服务的接口均按 RDS MySQL `2022-01-01` 发现和调用。本表帮助按任务发现接口，不承诺每个版本、地域、存储类型或账号都开放全部功能。执行前用当前 `--help --detail` 验证，遇到差异以当前契约和公开文档为准。不要把 Action 名中的“诊断”“预检查”自动理解为只读。
+默认且优先使用 `ve rdsmysqlv2 <Action>`，API `2022-01-01`；尽量避免 `2018-01-01`。本表未单独标注服务的接口均按 RDS MySQL `2022-01-01` 发现和调用。本表帮助按任务发现接口，不承诺每个版本、地域、存储类型或账号都开放全部功能。执行前用当前 `--help`（当前 CLI 支持时加 `--detail`）验证，遇到差异以当前契约和公开文档为准；写接口只用无值 `--help`，报 `must set value` 即停止。不要把 Action 名中的“诊断”“预检查”自动理解为只读。
 
 所有调用遵循主 skill 的调用方标识、作用域与确认规则。此处集中输入契约与返回位置；字段含义、单位、去重与完整性见主文链接的只读核验，失败处理见排障文档。
 
@@ -40,7 +40,7 @@
 | 接口 | 关键输入与读取范围 |
 | --- | --- |
 | `DescribeDBInstanceAttribute` | `InstanceId`；属性在 `Result.DBInstanceAttribute`，核对实例 ID、状态及配置；不包含 `StorageUse` 时另查资源使用，不补零 |
-| `DescribeDBInstanceDetail` | 已弃用的兼容入口；`InstanceId`，配置通常在 `Result.BasicInfo`，另有节点、终端和代理信息；用于明确指定的历史任务 |
+| `DescribeDBInstanceDetail` | 已弃用的兼容入口；`InstanceId`，配置通常在 `Result.BasicInfo`，另有节点、终端、代理及 `TDEStatus` 等聚合字段；用于明确指定的历史任务。专用 Action 未注册或输出被截断时，先完整读取 Detail JSON 核对同义字段（如 `TDEStatus`、`ProxyDetail`、`Nodes`、`Endpoints`）再判断是否缺口，不得因专用 Action 未注册就断言 TDE/代理/终端未取得 |
 | `DescribeDBInstances` | 单数 `InstanceId` 或 `InstanceName` / `InstanceStatus` 等过滤，`PageNumber` / `PageSize`；集合为 `Instances` / `InstancesInfo` 并配合 `Total`；不带过滤时是当前地域列表，不是题面指定集合 |
 | `DescribeDBInstanceNodes` | `InstanceId`；实际返回先检查 `Result.NodeInfos`，核对 `NodeId`、`NodeType`、`ZoneId` 和复制字段 |
 | `DescribeDBInstanceEndpoints` | `InstanceId`；按完整终端记录查找目标 ID、名称与默认标记 |
@@ -67,7 +67,7 @@
 - `DescribeDBInstanceChargeDetail` → `Result.ChargeDetail`（`ChargeType`、`ChargeStatus`、`AutoRenew`、`ChargeStartTime`、`ChargeEndTime`、`Period`、`PeriodUnit`、`OverdueReclaimTime` 等）。
 - `DescribeDBInstanceHAConfig` → `Result.DataSyncMode` 与 `Result.Nodes[]`（节点含 `SyncDelay`、`DelayReplicationTime`），另有 `AutoStorageScalingConfig` / `AutoSpecScalingConfig` / `TemporaryLocalSpec`。
 - `DescribeRecoverableTime` → `Result.RecoverableTimeInfo[]`（`EarliestRecoverableTime` / `LatestRecoverableTime`）。可恢复范围以该接口当日返回为准，不按备份保留天数推算“过去 N 天任意时间点可恢复”。
-- `DescribeDBInstanceSSL` → `SSLEnable`、`TLSVersion`、`SSLExpireTime`、`IsValid`；`DescribeDBInstanceTDE` → `TDEStatus`。SSL 未开启时 `SSLEnable=false`、`IsValid=false`、`TLSVersion` / `SSLExpireTime` 为空；`IsValid=false` 不等于证书过期，未开启时没有证书有效期。`TDEStatus=Disable` 只说明 TDE 未开启，不能推断数据未加密或存储层无加密。
+- `DescribeDBInstanceSSL` → `SSLEnable`、`TLSVersion`、`SSLExpireTime`、`IsValid`；`DescribeDBInstanceTDE` → `TDEStatus`。若 `DescribeDBInstanceTDE` 在当前 CLI 未注册，先检查 `DescribeDBInstanceDetail` 回执中的 `TDEStatus`（已实测可能返回）并据此报告，不写“未取得”。SSL 未开启时 `SSLEnable=false`、`IsValid=false`、`TLSVersion` / `SSLExpireTime` 为空；`IsValid=false` 不等于证书过期，未开启时没有证书有效期。`TDEStatus=Disable` 只说明 TDE 未开启，不能推断数据未加密或存储层无加密。
 - `DescribeDiagnosticsInfos` → `DiagnosticsInfos`、`DiagnosticsTaskStatus`、`LastDiagnosticsTime`、`Total`。
 - `DescribeParameterTemplate` → `Result.TemplateInfo`；`DescribeApplyParameterTemplate` → `Result.Parameters[]`（`Name` / `OldValue` / `NewValue` / `NodeIds` / `Restart`）；`DescribeDBNodeParameterDifferences` → `Result.NodeDifferentParameters`；`ListResourcePackages` → `Result.ResourcePackages`。
 - `DescribeResourceUsage` → 扁平统计字段，单位见[官方字段说明](https://docs.volcengine.com/docs/6313/1749088)及只读核验的存储快照部分。

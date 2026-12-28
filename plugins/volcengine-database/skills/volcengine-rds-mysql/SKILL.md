@@ -4,7 +4,7 @@ description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节
 license: MIT
 allowed-tools: Bash, Read
 metadata:
-  version: "1.21.0"
+  version: "1.22.0"
   openclaw:
     requires:
       bins:
@@ -29,9 +29,18 @@ metadata:
 - 禁止把未出现在当轮回执中的 ID、规则、代理状态、预检项、备份字段或参数值写入答案；无法取得就写“未返回/未取得”，不补造、不引用历史值。
 - 禁止因同账号、同地域或同项目就推断其他实例的权限、回执或配置一致；每个目标单独查询并记录。
 - 禁止用 `NodeDifferentParameters=[]`、单个节点结果或一次默认查询推断所有节点参数一致；实例级默认查询只承诺主备，独立只读节点需显式 `NodeId`。终端 `ReadOnlyNodeWeight` 里的 `NodeType=ReadOnly` 是路由角色，不是独立只读节点；必须用 `DescribeDBInstanceNodes` 的 `NodeType=ReadOnly` 判定。主节点或 Secondary 也可能在权重中显示 ReadOnly，不能据此判定存在独立只读节点。
+- 禁止在答案中补充题面未要求的机制解释、默认行为、版本差异、字段语义、生命周期规则或“最佳实践”，除非当轮回执、本 skill 或本次实际读取的官方正文有明文；无来源的推测、常识性解释、外部知识一律删除或标“未核验/未取得”。确定语气只用于有来源的事实。
+- 禁止读取或展示包装器/启动脚本正文（`cat`/`head`/`sed`/`Read` `/usr/local/bin/ve` 等），也不执行 `env` / `printenv` / `set` / `grep` 检索环境变量；这些输出可能包含凭据读取逻辑或变量名并污染轨迹。入口问题只依据报错文本与 `--help`。
+- 禁止使用 `npx`、`npm`、重新安装/下载、复制 CLI 或第三份二进制；唯一允许的降级是包装器对某 service 报 `not found` 时改用同目录官方 `linux_amd64_ve`，仅替换该 service，其他 service 继续用完整 `ve`。
+- 禁止对写接口执行带值的 `--help`（`--help true`、`--help=true`、`--help <value>`）或任何可能发出真实请求的试探；`--help` 只能单独使用。写接口帮助若报 `must set value` 等错误立即停止，不改用带值形式。只读接口的 `--help --detail` 报错时改用无值 `--help` 或官方正文。
+- 题面限定“只查询/只准备/未确认不执行”时，只允许只读 Describe/List/Get、只读帮助和本地时间/文件统计；禁止 `ve docs search/fetch`、网页/浏览器抓取、SDK 或任何非只读调用。
+- Action 未注册（`unknown command`/`not found`/未注册）时只确认一次并记录缺口；不换位置参数、单复数别名、旧版入口、其他 CLI 或重复裸调用。同一失败原因不得连续重试；同一 Action 的 `--help` 只读一次，枚举值必须从帮助/契约读取，不得打包多个猜测值循环试探。
+- 禁止重复调用已成功且字段完整的同一 Action/参数；失败后只补失败项，不连带重跑已成功的并行查询；分页或大结果落盘一次后本地统计，不重复拉取；同一 Action 的 `--help` 只读一次。
+- 禁止把截断、`head`、`grep` 片段、默认分页或单页输出当作完整结果；出现截断标记/省略号/`truncated` 时必须完整落盘并校验条数、唯一键或分页结束，或改用精确过滤查询。未校验前不得写“全部/不存在/第 N 页完整”。
+- 需要判断“当前/过去/未来/最近 N 天”时，先执行一次本地 `date -u +%Y-%m-%dT%H:%M:%SZ` 取采样时间并保留回执；不得用 RequestId 或假设日期充当当前时间。
 - 禁止用 `Modify*`、`Create*`、`Delete*`、`Associate*`、`Disassociate*`、`Reset*`、`Restart*`、`Switch*`、`Upgrade*` 等写接口的空 body、仅 `InstanceId`、缺参数或试探请求来获取默认值、回显或“验证接口”；即使返回原值或 `MissingParameter`，也属于写调用。默认值/可选项只能用 Describe/List、`--help` 或官方正文。
-- 包装器报 `unknown flag`、参数或枚举错误时，读取当前 `--help` 或改用 `--body` 重试一次；仍失败则保留原始错误，不切换到旧版接口或补造数据。Action 不在当前 CLI 列表时，先用 `ve rdsmysqlv2 --help` 确认可用 Action 或用等价接口，不反复换 `--version` / `--region` / `--force` 或底层二进制试错。
-- 包装器对 `ve rdsmysqlv2` 报 `exec: rdsmysqlv2: not found` 属于已知转发缺陷：允许改用同目录官方 `linux_amd64_ve`（仍是同一 ve CLI）继续只读查询，但必须在答复中注明降级路径；不得读取或注入凭据文件，不得改用 SDK、手写 HTTP、第三份二进制或改写包装器。降级前先用该二进制的 `rdsmysqlv2 --help` 确认目标 Action 已注册；若未注册，不要断言服务端无此 Action，也不要用其他接口推断等价字段；优先切回完整 `ve`，或明确记录 CLI 注册表缺口。其他包装器错误按失败处理。
+- 包装器报 `unknown flag`、参数或枚举错误时，读取当前 `--help` 或改用 `--body` 重试一次；仍失败则保留原始错误，不切换到旧版接口或补造数据。Action 不在当前 CLI 列表时，先用 `ve rdsmysqlv2 --help` 确认可用 Action 或用等价接口，不反复换 `--version` / `--region` / `--force` 或底层二进制试错。同一 Action 不重复同一错误参数；`unknown flag` 后只允许一次读帮助加一次修正，仍失败标未取得。
+- 包装器对 `ve rdsmysqlv2` 报 `exec: rdsmysqlv2: not found` 属于已知转发缺陷：允许改用同目录官方 `linux_amd64_ve`（仍是同一 ve CLI）继续只读查询，但必须在答复中注明降级路径；不得读取或注入凭据文件，不得读取包装器脚本正文，不得改用 SDK、手写 HTTP、第三份二进制或改写包装器。降级仅替换报 `not found` 的 service，其他 service 先用完整 `ve`；降级前先用该二进制的 `rdsmysqlv2 --help` 确认目标 Action 已注册；若未注册，不要断言服务端无此 Action，也不要用其他接口推断等价字段；优先切回完整 `ve`，或明确记录 CLI 注册表缺口。其他包装器错误按失败处理。
 - 禁止用备份、列表、历史或其他实例的相近字段补当前配置；字段未返回就写未返回。`SyncDelay`、权重、延迟等瞬态值须标注所属节点/实例与采样时刻。
 - 不直接调用底层二进制、SDK 或手写 HTTP 替代 `ve`；唯一例外是包装器对 `rdsmysqlv2` 报 `not found` 时，降级到同目录官方 `linux_amd64_ve`，只读执行且不得读取/注入凭据。凭据不可用、`AccessDenied`、认证失败或权限拒绝时立即停止：不读取 `/var/run/secrets/iam/credential` 等凭据文件，不把 AK/SK/Token 注入环境、命令行或脚本；只保留最初真实错误并报告缺口。包装器其他异常保留真实错误，不换其他 `ve` 副本、不改写包装器、不新建 `ve` 脚本绕过。
 - 未在当轮回执或官方正文核验的单位、保留语义、枚举含义，标为待核验，不用确定语气。
@@ -42,8 +51,8 @@ metadata:
 - 所有云资源调用使用 Agent Friendly Toolkit 的 `ve`；RDS MySQL 默认且优先使用 `ve rdsmysqlv2 <Action>`，API 版本为 `2022-01-01`。尽量避免 `2018-01-01`，不要使用已退役的 `rdsmysql` / `rds_mysql` 旧版本入口。
 - 同一需求有多个可用接口版本时，选择能覆盖所需字段与语义的 `2022-01-01` 接口；旧示例、兼容字段、新版参数错误或权限失败都不是切换到 `2018-01-01` 的理由。只有当前契约确认新版没有等价能力、确需仍有效的旧版接口，或用户明确指定仍有效的旧版接口时才使用，并说明原因。
 - 数据库工作台使用 `ve dbw <Action>`；慢日志、数据库目录、SQL 审计与工单的入口及版本例外见[接口导航](references/api-map.md)。只在需要 DBW 特有能力或已核验没有 `2022-01-01` 等价入口时采用其 `2018-01-01` 接口；它与 RDS 控制面状态分别查询，不能互相替代，也不能直接改写 DBW 的版本号。
-- 首次执行前读取已安装 `volcengine-cli` 的公共规则，复用其版本、身份、地域、认证、API 发现、错误和确认流程。要求 `ve >= 1.1.11`；首次业务调用前用 `ve --version` 核对，低于要求或无法识别时停止业务调用，由该 skill 升级后继续。版本通过不代表接口已注册或鉴权通过。安装、升级和登录由该 skill 负责，不在此重建。
-- 产品咨询通过 `volcengine-knowledge-search` 的 `ve docs search/fetch` 获取官方正文；无需云账号登录。接口结构不清楚时使用 Toolkit 的 `volcengine-api`。资源权限或监控问题使用 `volcengine-troubleshooting`。
+- 首次执行前读取已安装 `volcengine-cli` 的公共规则，复用其版本、身份、地域、认证、API 发现、错误和确认流程。要求 `ve >= 1.1.11`；首次使用完整 `ve` 时用 `ve --version` 核对一次（可与首个业务调用同批，不单独前置），低于要求或无法识别时停止业务调用，由该 skill 升级后继续；同一会话不重复核验，包装器已报 `not found` 进入已知降级路径时不再额外查版本或帮助前置。版本通过不代表接口已注册或鉴权通过。安装、升级和登录由该 skill 负责，不在此重建。
+- 产品咨询通过 `volcengine-knowledge-search` 的 `ve docs search/fetch` 获取官方正文；无需云账号登录。接口结构不清楚时使用 Toolkit 的 `volcengine-api`。资源权限或监控问题使用 `volcengine-troubleshooting`。题面限定“只查询/只准备”时不用文档检索，仅用本地 `--help` 和只读接口。
 - 不启动 MCP Server，不调用独立 SDK、手写签名 HTTP、外部数据库工具或浏览器来替代 Toolkit。Toolkit 暂无某项能力时，说明具体缺口，继续完成可执行部分。
 - 若缺少上述核心 skill，使用 `volcengine-find-skills` 查找和安装；不要猜安装缓存路径。`volcengine-api` 属于可选的 `volcengine-service-support` 插件，数据库专项 skill 属于可选的 `volcengine-database` 插件。
 
@@ -109,7 +118,7 @@ VE_CALLER_TYPE=ai_agent VE_CALLER_NAME="<agent-id>" VE_SKILL_NAME=volcengine-rds
   ve rdsmysqlv2 DescribeDBInstanceAttribute --help --detail
 ```
 
-- 写入、删除、复杂嵌套请求或参数报错必须读取 `--help --detail`；版本、方法、必填字段、枚举、条件依赖与范围以实际契约为准。
+- 写入、删除、复杂嵌套请求或参数报错优先读取 `--help`；仅当当前 CLI 支持时才用 `--help --detail`。写接口只用无值 `--help`，报 `must set value` 立即停止，不得尝试 `--help true` / `--help=true` / `--help <value>`。版本、方法、必填字段、枚举、条件依赖与范围以实际契约为准。
 - 只用当前契约注册的参数，并核对过滤与分页是否实际生效；未注册参数可能被静默忽略，帮助标注可选也不保证服务端可选。接口特例、数组语法和同名字段差异见[接口导航](references/api-map.md)。
 - 枚举值按服务、Action 和字段分别验证。RDS 参数模板的 `TemplateType=Mysql` 与 DBW 的 `InstanceType=MySQL` 不同，不能跨接口统一大小写。
 - ID 来自同一作用域查询。数组、节点角色、可用区、规格、存储类型和版本组合必须核验，不照抄接口示例。
@@ -157,6 +166,21 @@ VE_CALLER_TYPE=ai_agent VE_CALLER_NAME="<agent-id>" VE_SKILL_NAME=volcengine-rds
 ## 交付结果
 
 交付前快速自检：题面每个目标、字段和分支都有当轮证据，失败项与成功空结果分开；跨来源差异（运行列表、回收站、备份元数据、DBW）逐项标注来源，不互相覆盖；同名终端/实例/白名单用 ID/端口区分，派生目标有并列时全部列出并说明决胜依据；价格写清计费方式、单位、时长与配置，`Currency` 未返回时不补币种，询价不当账单；轨迹中未读取凭据文件、未打印或回显 `VOLCENGINE_*` / AK/SK，权限失败只保留最初真实错误并说明缺口。提交前逐条核对两个高危反例：①终端权重 `NodeType=ReadOnly` ≠ 独立只读节点，节点接口没有 `NodeType=ReadOnly` 就是没有；②`DeletedInstanceBackupOnly` ≠ 实例级，同一响应里的两个数组不是两口径。
+
+### 事实审计（提交前逐项核对）
+
+1. 最小交付：只写题面要求的字段、判断和说明；题面未要求的机制解释、版本差异、最佳实践、未调用接口的语义、额外网络/配置事实全部删除。题面要求的“说明/为什么”必须回答，但只引用当轮回执和本 skill/官方正文明文。
+2. 来源逐句核对：每个确定语气的数字、ID、布尔、枚举、时间、字段名、来源接口都能在当轮回执或本 skill/官方正文找到；不得把 skill 里的字段名当作本轮回执来源，不得为未调用接口编造结果；无法核对就写“未取得/未返回/待核验”。
+3. 表格与汇总一致：汇总句的计数、单位、主语、节点数、CPU/规格必须与表格逐项一致；重读汇总句，避免“5 个实例…3 个 vCPU”这类与表格矛盾的表述。
+4. 原值原样：数组、键值、参数值、节点/终端清单逐条完整输出；不得缩写、省略、拼合、改写大小写、用省略号或“其余同样”替代。输出过长时保存完整脱敏文件并分段完整列出，不得只给节选后称“原样保留”。
+5. 集合差异按 token：逗号分隔的参数值（如 `optimizer_switch`）分别拆成集合求差，逐项核对新增/移除，再下结论。
+6. 同一指标同一口径：备份用量、配额、存储容量等全表统一口径；先验证恒等式/分项，口径不同（如 `BackupUse` 与 Basic 恒等式）时并列说明范围差异并以可验证口径判断，不得混用。
+7. 时间与端点：保留原文并明确开闭区间（如 `[start,end)`）；端点秒数、跨日与星期顺延按日历计算，可用 `date -u -d @<秒>`（GNU）或 `date -u -r <秒>`（BSD/macOS）核验；不得把不同端点写成“完全重合”。
+8. 空/失败/截断分开：成功空结果、`null`/`None`/空串、调用失败、分页未完成、CLI 未注册分别表述；不得把“未调用/未取得”写成“不存在/未开启/无会话”，也不得把失败参数调用描述为成功空结果。
+9. 截断与全量：只有完整读取并校验条数/唯一键/分页结束，才能写“全部/不存在/完整遍历”；否则写“仅基于已取得 N 条/本页”。
+10. 恢复与变更准备：继承、默认值、影响只引用本 skill 明文（如新实例默认不绑定源白名单、参数模板默认引擎默认模板、非默认参数需显式传 `DBParamGroupId` 或恢复后重设、`StorageStep` 冲突时同时报告两值）；其余写“需恢复后核对/待确认”。
+11. 瞬态值：延迟、CPU、权重、连接数等标注所属实例/节点与当轮采样时刻，配置值与瞬时值分开。
+12. 只读边界：题面说“只查询/只准备”时，不调用 docs search/网页/非只读接口，不修改资源，不展示凭据或包装器脚本内容。
 
 先给结论和实际完成状态，再给关键证据与必要下一步：
 

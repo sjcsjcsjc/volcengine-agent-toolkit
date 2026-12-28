@@ -11,6 +11,7 @@
 5. 原值为 `null`、`[]`、缺失、`false`、`0` 时分别保留。成功且 `Total=0` 说明该次目录未返回记录；错误响应没有取得目录。
 6. 按指定 ID 核对单个实例时优先 `DescribeDBInstanceAttribute`，从 `Result.DBInstanceAttribute` 取配置与状态。精确查询的 `InstanceNotFound`（HTTP 404）按请求失败记录并保留错误码。`DescribeDBInstances` 过滤同一 ID 的成功空列表只说明不在该筛选集合，不能替代精确查询的失败结论，也不能把失败项计入成功汇总。
 7. 多实例字段表按 `(InstanceId, 字段名/ParameterName)` 逐格归属；不得把 A 的当前值、范围或备份字段写到 B，也不得因同账号/同地域推断其他实例权限与回执一致。字段为 `None` 或缺失时写未返回，不用备份 `DBEngineVersion`、历史值或旁路接口字段补实例配置。
+8. 输出出现截断标记（如 `… tokens truncated …`、`...`）、`head -N` 或只显示部分数组时，禁止基于该片段断言“全部/不存在/第 N 页完整”。必须把完整 JSON 落盘后校验条数、唯一键、分页结束或 `Context`，或改用 `BackupId`/`InstanceId`/精确过滤查询单项；最终答复写明实际校验范围。`grep` 只能辅助定位，不能替代完整性校验。
 
 ## 实例、数据库节点与代理
 
@@ -22,7 +23,8 @@
 - 分别对每个实例取完整节点的不同 `ZoneId`；至少两个不同有效值才能确认跨可用区。缺失节点或可用区时标为无法完整判断，不能合并多个实例的可用区后替各自下结论。
 - `NodeNumber` 需与真实节点集合核对，可能是字符串；数据库节点总数不含代理 CPU、读权重条目或地址。
 - 生命周期不是 `Running` 时，配置中的 `NodeNumber` 不代替当前节点查询；保留配置与实际节点集合的差异。`SingleNode` 的完整集合可以仅含一个 `Primary`，不能为满足主备模板补造 `Secondary`。
-- 代理状态读 `DescribeDBProxy` 的 `Result.ProxyDetail`，分别取 `DBProxyStatus`、`ProxyResourceInfo.CurrentProxyCpuNum` 与 `Charged`。`MinProxyCpuNum` / `MaxProxyCpuNum` 不是当前 CPU；实例 `Running` 不能替代代理状态，`Charged` 也不代表实际账单金额。若调用报 `unknown flag` 或参数错误，先读当前 `--help` 或改用 `--body` 重试一次；仍未取得时标未知，不补造代理状态。
+- 代理状态读 `DescribeDBProxy` 的 `Result.ProxyDetail`，分别取 `DBProxyStatus`、`ProxyResourceInfo.CurrentProxyCpuNum` 与 `Charged`。`MinProxyCpuNum` / `MaxProxyCpuNum` 不是当前 CPU；实例 `Running` 不能替代代理状态，`Charged` 也不代表实际账单金额。若调用报 `unknown flag` 或参数错误，先读当前 `--help` 或改用 `--body` 重试一次；仍未取得时标未知，不补造代理状态。只有实际调用 `DescribeDBProxy` 并取得回执后，才能把代理字段归到该接口；不得把 skill 里的字段说明当作本轮来源，也不得用 A 的代理结果补 F/G。不要写“运行实例均有/仅运行实例有某字段”这类概括，逐实例报告字段是否存在（本轮 Shutdown 实例也可能返回 `LBType`）。
+- 节点汇总必须逐节点列出回执中的真实 `NodeType` 后再计数；不得把“2 个 Secondary + 1 个 Primary 的路由条目”概括成与回执不一致的“全部节点含 Primary 都标 ReadOnly”等句子。字段来源、调用接口与获取结果必须一致；回执未出现的 `ZoneId`、子网名、CIDR、CPU 值不得补写。
 
 ## 默认终端、自定义终端与客户端地址
 
@@ -50,7 +52,8 @@
 
 ## 管理目录与关联白名单
 
-- RDS `DescribeDatabases` / `DescribeDBAccounts` 返回的是 RDS 管理目录，不是所有 MySQL 系统库、系统账号的全集。分别按完整成功结果计数。
+- RDS `DescribeDatabases` / `DescribeDBAccounts` 返回的是 RDS 管理目录，不是所有 MySQL 系统库、系统账号的全集。分别按完整成功结果计数。成功返回 `Total=0` / `Databases=null` 只说明本次 RDS 管理目录未返回库记录，不能扩大为“某个具体业务库不存在/未返回”，也不能据此建议创建该库；需要确认具体库时另查目录接口或标明未取得。
+- 报告查询路径必须与实际调用一致：`DescribeAllowListDetail.AssociatedInstances` 的反向关联不能写成 `QueryDefault` 或“默认白名单/区域白名单核对”的结果；失败参数调用（如 `InvalidParameter`）不能描述为成功空结果，应说明结论由哪次成功回执支持。
 - `DescribeDatabases --DBName` 是子串匹配（传 `asd` 会同时返回 `asd` 与 `asd1`），判断库是否存在或某库授权时必须对返回的 `DBName` 做全等比较，不能只看 `Total`。
 - 账号/库的 `null` 与 `[]` 分开：`root` 的 `AccountPrivileges=null` 但 `AccountPrivilegesSQL` 仍有 `*.*` 授权；`DatabasePrivileges=null` 只表示无库级记录，不能补造成无权限或 0。`CreateDBAccount` 的 `AccountType=Super/Normal`、`Host` 与 `AccountPrivilegesSQL` 一起读。
 - 准备只读账号时，`GrantDBAccountPrivilege` 是“重置账号授权信息”语义，会覆盖既有授权；对既有账号不要使用，增量授权优先 `GrantDatabasePrivilege`。RDS 的 `ReadOnly` 预置可能含 `SHOW VIEW`，严格只 `SELECT` 需用 `Custom`/`AccountPrivilegeDetail`，并确认 Host 已加入目标白名单。
@@ -86,9 +89,10 @@
 | `character_set_server` | 服务器默认字符集；保留 `utf8` / `utf8mb3` / `utf8mb4` 原值，不替换命名，不推断已有库表字符集 |
 | `lower_case_table_names` | 参数接口缺项时查属性 `LowerCaseTableNames`，以属性值补全并标注来源；两者都缺失才标未知 |
 
+- 比较参数旧值/新值中的逗号分隔集合（如 `optimizer_switch`）时，分别把两侧拆成 token 集合并求差，逐项核对哪些 token 真正被移除、哪些真正新增，再写结论；不得把两侧都存在的 token 写成新增或移除，也不得凭印象概括差异。
 - `character_set_server` 的 `CheckingCode` 随版本不同：本次观察 MySQL 5.7 为 `[utf8|latin1|gbk|gb18030|utf8mb4]`，MySQL 8.0/8.4 为 `[utf8mb3|latin1|gbk|gb18030|utf8mb4]`。`utf8` 与 `utf8mb3` 不能视为同一合法值或互换，候选值必须按实例版本判断。
 - `lower_case_table_names` 等参数可能只在部分版本返回（本次观察 5.7 参数接口返回、8.x 未返回）。未返回时先查属性接口的 `LowerCaseTableNames`：属性有值时以属性为准并标注来源（本次五实例均为 1）；只有参数与属性都缺失才标未知，不得判 0，也不用默认值或其他版本的值补齐。
-- `max_user_connections` 的 `CheckingCode` 可能是 `[0|100-200000]`：0 是合法离散值，不代表 100 以下所有值都合法；99 非法、100 合法。该范围与 `max_connections` 分别使用。
+- `max_user_connections` 的 `CheckingCode` 可能是 `[0|100-200000]`：0 是合法离散值，不代表 100 以下所有值都合法；99 非法、100 合法。该范围与 `max_connections` 分别使用。0 的语义只按本 skill 明文写“不单独限制”，不得扩展为“由实例级 max_connections 兜底”等无来源机制；`[a-b]` 闭区间解释也以契约/官方正文为据，不把本 skill 未写明的规则说成 skill 原文。
 - `max_connections` 的上限可能随实例版本/规格不同（本次观察见过 100000 与 200000）。逐实例读取 `CheckingCode`，不把一台实例的范围套到另一台。
 
 改变服务器默认字符集不会自动转换已有库表的数据和字符集；已有对象须独立检查及转换，查询/预检不授权这类变更。
@@ -96,6 +100,7 @@
 ## 标签、参数模板与非白会话
 
 - 标签按 `(InstanceId, Key)` 关联并保留实际值，不能把同一键在不同实例上的标签合并。用该接口自己的 `PageNumber` / `PageSize` 遍历；稳定集合中已取得的唯一记录达到 `Total`，或成功空页，才支持本次范围完整。`Total` 变化或分页失败时说明已知部分。
+- 键与值必须逐条原样完整输出，包括特殊字符、空格、等号、大小写和 256 字符长值；不得用省略号、缩写、拼合字符串、大小写改写或“其余同样原样保留”替代。输出过长时把完整结果保存为脱敏文件并分段完整列出；只有明确标注“节选”时才可摘要，且不得声称已完整保留。
 - 模板候选的版本与引擎必须来自目标实例当轮证据：先读 `DescribeDBInstanceAttribute` 的 `DBEngineVersion` 与 `EngineType`（或等价字段），再按该值限定或核对 `TemplateTypeVersion` / `EngineType`；不用题面版本、实例名称或历史值代替。用户要求“按当前版本和引擎”时，答案与轨迹都要指明这两个值的当轮来源。
 - 模板列表逐条保留 `TemplateId`、`TemplateName`、`TemplateCategory`、`TemplateSource`、`ParameterNum` 等本题要求的字段；回执已返回的字段不得省略，缺失项单独说明。模板用 `Limit` / `Offset` 分页，保持类型、引擎、项目和其他过滤条件；按 `TemplateId` 去重。`Datas` / `TemplateInfos` 相同内容只计一次，数量与 `Total` 分别核对。用户要完整清单时继续获取后续页，不能只报告全量 `Total` 却把首屏当完整明细。
 - 模板列表中的 `ParameterNum` 表示参数数量；`TemplateParams=[]` 可以表示列表未展开参数明细，不能据此将非零 `ParameterNum` 改为零。需要具体参数内容时另查 `DescribeParameterTemplate`，保留来源差异。
@@ -112,7 +117,7 @@
 - 指定 `BackupId` 时精确查询，不以最新备份替代。记录存在才报告 `CanDelete`、`IsExpired`、`ExpiredTime`；`CanDelete=false` 表示当前不可删除，不等于已过期或备份不可用；`ExpiredTime` 在未来且 `IsExpired=false` 时不能称已过期。完整查询未返回仅说明未取得，不用历史时间推算并冒充当前标记。
 - 已删除实例备份按 `Option.ResultFilter=DeletedInstanceBackupOnly` 查询；省略实例 ID 时说明地域及项目范围，按 `instanceInfo.InstanceId` 关联归属。该对象内的回收状态、规格、节点数和存储类型可能与属性接口的保留配置不同，不能用它替代运行中实例拓扑或配置；同时取得属性、节点与备份 `instanceInfo` 时，逐字段列出形态、存储类型、`NodeNumber`、`NodeSpec` 的差异，不能只呈现其中一份。
 - 全量周期 `DataFullBackupPeriods` 与 UTC 窗口 `DataFullBackupTime` 分别报告；同时返回 `DataFullBackupStartUTCHour` 时按该接口契约的有效优先级解释，不忽略字段冲突。
-- 跨地域备份单独读取 `DescribeCrossBackupPolicy` 的 `BackupEnabled` / `LogBackupEnabled` / `CrossBackupAllRetention`；账号级 `DescribeCrossRegionBackupDBInstances` 按源地域分区、包含历史开启实例，且 `PageNumber` 可能不推进（翻页返回同一批），不能当全账号全集或单实例状态。判断目标实例必须用实例级策略，可用 `--InstanceId` 过滤的列表 `Total=0` 做交叉核对。可用目的地域查 `DescribeAvailableCrossRegion`（本次 cn-beijing 返回 cn-shanghai、cn-guangzhou）。
+- 跨地域备份单独读取 `DescribeCrossBackupPolicy` 的 `BackupEnabled` / `LogBackupEnabled` / `CrossBackupAllRetention`；账号级 `DescribeCrossRegionBackupDBInstances` 按源地域分区、包含历史开启实例，且 `PageNumber` 可能不推进（翻页返回同一批），不能当全账号全集或单实例状态。判断目标实例必须用实例级策略，账号级列表即使数值与实例级相同也不能代表目标实例；可用 `--InstanceId` 过滤的列表 `Total=0` 做交叉核对。可用目的地域查 `DescribeAvailableCrossRegion`（本次 cn-beijing 返回 cn-shanghai、cn-guangzhou）。
 - 数据/日志保留天数取 `DataBackupRetentionDay` / `LogBackupRetentionDay`，全部保留开关取 `DataBackupAllRetention` / `BinlogBackupAllRetention`，每小时增量开关取 `HourlyIncrBackupEnable`；开关与天数不互相替代。
 - 本地 binlog 保留为 `BinlogLocalRetentionHour` 小时。分别读取 `BinlogBackupEnabled`、`BinlogFileCountsEnable` + `BinlogLimitCount`、`BinlogSpaceLimitEnable` + `BinlogStoragePercentage`；开关关闭时不能将返回阈值称为已启用限制。
 - 数据/日志备份加密开关取 `DataBackupEncryptionEnabled` / `BinlogBackupEncryptionEnabled`，具体备份加密取其 `IsEncrypted`；当前策略不证明所有历史备份的加密状态。
@@ -137,13 +142,14 @@
 - 用 `(InstanceId, NodeId, FileName)` 关联文件；一个实例的主备节点均可能返回文件，不能只保留某个节点。字段不足以确认身份时保留缺口，不因同一时间或相同大小就合并。报告各页 `Total`、游标进展、累计唯一数量及是否完成，不把本页计数冒充全量总数。
 - `DescribeBackupStats` 按 `StatItem` 与 `StatTime` 读取 `Quantity`，单位 Byte，GiB 换算除以 1073741824。基础总量与其数据/binlog 分项、跨地域总量与其分项分别核对，不将六项直接相加。
 - `UsageStats` 的维度项存在恒等关系：`TotalBasicSpaceUsage` 通常等于 `BasicDataBackupUsage + BasicBinlogBackupUsage`，`TotalCrossRegionSpaceUsage` 同理。先验证恒等式，再把总量与分项分别报告；把六项全部相加会重复计算。
+- 备份用量账本全表统一口径：`BackupStats` 的 Basic 恒等式是数据+binlog 基础口径，`BackupUse` 可能还含 slow/error/audit 日志。两者差值在日志量级内时并列说明；若 `BackupUse` 与 Basic 恒等式差异显著（超出日志量级），以可验证的 Basic 口径判断是否超配额，并在同一表中并列两个数值与差异原因，不得对不同实例混用两种口径。`BackupUse` 与 `BackupFreeQuotaSize` 单位是 GiB，`BackupDataSize` / `BasicBackupDataSize` 是 Byte。
 - `ServiceStatus` 是备份服务状态，不能代替实例 `InstanceStatus` 或账单实付金额。资源使用与备份统计的范围、采样时间和精度不同，不能强行要求数值相等或据此断言备份损坏。
 
 ## 计费与高可用配置
 
 - `DescribeDBInstancePriceDetail` 必填 `ChargeType`、`NodeInfo`（每个节点含 `NodeSpec`、`NodeType`、`ZoneId`）、`StorageType`、`StorageSpace`；`PostPaid` 不需要 `Period`，`PrePaid` 需要 `Period` / `PeriodUnit`，缺失时真实错误可能是 `MissingParameter: 缺少PrepaidPeriod参数`。报价前先确认用户选择的计费方式与预付费时长，不默认替选。
 - 价格响应的 `Currency` 可能为空字符串，且同一实例重复调用也可能一次有值、一次为空（本轮实测 A/G 均出现过），只能逐次回执记录；为空时不得补“人民币/CNY/元”，也不得用同一实例上一次或其他实例的结果补齐。`BillingMethod` 可能是 `configuration_hourly`（按量按小时配置价）或 `fixed_price`（预付费固定价）；`ChargeItemPrices` 分项、顶层 `PayablePrice` 与 `DescribeDBInstancePriceDetailStr` 是同一报价的不同表达，不能重复累计；`UnitPrice=0` 不表示免费。报价是单实例、指定配置与时长的估算，不是账单。
-- `DescribeDBInstanceChargeDetail` 的结果在 `Result.ChargeDetail`。逐项保留 `ChargeType`、`ChargeStatus`、`AutoRenew`、周期及起止/欠费时间；按量实例的 `Period=0` 或空 `ChargeEndTime` 不能解释为已过期、免费或未计费，`AutoRenew=false` 不能当作停机状态。`OverdueReclaimTime` 可能是远未来占位（本次观察 `2200-01-15`），不能当作真实回收时间。
+- `DescribeDBInstanceChargeDetail` 的结果在 `Result.ChargeDetail`。逐项保留 `ChargeType`、`ChargeStatus`、`AutoRenew`、周期及起止/欠费时间；按量实例的 `Period=0` 或空 `ChargeEndTime` 不能解释为已过期、免费或未计费，`AutoRenew=false` 不能当作停机状态。`OverdueReclaimTime` 可能是远未来占位（本次观察 `2200-01-15`），不能当作真实回收时间；不得解释其内部改写规则或“哨兵值”含义，除非官方正文明确说明。`PeriodUnit` 可选值以 `--help --detail` 或官方正文为准，未读到详细契约时不凭记忆列枚举。对多节点实例报价时按实际节点数/规格报告，不得把不同规格实例称为“同一配置”。
 - 计费配置、实时价格估算、实际账单是不同证据。计费详情不返回实付金额时直接说明；不要用规格价格、`Charged` 或备份服务状态代替账单。
 - 代理价格单独查询 `DescribeDBProxyPriceDetail`（必填 `InstanceId`，`ProxyNodeCustom.CpuNum` 可选但服务端要求合法值）。实测 2 CPU 为 0 元免费档，3 CPU 起才有金额；`Charged=true` 只表示代理计费标记，不等于当前价格大于 0，也不等于功能或账单状态。代理价格的 `Currency` 与实例报价相互独立，不能互借。
 - `DescribeDBInstanceHAConfig` 分别读取 `DataSyncMode`、`Nodes`、`AutoStorageScalingConfig`、`AutoSpecScalingConfig` 与 `TemporaryLocalSpec`。按节点 ID 关联角色和 `SyncDelay`，保留各接口的采样时间与缺失字段。
@@ -152,7 +158,8 @@
 ## 维护、任务与历史窗口
 
 - 维护窗口保留 `DayKind`、维护日、`MaintenanceTime` 与实例 `TimeZone` 原值。带 `Z` 的时间为 UTC，不因实例时区为 UTC+08:00 就当成本地时间。
-- 换算到 UTC+08:00 时加八小时，跨午夜须顺延维护日；不能只换小时而保留错误星期。其他时区按用户目标换算。
+- 换算到 UTC+08:00 时加八小时，跨午夜须顺延维护日；不能只换小时而保留错误星期。其他时区按用户目标换算。UTC 周一 22:00 换算到 UTC+8 是周二 06:00；UTC 周日 22:00 才是 UTC+8 周一 06:00，写星期前用 `date -u -d` 按日历核验。
+- 时间窗换算保留原文并明确开闭区间（如 `[start,end)`）；Unix 秒端点与 `Z` 时间用 `date -u -d @<秒>`（GNU）或 `date -u -r <秒>`（BSD/macOS）双向核验。不得把端点不同的两个区间写成“完全重合”，也不得把结束端点说成包含在区间内；端点语义按接口契约说明。
 - 任务使用 `CreationStartTime` / `CreationEndTime`，参数历史使用 `StartTime` / `EndTime`，切换日志使用空格分隔的 UTC 时间及 `Offset` / `Limit`；精确格式按接口导航与当前契约核验。
 - 切换日志的时间语义要按实测核验：`DescribeFailoverLogs` 的 `StartTime` / `EndTime` 与返回 `ChangeTime` 在本次实例上按本地 UTC+8 解释（文档写 UTC）；用 `Details.prob_info.*.data_disk_state.timestamp`（带 +08:00）与 `master_meta_data.timestamp`（Unix 秒）互证，UTC 边界窗口查不到、本地边界窗口能查到。与 `DescribePlannedEvents` / `DescribeTasks` 的 Z 时间比较前先统一时区，不能把 06:00:29 当 UTC。
 - `DescribeFailoverLogs` 没有 7 天限制（本次 344 天窗口成功），7 天限制属于 `DescribeTasks`；`Datas` 与 `FailoverQueryInfos` 内容重复，只计一次。外层 `OldMaster` / `NewMaster` 可能与 `Details` 内 old/new 不一致，以内层 `Details` 为准并保留外层差异。
