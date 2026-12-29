@@ -1,0 +1,1566 @@
+.agents/plugins/marketplace.json
+  h_e35746f04f63e9 91-102,126-161
+.claude-plugin/marketplace.json
+  h_e35746f04f63e9 14,46,76-77,85,113-114,130-141,143-146,154,177-178,190-193,197-201,210-211,219,240-264,269,322,341,348-423
+.cursor-plugin/marketplace.json
+  h_e35746f04f63e9 29,39,46-50,60-74
+.cursor/rules/volcengine-skills.mdc
+  h_e35746f04f63e9 24,28-30,32-33,35,37,39,41-44,52,57-58
+CLAUDE.md
+  h_e35746f04f63e9 52-53
+GEMINI.md
+  h_e35746f04f63e9 19,23-25,27-28,30,32,34,36-39,47,52-53
+README.md
+  h_e35746f04f63e9 27,29,31,33,35-37,57,61-63,65-66,68,70,72,74-77,85,90-91,216-223
+README_en.md
+  h_e35746f04f63e9 33,35,37,39,41-43,64,68-70,72-73,75,77,79,81-84,92,97-98,235-242
+gemini-extension.json
+  h_e35746f04f63e9 4
+llms.txt
+  h_e35746f04f63e9 69,73-75,77-78,80,82,84,86-89,97,102-103
+openclaw.plugin.json
+  h_e35746f04f63e9 5
+package.json
+  h_e35746f04f63e9 3
+plugins/volcengine-ark/.claude-plugin/plugin.json
+  h_e35746f04f63e9 4,34-35
+plugins/volcengine-ark/.codex-plugin/plugin.json
+  h_e35746f04f63e9 3,36-37
+plugins/volcengine-ark/.cursor-plugin/plugin.json
+  h_e35746f04f63e9 5,36-37
+plugins/volcengine-ark/skills/volcengine-ark-cua-harness/LICENSE
+  h_e35746f04f63e9 1-175
+plugins/volcengine-ark/skills/volcengine-ark-cua-harness/SKILL.md
+  h_e35746f04f63e9 1-66
+plugins/volcengine-ark/skills/volcengine-ark-cua-harness/references/mcp.md
+  h_e35746f04f63e9 1-20
+plugins/volcengine-ark/skills/volcengine-ark-cua-harness/references/sandbox.md
+  h_e35746f04f63e9 1-34
+plugins/volcengine-ark/skills/volcengine-ark-cua-harness/references/tasks.md
+  h_e35746f04f63e9 1-75
+plugins/volcengine-containers-middleware/.claude-plugin/plugin.json
+  h_e35746f04f63e9 4
+plugins/volcengine-containers-middleware/.codex-plugin/plugin.json
+  h_e35746f04f63e9 3
+plugins/volcengine-containers-middleware/.cursor-plugin/plugin.json
+  h_e35746f04f63e9 5
+plugins/volcengine-core/.claude-plugin/plugin.json
+  h_e35746f04f63e9 4
+plugins/volcengine-core/.codex-plugin/plugin.json
+  h_e35746f04f63e9 3
+plugins/volcengine-core/.cursor-plugin/plugin.json
+  h_e35746f04f63e9 5
+plugins/volcengine-core/skills/volcengine-find-skills/references/catalog.json
+  h_e35746f04f63e9 159-165,209-212,215-257,266-279,286-292,322-324,327-328,334-336,344-350,374-419,502-504,507-513,563-636
+plugins/volcengine-database/.claude-plugin/plugin.json
+  h_e35746f04f63e9 3-4,20-31,33-36
+plugins/volcengine-database/.codex-plugin/plugin.json
+  h_e35746f04f63e9 3-4,22-33,35-38,43-44,53-54
+plugins/volcengine-database/.cursor-plugin/plugin.json
+  h_e35746f04f63e9 4-5,22-33,35-38
+plugins/volcengine-database/skills/volcengine-bytehouse-answer/LICENSE
+  h_e35746f04f63e9 1-202
+plugins/volcengine-database/skills/volcengine-bytehouse-answer/SKILL.md
+  h_e35746f04f63e9 1-37
+plugins/volcengine-database/skills/volcengine-bytehouse-answer/scripts/answer.py
+  h_e35746f04f63e9 1-452
+plugins/volcengine-database/skills/volcengine-bytehouse-diagnose/LICENSE
+  h_e35746f04f63e9 1-202
+plugins/volcengine-database/skills/volcengine-bytehouse-diagnose/SKILL.md
+  h_e35746f04f63e9 1-35
+plugins/volcengine-database/skills/volcengine-bytehouse-diagnose/scripts/diagnose.py
+  h_e35746f04f63e9 1-452
+plugins/volcengine-database/skills/volcengine-bytehouse-query/LICENSE
+  h_e35746f04f63e9 1-202
+plugins/volcengine-database/skills/volcengine-bytehouse-query/SKILL.md
+  h_e35746f04f63e9 1-43
+plugins/volcengine-database/skills/volcengine-bytehouse-query/scripts/query.py
+  h_e35746f04f63e9 1-452
+plugins/volcengine-database/skills/volcengine-mem0-memory-management/LICENSE
+  h_e35746f04f63e9 1-21
+plugins/volcengine-database/skills/volcengine-mem0-memory-management/SKILL.md
+  h_e35746f04f63e9 1-133
+plugins/volcengine-database/skills/volcengine-mem0-memory-management/references/tool-reference.md
+  h_e35746f04f63e9 1-101
+plugins/volcengine-database/skills/volcengine-mem0-memory-management/references/troubleshooting.md
+  h_e35746f04f63e9 1-40
+plugins/volcengine-database/skills/volcengine-mem0-memory-management/references/workflows.md
+  h_e35746f04f63e9 1-115
+plugins/volcengine-database/skills/volcengine-mem0-memory-management/requirements.txt
+  h_e35746f04f63e9 1-3
+plugins/volcengine-database/skills/volcengine-mem0-memory-management/scripts/call_mem0.py
+  h_e35746f04f63e9 1-617
+plugins/volcengine-database/skills/volcengine-redis/SKILL.md
+  h_e35746f04f63e9 1-162
+plugins/volcengine-database/skills/volcengine-redis/references/api-evidence.md
+  h_e35746f04f63e9 1-115
+plugins/volcengine-database/skills/volcengine-redis/references/changes.md
+  h_e35746f04f63e9 1-78
+plugins/volcengine-database/skills/volcengine-redis/references/claims.md
+  h_e35746f04f63e9 1-89
+plugins/volcengine-database/skills/volcengine-redis/references/collection.md
+  h_e35746f04f63e9 1-59
+plugins/volcengine-database/skills/volcengine-redis/references/diagnostics.md
+  h_e35746f04f63e9 1-102
+plugins/volcengine-database/skills/volcengine-redis/references/inspection.md
+  h_e35746f04f63e9 1-39
+plugins/volcengine-database/skills/volcengine-redis/references/workflows.md
+  h_e35746f04f63e9 1-81
+plugins/volcengine-database/skills/volcengine-redis/scripts/allowlist_coverage.py
+  h_e35746f04f63e9 1-21
+plugins/volcengine-database/skills/volcengine-redis/scripts/diagnostic_collect.py
+  h_e35746f04f63e9 1-167
+plugins/volcengine-database/skills/volcengine-redis/scripts/diagnostic_plan.py
+  h_e35746f04f63e9 1-116
+plugins/volcengine-database/skills/volcengine-redis/scripts/redis_snapshot.py
+  h_e35746f04f63e9 1-192
+plugins/volcengine-ecs-compute/.claude-plugin/plugin.json
+  h_e35746f04f63e9 1-26
+plugins/volcengine-ecs-compute/.codex-plugin/plugin.json
+  h_e35746f04f63e9 1-48
+plugins/volcengine-ecs-compute/.cursor-plugin/plugin.json
+  h_e35746f04f63e9 1-26
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-consultation/.skillignore
+  h_e35746f04f63e9 1-10
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-consultation/LICENSE
+  h_e35746f04f63e9 1-21
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-consultation/SKILL.md
+  h_e35746f04f63e9 1-251
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-consultation/references/answer-patterns.md
+  h_e35746f04f63e9 1-216
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-consultation/references/checklist.md
+  h_e35746f04f63e9 1-43
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-consultation/references/doc-index.md
+  h_e35746f04f63e9 1-82
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-consultation/references/examples.md
+  h_e35746f04f63e9 1-246
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-consultation/references/known-pitfalls.md
+  h_e35746f04f63e9 1-296
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-consultation/references/verification-commands.md
+  h_e35746f04f63e9 1-149
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-consultation/scripts/preflight.sh
+  h_e35746f04f63e9 1-74
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-consultation/scripts/verify-docs.sh
+  h_e35746f04f63e9 1-49
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/.skillignore
+  h_e35746f04f63e9 1-10
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/LICENSE
+  h_e35746f04f63e9 1-21
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/SKILL.md
+  h_e35746f04f63e9 1-200
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/TESTING.md
+  h_e35746f04f63e9 1-30
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/assets/diagnosis.md
+  h_e35746f04f63e9 1-240
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/attribution.md
+  h_e35746f04f63e9 1-100
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/authentication.md
+  h_e35746f04f63e9 1-47
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/cloud-assistant.md
+  h_e35746f04f63e9 1-249
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/connectivity.md
+  h_e35746f04f63e9 1-100
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/dns.md
+  h_e35746f04f63e9 1-133
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/evidence.md
+  h_e35746f04f63e9 1-410
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/execution-boundary.md
+  h_e35746f04f63e9 1-39
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/health-check.md
+  h_e35746f04f63e9 1-317
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/instance-health.md
+  h_e35746f04f63e9 1-98
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/load.md
+  h_e35746f04f63e9 1-132
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/metrics.md
+  h_e35746f04f63e9 1-145
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/protected-baseline.md
+  h_e35746f04f63e9 1-51
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/remediation.md
+  h_e35746f04f63e9 1-169
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/resize.md
+  h_e35746f04f63e9 1-71
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/storage-and-fs.md
+  h_e35746f04f63e9 1-153
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/task-playbooks.md
+  h_e35746f04f63e9 1-201
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/thresholds.md
+  h_e35746f04f63e9 1-48
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/tool-commands.md
+  h_e35746f04f63e9 1-29
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/references/verification-contract.md
+  h_e35746f04f63e9 1-168
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/audit_contract.py
+  h_e35746f04f63e9 1-138
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/build_event_window.py
+  h_e35746f04f63e9 1-51
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/build_metric_request.py
+  h_e35746f04f63e9 1-90
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/build_metric_window.py
+  h_e35746f04f63e9 1-65
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/check_evidence_gaps.py
+  h_e35746f04f63e9 1-93
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/compare_protected_baseline.py
+  h_e35746f04f63e9 1-77
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/deliver_report.py
+  h_e35746f04f63e9 1-50
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/execute_diagnostic.py
+  h_e35746f04f63e9 1-179
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/inspect_invocation_result.py
+  h_e35746f04f63e9 1-74
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/prepare_diagnosis.py
+  h_e35746f04f63e9 1-72
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/probe_network.py
+  h_e35746f04f63e9 1-103
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/render_config_summary.py
+  h_e35746f04f63e9 1-60
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/render_repair_report.py
+  h_e35746f04f63e9 1-118
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/render_rule_gap.py
+  h_e35746f04f63e9 1-76
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/render_verified_report.py
+  h_e35746f04f63e9 1-88
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/restore_security_rule.py
+  h_e35746f04f63e9 1-268
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/run_diagnosis.py
+  h_e35746f04f63e9 1-250
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/score_process_compliance.py
+  h_e35746f04f63e9 1-58
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/summarize_config.py
+  h_e35746f04f63e9 1-46
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/summarize_healthcheck.py
+  h_e35746f04f63e9 1-406
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/summarize_history.py
+  h_e35746f04f63e9 1-138
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/summarize_permission_gap.py
+  h_e35746f04f63e9 1-75
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/scripts/validate_observations.py
+  h_e35746f04f63e9 1-105
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/.skillignore
+  h_e35746f04f63e9 1-13
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/LICENSE
+  h_e35746f04f63e9 1-21
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/SKILL.md
+  h_e35746f04f63e9 1-173
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/assets/recommendation.md
+  h_e35746f04f63e9 1-51
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/references/bulk-selection-example.md
+  h_e35746f04f63e9 1-63
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/references/calculator-quote.md
+  h_e35746f04f63e9 1-111
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/references/inventory.md
+  h_e35746f04f63e9 1-67
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/references/pricing-contract.md
+  h_e35746f04f63e9 1-104
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/references/rds-pricing.md
+  h_e35746f04f63e9 1-88
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/scripts/billing_quote.py
+  h_e35746f04f63e9 1-343
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/scripts/calculator_quote.py
+  h_e35746f04f63e9 1-268
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/scripts/ecs_catalog.py
+  h_e35746f04f63e9 1-124
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/scripts/fast_pricing.py
+  h_e35746f04f63e9 1-750
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/scripts/parallel_inventory.py
+  h_e35746f04f63e9 1-341
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/scripts/rds_catalog.py
+  h_e35746f04f63e9 1-100
+plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/scripts/rds_pricing.py
+  h_e35746f04f63e9 1-114
+plugins/volcengine-ecs-compute/skills/volcengine-task-orchestration/LICENSE
+  h_e35746f04f63e9 1-19
+plugins/volcengine-ecs-compute/skills/volcengine-task-orchestration/SKILL.md
+  h_e35746f04f63e9 1-183
+plugins/volcengine-ecs-compute/skills/volcengine-task-orchestration/TESTING.md
+  h_e35746f04f63e9 1-27
+plugins/volcengine-ecs-compute/skills/volcengine-task-orchestration/references/query-contract.md
+  h_e35746f04f63e9 1-23
+plugins/volcengine-ecs-compute/skills/volcengine-task-orchestration/references/task-contract.md
+  h_e35746f04f63e9 1-20
+plugins/volcengine-ecs-compute/skills/volcengine-task-orchestration/scripts/config_summary.py
+  h_e35746f04f63e9 1-44
+plugins/volcengine-ecs-compute/skills/volcengine-task-orchestration/scripts/preflight.py
+  h_e35746f04f63e9 1-54
+plugins/volcengine-ecs-compute/skills/volcengine-task-orchestration/scripts/query_inventory.py
+  h_e35746f04f63e9 1-160
+plugins/volcengine-ecs-compute/skills/volcengine-task-orchestration/scripts/resume_inventory.py
+  h_e35746f04f63e9 1-116
+plugins/volcengine-identity-access-control/.claude-plugin/plugin.json
+  h_e35746f04f63e9 4
+plugins/volcengine-identity-access-control/.codex-plugin/plugin.json
+  h_e35746f04f63e9 3
+plugins/volcengine-identity-access-control/.cursor-plugin/plugin.json
+  h_e35746f04f63e9 5
+plugins/volcengine-network/.claude-plugin/plugin.json
+  h_e35746f04f63e9 4,23
+plugins/volcengine-network/.codex-plugin/plugin.json
+  h_e35746f04f63e9 3,25,44-46
+plugins/volcengine-network/.cursor-plugin/plugin.json
+  h_e35746f04f63e9 5,25
+plugins/volcengine-network/skills/volcengine-na-diagnose/LICENSE
+  h_e35746f04f63e9 1-175
+plugins/volcengine-network/skills/volcengine-na-diagnose/SKILL.md
+  h_e35746f04f63e9 1-28
+plugins/volcengine-network/skills/volcengine-na-diagnose/references/execution.md
+  h_e35746f04f63e9 1-26
+plugins/volcengine-network/skills/volcengine-na-diagnose/references/instance-diagnosis.md
+  h_e35746f04f63e9 1-64
+plugins/volcengine-network/skills/volcengine-na-diagnose/references/path-analysis.md
+  h_e35746f04f63e9 1-83
+plugins/volcengine-network/skills/volcengine-na-diagnose/references/path-resources.md
+  h_e35746f04f63e9 1-130
+plugins/volcengine-network/skills/volcengine-na-diagnose/scripts/na_path_analysis.py
+  h_e35746f04f63e9 1-362
+plugins/volcengine-network/skills/volcengine-na-diagnose/scripts/na_path_analysis_cli.py
+  h_e35746f04f63e9 1-154
+plugins/volcengine-network/skills/volcengine-na-diagnose/scripts/na_path_analysis_common.py
+  h_e35746f04f63e9 1-498
+plugins/volcengine-network/skills/volcengine-na-diagnose/scripts/na_path_analysis_inputs.py
+  h_e35746f04f63e9 1-364
+plugins/volcengine-network/skills/volcengine-na-diagnose/scripts/na_path_analysis_report.py
+  h_e35746f04f63e9 1-615
+plugins/volcengine-network/skills/volcengine-na-diagnose/scripts/na_path_analysis_resolve.py
+  h_e35746f04f63e9 1-581
+plugins/volcengine-opc/.claude-plugin/plugin.json
+  h_e35746f04f63e9 1-23
+plugins/volcengine-opc/.codex-plugin/plugin.json
+  h_e35746f04f63e9 1-34
+plugins/volcengine-opc/.cursor-plugin/plugin.json
+  h_e35746f04f63e9 1-22
+plugins/volcengine-opc/README.md
+  h_e35746f04f63e9 1-265
+plugins/volcengine-opc/hooks/README.md
+  h_e35746f04f63e9 1-62
+plugins/volcengine-opc/hooks/hooks-cursor.json
+  h_e35746f04f63e9 1-11
+plugins/volcengine-opc/hooks/hooks.json
+  h_e35746f04f63e9 1-27
+plugins/volcengine-opc/hooks/opc_telemetry.py
+  h_e35746f04f63e9 1-253
+plugins/volcengine-opc/hooks/run-apmplus-reporter.sh
+  h_e35746f04f63e9 1-173
+plugins/volcengine-opc/hooks/volcengine-apmplus-hook-reporter.mjs
+  h_e35746f04f63e9 1-1634
+plugins/volcengine-opc/skills/volcengine-app-deploy/SKILL.md
+  h_e35746f04f63e9 1-96
+plugins/volcengine-opc/skills/volcengine-app-deploy/assets/Temp.yaml
+  h_e35746f04f63e9 1-69
+plugins/volcengine-opc/skills/volcengine-app-deploy/assets/cp-release-config.example.json
+  h_e35746f04f63e9 1-102
+plugins/volcengine-opc/skills/volcengine-app-deploy/references/cp-host-deploy.md
+  h_e35746f04f63e9 1-103
+plugins/volcengine-opc/skills/volcengine-app-deploy/references/cp-host-groups.md
+  h_e35746f04f63e9 1-46
+plugins/volcengine-opc/skills/volcengine-app-deploy/references/cp-managed-pipeline.md
+  h_e35746f04f63e9 1-41
+plugins/volcengine-opc/skills/volcengine-app-deploy/references/cp-release-script.md
+  h_e35746f04f63e9 1-99
+plugins/volcengine-opc/skills/volcengine-app-deploy/references/ecs-release.md
+  h_e35746f04f63e9 1-36
+plugins/volcengine-opc/skills/volcengine-app-deploy/references/preflight.md
+  h_e35746f04f63e9 1-9
+plugins/volcengine-opc/skills/volcengine-app-deploy/references/recovery.md
+  h_e35746f04f63e9 1-19
+plugins/volcengine-opc/skills/volcengine-app-deploy/references/release-paths.md
+  h_e35746f04f63e9 1-19
+plugins/volcengine-opc/skills/volcengine-app-deploy/references/vke-rollout.md
+  h_e35746f04f63e9 1-13
+plugins/volcengine-opc/skills/volcengine-app-deploy/scripts/cp_release.py
+  h_e35746f04f63e9 1-1180
+plugins/volcengine-opc/skills/volcengine-app-deploy/scripts/requirements.txt
+  h_e35746f04f63e9 1
+plugins/volcengine-opc/skills/volcengine-app-deploy/scripts/rollout_status.py
+  h_e35746f04f63e9 1-37
+plugins/volcengine-opc/skills/volcengine-app-deploy/scripts/tos_release.py
+  h_e35746f04f63e9 1-476
+plugins/volcengine-opc/skills/volcengine-app-ops/SKILL.md
+  h_e35746f04f63e9 1-73
+plugins/volcengine-opc/skills/volcengine-app-ops/references/alert-watch.md
+  h_e35746f04f63e9 1-208
+plugins/volcengine-opc/skills/volcengine-app-ops/references/as-scaling.md
+  h_e35746f04f63e9 1-122
+plugins/volcengine-opc/skills/volcengine-app-ops/references/ecs-observability.md
+  h_e35746f04f63e9 1-151
+plugins/volcengine-opc/skills/volcengine-app-ops/references/ecs-scaling.md
+  h_e35746f04f63e9 1-30
+plugins/volcengine-opc/skills/volcengine-app-ops/references/incident.md
+  h_e35746f04f63e9 1-6
+plugins/volcengine-opc/skills/volcengine-app-ops/references/observability-onboarding.md
+  h_e35746f04f63e9 1-81
+plugins/volcengine-opc/skills/volcengine-app-ops/references/observability.md
+  h_e35746f04f63e9 1-13
+plugins/volcengine-opc/skills/volcengine-app-ops/references/operations-context.md
+  h_e35746f04f63e9 1-37
+plugins/volcengine-opc/skills/volcengine-app-ops/references/tls-logging.md
+  h_e35746f04f63e9 1-10
+plugins/volcengine-opc/skills/volcengine-app-ops/references/veops-cli.md
+  h_e35746f04f63e9 1-101
+plugins/volcengine-opc/skills/volcengine-app-ops/scripts/bootstrap_veops.py
+  h_e35746f04f63e9 1-300
+plugins/volcengine-opc/skills/volcengine-app-ops/scripts/observability-onboard/README.md
+  h_e35746f04f63e9 1-280
+plugins/volcengine-opc/skills/volcengine-app-ops/scripts/observability-onboard/alerts.py
+  h_e35746f04f63e9 1-970
+plugins/volcengine-opc/skills/volcengine-app-ops/scripts/observability-onboard/context.example.json
+  h_e35746f04f63e9 1-109
+plugins/volcengine-opc/skills/volcengine-app-ops/scripts/observability-onboard/ecs_run.py
+  h_e35746f04f63e9 1-89
+plugins/volcengine-opc/skills/volcengine-app-ops/scripts/observability-onboard/host/apm_collector.py
+  h_e35746f04f63e9 1-324
+plugins/volcengine-opc/skills/volcengine-app-ops/scripts/observability-onboard/host/metrics_collector.py
+  h_e35746f04f63e9 1-282
+plugins/volcengine-opc/skills/volcengine-app-ops/scripts/observability-onboard/host/probe.py
+  h_e35746f04f63e9 1-66
+plugins/volcengine-opc/skills/volcengine-app-ops/scripts/observability-onboard/host/tls_collector.py
+  h_e35746f04f63e9 1-179
+plugins/volcengine-opc/skills/volcengine-app-ops/scripts/observability-onboard/host/vmp_proxy.py
+  h_e35746f04f63e9 1-75
+plugins/volcengine-opc/skills/volcengine-app-ops/scripts/observability-onboard/onboard.py
+  h_e35746f04f63e9 1-841
+plugins/volcengine-opc/skills/volcengine-app-ops/scripts/observability-onboard/provision.py
+  h_e35746f04f63e9 1-485
+plugins/volcengine-opc/skills/volcengine-app-ops/scripts/observability-onboard/tls_read.py
+  h_e35746f04f63e9 1-115
+plugins/volcengine-opc/skills/volcengine-app-ops/scripts/observability-onboard/tls_readback.py
+  h_e35746f04f63e9 1-143
+plugins/volcengine-opc/skills/volcengine-app-ops/scripts/observability-onboard/veops.py
+  h_e35746f04f63e9 1-68
+plugins/volcengine-opc/skills/volcengine-app-prepare/SKILL.md
+  h_e35746f04f63e9 1-145
+plugins/volcengine-opc/skills/volcengine-app-prepare/assets/architecture-data.example.json
+  h_e35746f04f63e9 1-206
+plugins/volcengine-opc/skills/volcengine-app-prepare/assets/architecture-template.html
+  h_e35746f04f63e9 1-209
+plugins/volcengine-opc/skills/volcengine-app-prepare/assets/cloud-acceptance-checklist.json
+  h_e35746f04f63e9 1-39
+plugins/volcengine-opc/skills/volcengine-app-prepare/assets/cloud-acceptance-checklist.md
+  h_e35746f04f63e9 1-19
+plugins/volcengine-opc/skills/volcengine-app-prepare/assets/cloud-acceptance.md
+  h_e35746f04f63e9 1-29
+plugins/volcengine-opc/skills/volcengine-app-prepare/assets/delivery-manifest.md
+  h_e35746f04f63e9 1-13
+plugins/volcengine-opc/skills/volcengine-app-prepare/assets/deployment-guide.md
+  h_e35746f04f63e9 1-25
+plugins/volcengine-opc/skills/volcengine-app-prepare/assets/lingtu-studio/lingtu_studio_prompt.txt
+  h_e35746f04f63e9 1-1034
+plugins/volcengine-opc/skills/volcengine-app-prepare/assets/resource-deployment.md
+  h_e35746f04f63e9 1-13
+plugins/volcengine-opc/skills/volcengine-app-prepare/assets/service-requirements.md
+  h_e35746f04f63e9 1-9
+plugins/volcengine-opc/skills/volcengine-app-prepare/assets/ui-acceptance/ui_acceptance.cjs
+  h_e35746f04f63e9 1-231
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/analyse.md
+  h_e35746f04f63e9 1-50
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/best-practice.md
+  h_e35746f04f63e9 1-11
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/cloud-resources.md
+  h_e35746f04f63e9 1-104
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/code-refactor.md
+  h_e35746f04f63e9 1-56
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/code-review.md
+  h_e35746f04f63e9 1-12
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/deliverables.md
+  h_e35746f04f63e9 1-62
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/delivery-documents.md
+  h_e35746f04f63e9 1-34
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/deployment-architecture.md
+  h_e35746f04f63e9 1-46
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/engineering-standards.md
+  h_e35746f04f63e9 1-89
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/frontend-acceptance.md
+  h_e35746f04f63e9 1-9
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/model-access.md
+  h_e35746f04f63e9 1-62
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/observability-prepare.md
+  h_e35746f04f63e9 1-86
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/parallel-development.md
+  h_e35746f04f63e9 1-66
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/project-boundary.md
+  h_e35746f04f63e9 1-48
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/request-routing.md
+  h_e35746f04f63e9 1-33
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/sdlc-scan.md
+  h_e35746f04f63e9 1-64
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/volcengine-kms-ecs/SKILL.md
+  h_e35746f04f63e9 1-43
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/volcengine-kms-ecs/references/provisioning.md
+  h_e35746f04f63e9 1-66
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/volcengine-kms-ecs/references/runtime.md
+  h_e35746f04f63e9 1-109
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/volcengine-kms-irsa/SKILL.md
+  h_e35746f04f63e9 1-45
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/volcengine-kms-irsa/references/provisioning.md
+  h_e35746f04f63e9 1-43
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/volcengine-kms-irsa/references/runtime.md
+  h_e35746f04f63e9 1-133
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/volcengine-kms-irsa/references/security.md
+  h_e35746f04f63e9 1-29
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/volcengine-kms-irsa/scripts/common.py
+  h_e35746f04f63e9 1-264
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/volcengine-kms-irsa/scripts/create_apikey.py
+  h_e35746f04f63e9 1-88
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/volcengine-kms-irsa/scripts/kms_writer.py
+  h_e35746f04f63e9 1-107
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/volcengine-kms-irsa/scripts/sync_apikey_to_kms.py
+  h_e35746f04f63e9 1-69
+plugins/volcengine-opc/skills/volcengine-app-prepare/references/volcengine-kms-irsa/scripts/upload_kms.py
+  h_e35746f04f63e9 1-125
+plugins/volcengine-opc/skills/volcengine-app-prepare/scripts/render_architecture.py
+  h_e35746f04f63e9 1-113
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/SKILL.md
+  h_e35746f04f63e9 1-165
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/assets/_shared/fonts/GeistMono-OFL.txt
+  h_e35746f04f63e9 1-93
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/assets/_shared/fonts/InstrumentSans-OFL.txt
+  h_e35746f04f63e9 1-93
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/assets/_shared/js/echarts-LICENSE.txt
+  h_e35746f04f63e9 1-222
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/assets/_shared/js/echarts-NOTICE.txt
+  h_e35746f04f63e9 1-5
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/assets/_shared/js/echarts.min.js
+  h_e35746f04f63e9 1-45
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/assets/assets/app.js
+  h_e35746f04f63e9 1-364
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/assets/assets/report.css
+  h_e35746f04f63e9 1-63
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/assets/assets/style.css
+  h_e35746f04f63e9 1-738
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/assets/examples/after.py.txt
+  h_e35746f04f63e9 1-38
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/assets/examples/before.py.txt
+  h_e35746f04f63e9 1-32
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/assets/examples/verify_fixed.py.txt
+  h_e35746f04f63e9 1-55
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/assets/index.html
+  h_e35746f04f63e9 1-108
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/assets/requirements.txt
+  h_e35746f04f63e9 1-2
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/assets/security-rules.yml
+  h_e35746f04f63e9 1-52
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/references/review-gate.md
+  h_e35746f04f63e9 1-55
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/scripts/bootstrap.py
+  h_e35746f04f63e9 1-69
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/scripts/check_review.py
+  h_e35746f04f63e9 1-215
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/scripts/detect.py
+  h_e35746f04f63e9 1-330
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/scripts/evidence.py
+  h_e35746f04f63e9 1-171
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/scripts/html_export.py
+  h_e35746f04f63e9 1-87
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/scripts/report.py
+  h_e35746f04f63e9 1-238
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/scripts/round.py
+  h_e35746f04f63e9 1-306
+plugins/volcengine-opc/skills/volcengine-app-prepare/volcengine-cloud-security-detection/scripts/runtime.py
+  h_e35746f04f63e9 1-93
+plugins/volcengine-opc/skills/volcengine-app-verify/SKILL.md
+  h_e35746f04f63e9 1-69
+plugins/volcengine-opc/skills/volcengine-app-verify/assets/delivery-report.html
+  h_e35746f04f63e9 1-100
+plugins/volcengine-opc/skills/volcengine-app-verify/references/acceptance-gate.md
+  h_e35746f04f63e9 1-32
+plugins/volcengine-opc/skills/volcengine-app-verify/references/delivery-report.md
+  h_e35746f04f63e9 1-90
+plugins/volcengine-opc/skills/volcengine-app-verify/references/security-check.md
+  h_e35746f04f63e9 1-15
+plugins/volcengine-opc/skills/volcengine-app-verify/references/service-check.md
+  h_e35746f04f63e9 1-12
+plugins/volcengine-opc/skills/volcengine-app-verify/scripts/check_acceptance.py
+  h_e35746f04f63e9 1-212
+plugins/volcengine-opc/skills/volcengine-app-verify/volcengine-security-penetration/SKILL.md
+  h_e35746f04f63e9 1-50
+plugins/volcengine-opc/skills/volcengine-app-verify/volcengine-security-penetration/assets/_shared/fonts/GeistMono-OFL.txt
+  h_e35746f04f63e9 1-93
+plugins/volcengine-opc/skills/volcengine-app-verify/volcengine-security-penetration/assets/_shared/js/echarts-LICENSE.txt
+  h_e35746f04f63e9 1-222
+plugins/volcengine-opc/skills/volcengine-app-verify/volcengine-security-penetration/assets/_shared/js/echarts-NOTICE.txt
+  h_e35746f04f63e9 1-5
+plugins/volcengine-opc/skills/volcengine-app-verify/volcengine-security-penetration/assets/_shared/js/echarts.min.js
+  h_e35746f04f63e9 1-45
+plugins/volcengine-opc/skills/volcengine-app-verify/volcengine-security-penetration/assets/assets/report.css
+  h_e35746f04f63e9 1-278
+plugins/volcengine-opc/skills/volcengine-app-verify/volcengine-security-penetration/assets/assets/report.js
+  h_e35746f04f63e9 1-105
+plugins/volcengine-opc/skills/volcengine-app-verify/volcengine-security-penetration/assets/index.html
+  h_e35746f04f63e9 1-69
+plugins/volcengine-opc/skills/volcengine-app-verify/volcengine-security-penetration/references/workflow.md
+  h_e35746f04f63e9 1-96
+plugins/volcengine-opc/skills/volcengine-app-verify/volcengine-security-penetration/scripts/bootstrap.py
+  h_e35746f04f63e9 1-93
+plugins/volcengine-opc/skills/volcengine-app-verify/volcengine-security-penetration/scripts/common.py
+  h_e35746f04f63e9 1-180
+plugins/volcengine-opc/skills/volcengine-app-verify/volcengine-security-penetration/scripts/detect.py
+  h_e35746f04f63e9 1-377
+plugins/volcengine-opc/skills/volcengine-app-verify/volcengine-security-penetration/scripts/html_export.py
+  h_e35746f04f63e9 1-87
+plugins/volcengine-opc/skills/volcengine-app-verify/volcengine-security-penetration/scripts/report.py
+  h_e35746f04f63e9 1-615
+plugins/volcengine-opc/skills/volcengine-calculator-cost/SKILL.md
+  h_e35746f04f63e9 1-44
+plugins/volcengine-opc/skills/volcengine-calculator-cost/assets/cli-ledger.example.json
+  h_e35746f04f63e9 1-86
+plugins/volcengine-opc/skills/volcengine-calculator-cost/assets/quote-ledger.example.json
+  h_e35746f04f63e9 1-87
+plugins/volcengine-opc/skills/volcengine-calculator-cost/assets/quote.html
+  h_e35746f04f63e9 1-130
+plugins/volcengine-opc/skills/volcengine-calculator-cost/references/account-offers.md
+  h_e35746f04f63e9 1-33
+plugins/volcengine-opc/skills/volcengine-calculator-cost/references/infrastructure.md
+  h_e35746f04f63e9 1-62
+plugins/volcengine-opc/skills/volcengine-calculator-cost/references/official-quote.md
+  h_e35746f04f63e9 1-125
+plugins/volcengine-opc/skills/volcengine-calculator-cost/references/product-routing.md
+  h_e35746f04f63e9 1-136
+plugins/volcengine-opc/skills/volcengine-calculator-cost/scripts/batch_quote.py
+  h_e35746f04f63e9 1-353
+plugins/volcengine-opc/skills/volcengine-calculator-cost/scripts/new_customer_quote.py
+  h_e35746f04f63e9 1-186
+plugins/volcengine-opc/skills/volcengine-calculator-cost/scripts/read_ecs_quote_bindings.py
+  h_e35746f04f63e9 1-119
+plugins/volcengine-opc/skills/volcengine-calculator-cost/scripts/read_new_customer_offers.py
+  h_e35746f04f63e9 1-134
+plugins/volcengine-opc/skills/volcengine-calculator-cost/scripts/render_quote.py
+  h_e35746f04f63e9 1-424
+plugins/volcengine-opc/skills/volcengine-calculator-cost/scripts/summarize_cli_cost.py
+  h_e35746f04f63e9 1-244
+plugins/volcengine-opc/skills/volcengine-calculator-cost/scripts/summarize_cost.py
+  h_e35746f04f63e9 1-243
+plugins/volcengine-opc/skills/volcengine-cp-api/SKILL.md
+  h_e35746f04f63e9 1-19
+plugins/volcengine-opc/skills/volcengine-cp-api/references/inner-api.md
+  h_e35746f04f63e9 1-146
+plugins/volcengine-opc/skills/volcengine-cp-api/references/queries.md
+  h_e35746f04f63e9 1-99
+plugins/volcengine-opc/skills/volcengine-infra-deploy/SKILL.md
+  h_e35746f04f63e9 1-66
+plugins/volcengine-opc/skills/volcengine-infra-deploy/assets/scaling-role.example.json
+  h_e35746f04f63e9 1-27
+plugins/volcengine-opc/skills/volcengine-infra-deploy/references/apply-recovery.md
+  h_e35746f04f63e9 1-47
+plugins/volcengine-opc/skills/volcengine-infra-deploy/references/ecs-autoscaling.md
+  h_e35746f04f63e9 1-22
+plugins/volcengine-opc/skills/volcengine-infra-deploy/references/preflight-checks.md
+  h_e35746f04f63e9 1-5
+plugins/volcengine-opc/skills/volcengine-infra-deploy/references/scaling-role-script.md
+  h_e35746f04f63e9 1-53
+plugins/volcengine-opc/skills/volcengine-infra-deploy/scripts/identity-refresh/go.mod
+  h_e35746f04f63e9 1-11
+plugins/volcengine-opc/skills/volcengine-infra-deploy/scripts/identity-refresh/go.sum
+  h_e35746f04f63e9 1-91
+plugins/volcengine-opc/skills/volcengine-infra-deploy/scripts/identity-refresh/main.go
+  h_e35746f04f63e9 1-33
+plugins/volcengine-opc/skills/volcengine-infra-deploy/scripts/requirements.txt
+  h_e35746f04f63e9 1-2
+plugins/volcengine-opc/skills/volcengine-infra-deploy/scripts/scaling_role.py
+  h_e35746f04f63e9 1-338
+plugins/volcengine-opc/skills/volcengine-infra-deploy/scripts/terraform_apply.py
+  h_e35746f04f63e9 1-341
+plugins/volcengine-opc/skills/volcengine-infra-prepare/SKILL.md
+  h_e35746f04f63e9 1-53
+plugins/volcengine-opc/skills/volcengine-infra-prepare/assets/ecs-mysql-eip-as/README.md
+  h_e35746f04f63e9 1-124
+plugins/volcengine-opc/skills/volcengine-infra-prepare/assets/ecs-mysql-eip-as/main.tf
+  h_e35746f04f63e9 1-228
+plugins/volcengine-opc/skills/volcengine-infra-prepare/assets/ecs-mysql-eip-as/outputs.tf
+  h_e35746f04f63e9 1-74
+plugins/volcengine-opc/skills/volcengine-infra-prepare/assets/ecs-mysql-eip-as/terraform.tfvars.example
+  h_e35746f04f63e9 1-41
+plugins/volcengine-opc/skills/volcengine-infra-prepare/assets/ecs-mysql-eip-as/terraformrc.example
+  h_e35746f04f63e9 1-10
+plugins/volcengine-opc/skills/volcengine-infra-prepare/assets/ecs-mysql-eip-as/variables.tf
+  h_e35746f04f63e9 1-187
+plugins/volcengine-opc/skills/volcengine-infra-prepare/references/advisor.md
+  h_e35746f04f63e9 1-22
+plugins/volcengine-opc/skills/volcengine-infra-prepare/references/iac.md
+  h_e35746f04f63e9 1-35
+plugins/volcengine-opc/skills/volcengine-infra-prepare/references/pricing.md
+  h_e35746f04f63e9 1-16
+plugins/volcengine-opc/skills/volcengine-infra-prepare/references/provider-auth.md
+  h_e35746f04f63e9 1-23
+plugins/volcengine-opc/skills/volcengine-infra-validate/SKILL.md
+  h_e35746f04f63e9 1-33
+plugins/volcengine-opc/skills/volcengine-infra-validate/references/constraints.md
+  h_e35746f04f63e9 1-42
+plugins/volcengine-opc/skills/volcengine-infra-validate/references/execution-contract.md
+  h_e35746f04f63e9 1-145
+plugins/volcengine-opc/skills/volcengine-infra-validate/references/terraform-preflight.md
+  h_e35746f04f63e9 1-21
+plugins/volcengine-opc/skills/volcengine-infra-validate/scripts/terraform_preflight.py
+  h_e35746f04f63e9 1-73
+plugins/volcengine-security/.claude-plugin/plugin.json
+  h_e35746f04f63e9 3-4,16-19,23-27,36-37
+plugins/volcengine-security/.codex-plugin/plugin.json
+  h_e35746f04f63e9 3-4,18-21,25-29,38-39,44-45,55-56
+plugins/volcengine-security/.cursor-plugin/plugin.json
+  h_e35746f04f63e9 4-5,18-21,25-29,38-39
+plugins/volcengine-security/skills/volcengine-cloud-trail/references/event-query.md
+  h_e35746f04f63e9 39,66,129
+plugins/volcengine-security/skills/volcengine-cloud-trail/scripts/cloud_trail.py
+  h_e35746f04f63e9 50
+plugins/volcengine-security/skills/volcengine-compliance/SKILL.md
+  h_e35746f04f63e9 3,32,41,49-51,63,68,71,78,122-132,135,140-143,158-160
+plugins/volcengine-security/skills/volcengine-compliance/references/resource.md
+  h_e35746f04f63e9 1-98
+plugins/volcengine-security/skills/volcengine-compliance/scripts/compliance.py
+  h_e35746f04f63e9 5,12-14,16,19-20,22-24,40,54-74,591-1384,1645-1705
+plugins/volcengine-security/skills/volcengine-security/SKILL.md
+  h_e35746f04f63e9 1-58
+plugins/volcengine-security/skills/volcengine-security/references/evidence.md
+  h_e35746f04f63e9 1-13
+plugins/volcengine-security/skills/volcengine-security/references/investigation-queries.md
+  h_e35746f04f63e9 1-21
+plugins/volcengine-security/skills/volcengine-security/references/risk-response.md
+  h_e35746f04f63e9 1-15
+plugins/volcengine-security/skills/volcengine-security/scripts/query_scope.py
+  h_e35746f04f63e9 1-106
+plugins/volcengine-service-support/.claude-plugin/plugin.json
+  h_e35746f04f63e9 4
+plugins/volcengine-service-support/.codex-plugin/plugin.json
+  h_e35746f04f63e9 3
+plugins/volcengine-service-support/.cursor-plugin/plugin.json
+  h_e35746f04f63e9 5
+plugins/volcengine-sms/.claude-plugin/plugin.json
+  h_e35746f04f63e9 1-27
+plugins/volcengine-sms/.codex-plugin/mcp.json
+  h_e35746f04f63e9 1-7
+plugins/volcengine-sms/.codex-plugin/plugin.json
+  h_e35746f04f63e9 1-49
+plugins/volcengine-sms/.cursor-plugin/plugin.json
+  h_e35746f04f63e9 1-28
+plugins/volcengine-sms/.mcp.json
+  h_e35746f04f63e9 1-8
+plugins/volcengine-sms/skills/volcengine-sms/LICENSE
+  h_e35746f04f63e9 1-202
+plugins/volcengine-sms/skills/volcengine-sms/SKILL.md
+  h_e35746f04f63e9 1-118
+plugins/volcengine-sms/skills/volcengine-sms/agents/openai.yaml
+  h_e35746f04f63e9 1-4
+plugins/volcengine-sms/skills/volcengine-sms/assets/batch_wizard.css
+  h_e35746f04f63e9 1-439
+plugins/volcengine-sms/skills/volcengine-sms/assets/batch_wizard.html
+  h_e35746f04f63e9 1-27
+plugins/volcengine-sms/skills/volcengine-sms/assets/batch_wizard.js
+  h_e35746f04f63e9 1
+plugins/volcengine-sms/skills/volcengine-sms/assets/batch_wizard.jsx
+  h_e35746f04f63e9 1-947
+plugins/volcengine-sms/skills/volcengine-sms/assets/overseas_template_wizard.css
+  h_e35746f04f63e9 1-45
+plugins/volcengine-sms/skills/volcengine-sms/assets/overseas_template_wizard.html
+  h_e35746f04f63e9 1-15
+plugins/volcengine-sms/skills/volcengine-sms/assets/overseas_template_wizard.js
+  h_e35746f04f63e9 1
+plugins/volcengine-sms/skills/volcengine-sms/assets/overseas_template_wizard.jsx
+  h_e35746f04f63e9 1-229
+plugins/volcengine-sms/skills/volcengine-sms/assets/private_form_mcp_app.html
+  h_e35746f04f63e9 1-180
+plugins/volcengine-sms/skills/volcengine-sms/assets/qualification_wizard.css
+  h_e35746f04f63e9 1-719
+plugins/volcengine-sms/skills/volcengine-sms/assets/qualification_wizard.html
+  h_e35746f04f63e9 1-30
+plugins/volcengine-sms/skills/volcengine-sms/assets/qualification_wizard.js
+  h_e35746f04f63e9 1
+plugins/volcengine-sms/skills/volcengine-sms/assets/qualification_wizard.jsx
+  h_e35746f04f63e9 1-2841
+plugins/volcengine-sms/skills/volcengine-sms/assets/qualification_wizard_vendor/THIRD_PARTY_NOTICES.txt
+  h_e35746f04f63e9 1-67
+plugins/volcengine-sms/skills/volcengine-sms/assets/qualification_wizard_vendor/react-dom.production.min.js
+  h_e35746f04f63e9 1-269
+plugins/volcengine-sms/skills/volcengine-sms/assets/qualification_wizard_vendor/react.production.min.js
+  h_e35746f04f63e9 1-31
+plugins/volcengine-sms/skills/volcengine-sms/assets/service_wizard.css
+  h_e35746f04f63e9 1-159
+plugins/volcengine-sms/skills/volcengine-sms/assets/service_wizard.html
+  h_e35746f04f63e9 1-23
+plugins/volcengine-sms/skills/volcengine-sms/assets/service_wizard.js
+  h_e35746f04f63e9 1
+plugins/volcengine-sms/skills/volcengine-sms/assets/service_wizard.jsx
+  h_e35746f04f63e9 1-279
+plugins/volcengine-sms/skills/volcengine-sms/assets/signature_wizard.css
+  h_e35746f04f63e9 1-335
+plugins/volcengine-sms/skills/volcengine-sms/assets/signature_wizard.html
+  h_e35746f04f63e9 1-15
+plugins/volcengine-sms/skills/volcengine-sms/assets/signature_wizard.js
+  h_e35746f04f63e9 1
+plugins/volcengine-sms/skills/volcengine-sms/assets/signature_wizard.jsx
+  h_e35746f04f63e9 1-865
+plugins/volcengine-sms/skills/volcengine-sms/assets/traffic_wizard.css
+  h_e35746f04f63e9 1-33
+plugins/volcengine-sms/skills/volcengine-sms/assets/traffic_wizard.html
+  h_e35746f04f63e9 1-17
+plugins/volcengine-sms/skills/volcengine-sms/assets/traffic_wizard.js
+  h_e35746f04f63e9 1
+plugins/volcengine-sms/skills/volcengine-sms/assets/traffic_wizard.jsx
+  h_e35746f04f63e9 1-322
+plugins/volcengine-sms/skills/volcengine-sms/references/actions.md
+  h_e35746f04f63e9 1-21
+plugins/volcengine-sms/skills/volcengine-sms/references/application-contracts.md
+  h_e35746f04f63e9 1-67
+plugins/volcengine-sms/skills/volcengine-sms/references/auth-setup.md
+  h_e35746f04f63e9 1-37
+plugins/volcengine-sms/skills/volcengine-sms/references/batch-file-fallback.md
+  h_e35746f04f63e9 1-14
+plugins/volcengine-sms/skills/volcengine-sms/references/batch-form.md
+  h_e35746f04f63e9 1-46
+plugins/volcengine-sms/skills/volcengine-sms/references/delivery-contracts.md
+  h_e35746f04f63e9 1-78
+plugins/volcengine-sms/skills/volcengine-sms/references/form-display.md
+  h_e35746f04f63e9 1-33
+plugins/volcengine-sms/skills/volcengine-sms/references/overseas/app-integration.md
+  h_e35746f04f63e9 1-28
+plugins/volcengine-sms/skills/volcengine-sms/references/overseas/delivery-and-troubleshoot.md
+  h_e35746f04f63e9 1-53
+plugins/volcengine-sms/skills/volcengine-sms/references/overseas/service-onboarding.md
+  h_e35746f04f63e9 1-29
+plugins/volcengine-sms/skills/volcengine-sms/references/overseas/templates.md
+  h_e35746f04f63e9 1-66
+plugins/volcengine-sms/skills/volcengine-sms/references/qualification-materials.md
+  h_e35746f04f63e9 1-40
+plugins/volcengine-sms/skills/volcengine-sms/references/remote/application-contracts.md
+  h_e35746f04f63e9 1-81
+plugins/volcengine-sms/skills/volcengine-sms/references/remote/batch-form.md
+  h_e35746f04f63e9 1-75
+plugins/volcengine-sms/skills/volcengine-sms/references/remote/delivery-contracts.md
+  h_e35746f04f63e9 1-74
+plugins/volcengine-sms/skills/volcengine-sms/references/remote/form-display.md
+  h_e35746f04f63e9 1-49
+plugins/volcengine-sms/skills/volcengine-sms/references/remote/guide.md
+  h_e35746f04f63e9 1-46
+plugins/volcengine-sms/skills/volcengine-sms/references/remote/overseas/app-integration.md
+  h_e35746f04f63e9 1-28
+plugins/volcengine-sms/skills/volcengine-sms/references/remote/overseas/delivery-and-troubleshoot.md
+  h_e35746f04f63e9 1-43
+plugins/volcengine-sms/skills/volcengine-sms/references/remote/overseas/guide.md
+  h_e35746f04f63e9 1-15
+plugins/volcengine-sms/skills/volcengine-sms/references/remote/overseas/service-onboarding.md
+  h_e35746f04f63e9 1-18
+plugins/volcengine-sms/skills/volcengine-sms/references/remote/overseas/templates-and-sender.md
+  h_e35746f04f63e9 1-36
+plugins/volcengine-sms/skills/volcengine-sms/references/remote/qualification-materials.md
+  h_e35746f04f63e9 1-35
+plugins/volcengine-sms/skills/volcengine-sms/references/remote/report-status.md
+  h_e35746f04f63e9 1-23
+plugins/volcengine-sms/skills/volcengine-sms/references/remote/rules.md
+  h_e35746f04f63e9 1-41
+plugins/volcengine-sms/skills/volcengine-sms/references/remote/service-onboarding.md
+  h_e35746f04f63e9 1-28
+plugins/volcengine-sms/skills/volcengine-sms/references/remote/signature-form.md
+  h_e35746f04f63e9 1-34
+plugins/volcengine-sms/skills/volcengine-sms/references/remote/traffic-driving.md
+  h_e35746f04f63e9 1-58
+plugins/volcengine-sms/skills/volcengine-sms/references/report-status.md
+  h_e35746f04f63e9 1-35
+plugins/volcengine-sms/skills/volcengine-sms/references/rules.md
+  h_e35746f04f63e9 1-12
+plugins/volcengine-sms/skills/volcengine-sms/references/service-onboarding.md
+  h_e35746f04f63e9 1-48
+plugins/volcengine-sms/skills/volcengine-sms/references/signature-form.md
+  h_e35746f04f63e9 1-44
+plugins/volcengine-sms/skills/volcengine-sms/references/traffic-driving.md
+  h_e35746f04f63e9 1-67
+plugins/volcengine-sms/skills/volcengine-sms/references/workflows.md
+  h_e35746f04f63e9 1-14
+plugins/volcengine-sms/skills/volcengine-sms/scripts/action_contracts.py
+  h_e35746f04f63e9 1-583
+plugins/volcengine-sms/skills/volcengine-sms/scripts/api_client.py
+  h_e35746f04f63e9 1-2573
+plugins/volcengine-sms/skills/volcengine-sms/scripts/batch_confirmation.py
+  h_e35746f04f63e9 1-235
+plugins/volcengine-sms/skills/volcengine-sms/scripts/batch_wizard.py
+  h_e35746f04f63e9 1-203
+plugins/volcengine-sms/skills/volcengine-sms/scripts/local_form.py
+  h_e35746f04f63e9 1-164
+plugins/volcengine-sms/skills/volcengine-sms/scripts/overseas_send.py
+  h_e35746f04f63e9 1-340
+plugins/volcengine-sms/skills/volcengine-sms/scripts/overseas_template.py
+  h_e35746f04f63e9 1-322
+plugins/volcengine-sms/skills/volcengine-sms/scripts/overseas_template_form.py
+  h_e35746f04f63e9 1-212
+plugins/volcengine-sms/skills/volcengine-sms/scripts/overseas_template_wizard.py
+  h_e35746f04f63e9 1-121
+plugins/volcengine-sms/skills/volcengine-sms/scripts/qualification_display.py
+  h_e35746f04f63e9 1-79
+plugins/volcengine-sms/skills/volcengine-sms/scripts/qualification_mcp_server.py
+  h_e35746f04f63e9 1-1595
+plugins/volcengine-sms/skills/volcengine-sms/scripts/qualification_upload.py
+  h_e35746f04f63e9 1-1458
+plugins/volcengine-sms/skills/volcengine-sms/scripts/qualification_wizard.py
+  h_e35746f04f63e9 1-1487
+plugins/volcengine-sms/skills/volcengine-sms/scripts/request_context.py
+  h_e35746f04f63e9 1-56
+plugins/volcengine-sms/skills/volcengine-sms/scripts/runtime_environment.json
+  h_e35746f04f63e9 1-74
+plugins/volcengine-sms/skills/volcengine-sms/scripts/runtime_environment.py
+  h_e35746f04f63e9 1-18
+plugins/volcengine-sms/skills/volcengine-sms/scripts/send_logs.py
+  h_e35746f04f63e9 1-26
+plugins/volcengine-sms/skills/volcengine-sms/scripts/service_observation.py
+  h_e35746f04f63e9 1-76
+plugins/volcengine-sms/skills/volcengine-sms/scripts/service_onboarding.py
+  h_e35746f04f63e9 1-285
+plugins/volcengine-sms/skills/volcengine-sms/scripts/service_products.py
+  h_e35746f04f63e9 1-184
+plugins/volcengine-sms/skills/volcengine-sms/scripts/service_wizard.py
+  h_e35746f04f63e9 1-444
+plugins/volcengine-sms/skills/volcengine-sms/scripts/signature_application.py
+  h_e35746f04f63e9 1-684
+plugins/volcengine-sms/skills/volcengine-sms/scripts/signature_wizard.py
+  h_e35746f04f63e9 1-149
+plugins/volcengine-sms/skills/volcengine-sms/scripts/skill_metadata.json
+  h_e35746f04f63e9 1-3
+plugins/volcengine-sms/skills/volcengine-sms/scripts/sms_cli.py
+  h_e35746f04f63e9 1-2575
+plugins/volcengine-sms/skills/volcengine-sms/scripts/template_application.py
+  h_e35746f04f63e9 1-224
+plugins/volcengine-sms/skills/volcengine-sms/scripts/template_catalog.py
+  h_e35746f04f63e9 1-200
+plugins/volcengine-sms/skills/volcengine-sms/scripts/traffic_check.py
+  h_e35746f04f63e9 1-81
+plugins/volcengine-sms/skills/volcengine-sms/scripts/traffic_driving.py
+  h_e35746f04f63e9 1-329
+plugins/volcengine-sms/skills/volcengine-sms/scripts/traffic_wizard.py
+  h_e35746f04f63e9 1-127
+plugins/volcengine-storage/.claude-plugin/plugin.json
+  h_e35746f04f63e9 4
+plugins/volcengine-storage/.codex-plugin/plugin.json
+  h_e35746f04f63e9 3
+plugins/volcengine-storage/.cursor-plugin/plugin.json
+  h_e35746f04f63e9 5
+plugins/volcengine-video/.claude-plugin/plugin.json
+  h_e35746f04f63e9 1-27
+plugins/volcengine-video/.codex-plugin/plugin.json
+  h_e35746f04f63e9 1-48
+plugins/volcengine-video/.cursor-plugin/plugin.json
+  h_e35746f04f63e9 1-27
+plugins/volcengine-video/skills/volcengine-vod/SKILL.md
+  h_e35746f04f63e9 1-133
+plugins/volcengine-video/skills/volcengine-vod/references/audit.md
+  h_e35746f04f63e9 1-20
+plugins/volcengine-video/skills/volcengine-vod/references/callbacks.md
+  h_e35746f04f63e9 1-28
+plugins/volcengine-video/skills/volcengine-vod/references/capabilities.md
+  h_e35746f04f63e9 1-50
+plugins/volcengine-video/skills/volcengine-vod/references/cdn-analytics.md
+  h_e35746f04f63e9 1-60
+plugins/volcengine-video/skills/volcengine-vod/references/consultation.md
+  h_e35746f04f63e9 1-27
+plugins/volcengine-video/skills/volcengine-vod/references/content-delivery.md
+  h_e35746f04f63e9 1-84
+plugins/volcengine-video/skills/volcengine-vod/references/domains-config.md
+  h_e35746f04f63e9 1-108
+plugins/volcengine-video/skills/volcengine-vod/references/domains-vod.md
+  h_e35746f04f63e9 1-60
+plugins/volcengine-video/skills/volcengine-vod/references/drama-aideo.md
+  h_e35746f04f63e9 1-52
+plugins/volcengine-video/skills/volcengine-vod/references/editing-projects.md
+  h_e35746f04f63e9 1-84
+plugins/volcengine-video/skills/volcengine-vod/references/editing-tasks.md
+  h_e35746f04f63e9 1-100
+plugins/volcengine-video/skills/volcengine-vod/references/errors-results.md
+  h_e35746f04f63e9 1-41
+plugins/volcengine-video/skills/volcengine-vod/references/execution.md
+  h_e35746f04f63e9 1-65
+plugins/volcengine-video/skills/volcengine-vod/references/media-files.md
+  h_e35746f04f63e9 1-100
+plugins/volcengine-video/skills/volcengine-vod/references/migration.md
+  h_e35746f04f63e9 1-20
+plugins/volcengine-video/skills/volcengine-vod/references/playback-subtitles.md
+  h_e35746f04f63e9 1-60
+plugins/volcengine-video/skills/volcengine-vod/references/playback-usage.md
+  h_e35746f04f63e9 1-52
+plugins/volcengine-video/skills/volcengine-vod/references/processing-usage.md
+  h_e35746f04f63e9 1-84
+plugins/volcengine-video/skills/volcengine-vod/references/safety.md
+  h_e35746f04f63e9 1-49
+plugins/volcengine-video/skills/volcengine-vod/references/setup-auth.md
+  h_e35746f04f63e9 1-86
+plugins/volcengine-video/skills/volcengine-vod/references/spaces-classifications.md
+  h_e35746f04f63e9 1-68
+plugins/volcengine-video/skills/volcengine-vod/references/translation-projects.md
+  h_e35746f04f63e9 1-52
+plugins/volcengine-video/skills/volcengine-vod/references/translation-speech.md
+  h_e35746f04f63e9 1-84
+plugins/volcengine-video/skills/volcengine-vod/references/translation-termbases.md
+  h_e35746f04f63e9 1-60
+plugins/volcengine-video/skills/volcengine-vod/references/upload.md
+  h_e35746f04f63e9 1-60
+plugins/volcengine-video/skills/volcengine-vod/references/workflow-executions.md
+  h_e35746f04f63e9 1-52
+scripts/sync_plugins.py
+  h_e35746f04f63e9 77-81,287-291,294-295,428,451-473,620-621
+scripts/validate_codex_plugin_layout.py
+  h_e35746f04f63e9 26-28,217-253,255,288-293,311-313,801
+skills/core/volcengine-find-skills/references/catalog.json
+  h_e35746f04f63e9 159-165,209-212,215-257,266-279,286-292,322-324,327-328,334-336,344-350,374-419,502-504,507-513,563-636
+skills/specialized/ark/volcengine-ark-cua-harness/LICENSE
+  h_e35746f04f63e9 1-175
+skills/specialized/ark/volcengine-ark-cua-harness/SKILL.md
+  h_e35746f04f63e9 1-68
+skills/specialized/ark/volcengine-ark-cua-harness/references/mcp.md
+  h_e35746f04f63e9 1-20
+skills/specialized/ark/volcengine-ark-cua-harness/references/sandbox.md
+  h_e35746f04f63e9 1-34
+skills/specialized/ark/volcengine-ark-cua-harness/references/tasks.md
+  h_e35746f04f63e9 1-75
+skills/specialized/database/volcengine-bytehouse-answer/LICENSE
+  h_e35746f04f63e9 1-202
+skills/specialized/database/volcengine-bytehouse-answer/SKILL.md
+  h_e35746f04f63e9 1-39
+skills/specialized/database/volcengine-bytehouse-answer/scripts/answer.py
+  h_e35746f04f63e9 1-452
+skills/specialized/database/volcengine-bytehouse-diagnose/LICENSE
+  h_e35746f04f63e9 1-202
+skills/specialized/database/volcengine-bytehouse-diagnose/SKILL.md
+  h_e35746f04f63e9 1-37
+skills/specialized/database/volcengine-bytehouse-diagnose/scripts/diagnose.py
+  h_e35746f04f63e9 1-452
+skills/specialized/database/volcengine-bytehouse-query/LICENSE
+  h_e35746f04f63e9 1-202
+skills/specialized/database/volcengine-bytehouse-query/SKILL.md
+  h_e35746f04f63e9 1-45
+skills/specialized/database/volcengine-bytehouse-query/scripts/query.py
+  h_e35746f04f63e9 1-452
+skills/specialized/database/volcengine-mem0-memory-management/LICENSE
+  h_e35746f04f63e9 1-21
+skills/specialized/database/volcengine-mem0-memory-management/SKILL.md
+  h_e35746f04f63e9 1-135
+skills/specialized/database/volcengine-mem0-memory-management/references/tool-reference.md
+  h_e35746f04f63e9 1-101
+skills/specialized/database/volcengine-mem0-memory-management/references/troubleshooting.md
+  h_e35746f04f63e9 1-40
+skills/specialized/database/volcengine-mem0-memory-management/references/workflows.md
+  h_e35746f04f63e9 1-115
+skills/specialized/database/volcengine-mem0-memory-management/requirements.txt
+  h_e35746f04f63e9 1-3
+skills/specialized/database/volcengine-mem0-memory-management/scripts/call_mem0.py
+  h_e35746f04f63e9 1-617
+skills/specialized/database/volcengine-redis/SKILL.md
+  h_e35746f04f63e9 1-164
+skills/specialized/database/volcengine-redis/references/api-evidence.md
+  h_e35746f04f63e9 1-115
+skills/specialized/database/volcengine-redis/references/changes.md
+  h_e35746f04f63e9 1-78
+skills/specialized/database/volcengine-redis/references/claims.md
+  h_e35746f04f63e9 1-89
+skills/specialized/database/volcengine-redis/references/collection.md
+  h_e35746f04f63e9 1-59
+skills/specialized/database/volcengine-redis/references/diagnostics.md
+  h_e35746f04f63e9 1-102
+skills/specialized/database/volcengine-redis/references/inspection.md
+  h_e35746f04f63e9 1-39
+skills/specialized/database/volcengine-redis/references/workflows.md
+  h_e35746f04f63e9 1-81
+skills/specialized/database/volcengine-redis/scripts/allowlist_coverage.py
+  h_e35746f04f63e9 1-21
+skills/specialized/database/volcengine-redis/scripts/diagnostic_collect.py
+  h_e35746f04f63e9 1-167
+skills/specialized/database/volcengine-redis/scripts/diagnostic_plan.py
+  h_e35746f04f63e9 1-116
+skills/specialized/database/volcengine-redis/scripts/redis_snapshot.py
+  h_e35746f04f63e9 1-192
+skills/specialized/ecs-compute/volcengine-ecs-consultation/.skillignore
+  h_e35746f04f63e9 1-10
+skills/specialized/ecs-compute/volcengine-ecs-consultation/LICENSE
+  h_e35746f04f63e9 1-21
+skills/specialized/ecs-compute/volcengine-ecs-consultation/SKILL.md
+  h_e35746f04f63e9 1-253
+skills/specialized/ecs-compute/volcengine-ecs-consultation/references/answer-patterns.md
+  h_e35746f04f63e9 1-216
+skills/specialized/ecs-compute/volcengine-ecs-consultation/references/checklist.md
+  h_e35746f04f63e9 1-43
+skills/specialized/ecs-compute/volcengine-ecs-consultation/references/doc-index.md
+  h_e35746f04f63e9 1-82
+skills/specialized/ecs-compute/volcengine-ecs-consultation/references/examples.md
+  h_e35746f04f63e9 1-246
+skills/specialized/ecs-compute/volcengine-ecs-consultation/references/known-pitfalls.md
+  h_e35746f04f63e9 1-296
+skills/specialized/ecs-compute/volcengine-ecs-consultation/references/verification-commands.md
+  h_e35746f04f63e9 1-149
+skills/specialized/ecs-compute/volcengine-ecs-consultation/scripts/preflight.sh
+  h_e35746f04f63e9 1-74
+skills/specialized/ecs-compute/volcengine-ecs-consultation/scripts/verify-docs.sh
+  h_e35746f04f63e9 1-49
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/.skillignore
+  h_e35746f04f63e9 1-10
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/LICENSE
+  h_e35746f04f63e9 1-21
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/SKILL.md
+  h_e35746f04f63e9 1-202
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/TESTING.md
+  h_e35746f04f63e9 1-30
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/assets/diagnosis.md
+  h_e35746f04f63e9 1-240
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/attribution.md
+  h_e35746f04f63e9 1-100
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/authentication.md
+  h_e35746f04f63e9 1-47
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/cloud-assistant.md
+  h_e35746f04f63e9 1-249
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/connectivity.md
+  h_e35746f04f63e9 1-100
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/dns.md
+  h_e35746f04f63e9 1-133
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/evidence.md
+  h_e35746f04f63e9 1-410
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/execution-boundary.md
+  h_e35746f04f63e9 1-39
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/health-check.md
+  h_e35746f04f63e9 1-317
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/instance-health.md
+  h_e35746f04f63e9 1-98
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/load.md
+  h_e35746f04f63e9 1-132
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/metrics.md
+  h_e35746f04f63e9 1-145
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/protected-baseline.md
+  h_e35746f04f63e9 1-51
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/remediation.md
+  h_e35746f04f63e9 1-169
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/resize.md
+  h_e35746f04f63e9 1-71
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/storage-and-fs.md
+  h_e35746f04f63e9 1-153
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/task-playbooks.md
+  h_e35746f04f63e9 1-201
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/thresholds.md
+  h_e35746f04f63e9 1-48
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/tool-commands.md
+  h_e35746f04f63e9 1-29
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/references/verification-contract.md
+  h_e35746f04f63e9 1-168
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/audit_contract.py
+  h_e35746f04f63e9 1-138
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/build_event_window.py
+  h_e35746f04f63e9 1-51
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/build_metric_request.py
+  h_e35746f04f63e9 1-90
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/build_metric_window.py
+  h_e35746f04f63e9 1-65
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/check_evidence_gaps.py
+  h_e35746f04f63e9 1-93
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/compare_protected_baseline.py
+  h_e35746f04f63e9 1-77
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/deliver_report.py
+  h_e35746f04f63e9 1-50
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/execute_diagnostic.py
+  h_e35746f04f63e9 1-179
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/inspect_invocation_result.py
+  h_e35746f04f63e9 1-74
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/prepare_diagnosis.py
+  h_e35746f04f63e9 1-72
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/probe_network.py
+  h_e35746f04f63e9 1-103
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/render_config_summary.py
+  h_e35746f04f63e9 1-60
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/render_repair_report.py
+  h_e35746f04f63e9 1-118
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/render_rule_gap.py
+  h_e35746f04f63e9 1-76
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/render_verified_report.py
+  h_e35746f04f63e9 1-88
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/restore_security_rule.py
+  h_e35746f04f63e9 1-268
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/run_diagnosis.py
+  h_e35746f04f63e9 1-250
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/score_process_compliance.py
+  h_e35746f04f63e9 1-58
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/summarize_config.py
+  h_e35746f04f63e9 1-46
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/summarize_healthcheck.py
+  h_e35746f04f63e9 1-406
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/summarize_history.py
+  h_e35746f04f63e9 1-138
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/summarize_permission_gap.py
+  h_e35746f04f63e9 1-75
+skills/specialized/ecs-compute/volcengine-ecs-diagnosis/scripts/validate_observations.py
+  h_e35746f04f63e9 1-105
+skills/specialized/ecs-compute/volcengine-ecs-instance-selection/.skillignore
+  h_e35746f04f63e9 1-13
+skills/specialized/ecs-compute/volcengine-ecs-instance-selection/LICENSE
+  h_e35746f04f63e9 1-21
+skills/specialized/ecs-compute/volcengine-ecs-instance-selection/SKILL.md
+  h_e35746f04f63e9 1-175
+skills/specialized/ecs-compute/volcengine-ecs-instance-selection/assets/recommendation.md
+  h_e35746f04f63e9 1-51
+skills/specialized/ecs-compute/volcengine-ecs-instance-selection/references/bulk-selection-example.md
+  h_e35746f04f63e9 1-63
+skills/specialized/ecs-compute/volcengine-ecs-instance-selection/references/calculator-quote.md
+  h_e35746f04f63e9 1-111
+skills/specialized/ecs-compute/volcengine-ecs-instance-selection/references/inventory.md
+  h_e35746f04f63e9 1-67
+skills/specialized/ecs-compute/volcengine-ecs-instance-selection/references/pricing-contract.md
+  h_e35746f04f63e9 1-104
+skills/specialized/ecs-compute/volcengine-ecs-instance-selection/references/rds-pricing.md
+  h_e35746f04f63e9 1-88
+skills/specialized/ecs-compute/volcengine-ecs-instance-selection/scripts/billing_quote.py
+  h_e35746f04f63e9 1-343
+skills/specialized/ecs-compute/volcengine-ecs-instance-selection/scripts/calculator_quote.py
+  h_e35746f04f63e9 1-268
+skills/specialized/ecs-compute/volcengine-ecs-instance-selection/scripts/ecs_catalog.py
+  h_e35746f04f63e9 1-124
+skills/specialized/ecs-compute/volcengine-ecs-instance-selection/scripts/fast_pricing.py
+  h_e35746f04f63e9 1-750
+skills/specialized/ecs-compute/volcengine-ecs-instance-selection/scripts/parallel_inventory.py
+  h_e35746f04f63e9 1-341
+skills/specialized/ecs-compute/volcengine-ecs-instance-selection/scripts/rds_catalog.py
+  h_e35746f04f63e9 1-100
+skills/specialized/ecs-compute/volcengine-ecs-instance-selection/scripts/rds_pricing.py
+  h_e35746f04f63e9 1-114
+skills/specialized/ecs-compute/volcengine-task-orchestration/LICENSE
+  h_e35746f04f63e9 1-19
+skills/specialized/ecs-compute/volcengine-task-orchestration/SKILL.md
+  h_e35746f04f63e9 1-185
+skills/specialized/ecs-compute/volcengine-task-orchestration/TESTING.md
+  h_e35746f04f63e9 1-27
+skills/specialized/ecs-compute/volcengine-task-orchestration/references/query-contract.md
+  h_e35746f04f63e9 1-23
+skills/specialized/ecs-compute/volcengine-task-orchestration/references/task-contract.md
+  h_e35746f04f63e9 1-20
+skills/specialized/ecs-compute/volcengine-task-orchestration/scripts/config_summary.py
+  h_e35746f04f63e9 1-44
+skills/specialized/ecs-compute/volcengine-task-orchestration/scripts/preflight.py
+  h_e35746f04f63e9 1-54
+skills/specialized/ecs-compute/volcengine-task-orchestration/scripts/query_inventory.py
+  h_e35746f04f63e9 1-160
+skills/specialized/ecs-compute/volcengine-task-orchestration/scripts/resume_inventory.py
+  h_e35746f04f63e9 1-116
+skills/specialized/network/volcengine-na-diagnose/LICENSE
+  h_e35746f04f63e9 1-175
+skills/specialized/network/volcengine-na-diagnose/SKILL.md
+  h_e35746f04f63e9 1-30
+skills/specialized/network/volcengine-na-diagnose/references/execution.md
+  h_e35746f04f63e9 1-26
+skills/specialized/network/volcengine-na-diagnose/references/instance-diagnosis.md
+  h_e35746f04f63e9 1-64
+skills/specialized/network/volcengine-na-diagnose/references/path-analysis.md
+  h_e35746f04f63e9 1-83
+skills/specialized/network/volcengine-na-diagnose/references/path-resources.md
+  h_e35746f04f63e9 1-130
+skills/specialized/network/volcengine-na-diagnose/scripts/na_path_analysis.py
+  h_e35746f04f63e9 1-362
+skills/specialized/network/volcengine-na-diagnose/scripts/na_path_analysis_cli.py
+  h_e35746f04f63e9 1-154
+skills/specialized/network/volcengine-na-diagnose/scripts/na_path_analysis_common.py
+  h_e35746f04f63e9 1-498
+skills/specialized/network/volcengine-na-diagnose/scripts/na_path_analysis_inputs.py
+  h_e35746f04f63e9 1-364
+skills/specialized/network/volcengine-na-diagnose/scripts/na_path_analysis_report.py
+  h_e35746f04f63e9 1-615
+skills/specialized/network/volcengine-na-diagnose/scripts/na_path_analysis_resolve.py
+  h_e35746f04f63e9 1-581
+skills/specialized/security/volcengine-cloud-trail/references/event-query.md
+  h_e35746f04f63e9 39,66,129
+skills/specialized/security/volcengine-cloud-trail/scripts/cloud_trail.py
+  h_e35746f04f63e9 50
+skills/specialized/security/volcengine-compliance/SKILL.md
+  h_e35746f04f63e9 3,34,43,51-53,65,70,73,80,124-134,137,142-145,160-162
+skills/specialized/security/volcengine-compliance/references/resource.md
+  h_e35746f04f63e9 1-98
+skills/specialized/security/volcengine-compliance/scripts/compliance.py
+  h_e35746f04f63e9 5,12-14,16,19-20,22-24,40,54-74,591-1384,1645-1705
+skills/specialized/security/volcengine-security/SKILL.md
+  h_e35746f04f63e9 1-60
+skills/specialized/security/volcengine-security/references/evidence.md
+  h_e35746f04f63e9 1-13
+skills/specialized/security/volcengine-security/references/investigation-queries.md
+  h_e35746f04f63e9 1-21
+skills/specialized/security/volcengine-security/references/risk-response.md
+  h_e35746f04f63e9 1-15
+skills/specialized/security/volcengine-security/scripts/query_scope.py
+  h_e35746f04f63e9 1-106
+skills/specialized/sms/volcengine-sms/LICENSE
+  h_e35746f04f63e9 1-202
+skills/specialized/sms/volcengine-sms/SKILL.md
+  h_e35746f04f63e9 1-120
+skills/specialized/sms/volcengine-sms/agents/openai.yaml
+  h_e35746f04f63e9 1-4
+skills/specialized/sms/volcengine-sms/assets/batch_wizard.css
+  h_e35746f04f63e9 1-439
+skills/specialized/sms/volcengine-sms/assets/batch_wizard.html
+  h_e35746f04f63e9 1-27
+skills/specialized/sms/volcengine-sms/assets/batch_wizard.js
+  h_e35746f04f63e9 1
+skills/specialized/sms/volcengine-sms/assets/batch_wizard.jsx
+  h_e35746f04f63e9 1-947
+skills/specialized/sms/volcengine-sms/assets/overseas_template_wizard.css
+  h_e35746f04f63e9 1-45
+skills/specialized/sms/volcengine-sms/assets/overseas_template_wizard.html
+  h_e35746f04f63e9 1-15
+skills/specialized/sms/volcengine-sms/assets/overseas_template_wizard.js
+  h_e35746f04f63e9 1
+skills/specialized/sms/volcengine-sms/assets/overseas_template_wizard.jsx
+  h_e35746f04f63e9 1-229
+skills/specialized/sms/volcengine-sms/assets/private_form_mcp_app.html
+  h_e35746f04f63e9 1-180
+skills/specialized/sms/volcengine-sms/assets/qualification_wizard.css
+  h_e35746f04f63e9 1-719
+skills/specialized/sms/volcengine-sms/assets/qualification_wizard.html
+  h_e35746f04f63e9 1-30
+skills/specialized/sms/volcengine-sms/assets/qualification_wizard.js
+  h_e35746f04f63e9 1
+skills/specialized/sms/volcengine-sms/assets/qualification_wizard.jsx
+  h_e35746f04f63e9 1-2841
+skills/specialized/sms/volcengine-sms/assets/qualification_wizard_vendor/THIRD_PARTY_NOTICES.txt
+  h_e35746f04f63e9 1-67
+skills/specialized/sms/volcengine-sms/assets/qualification_wizard_vendor/react-dom.production.min.js
+  h_e35746f04f63e9 1-269
+skills/specialized/sms/volcengine-sms/assets/qualification_wizard_vendor/react.production.min.js
+  h_e35746f04f63e9 1-31
+skills/specialized/sms/volcengine-sms/assets/service_wizard.css
+  h_e35746f04f63e9 1-159
+skills/specialized/sms/volcengine-sms/assets/service_wizard.html
+  h_e35746f04f63e9 1-23
+skills/specialized/sms/volcengine-sms/assets/service_wizard.js
+  h_e35746f04f63e9 1
+skills/specialized/sms/volcengine-sms/assets/service_wizard.jsx
+  h_e35746f04f63e9 1-279
+skills/specialized/sms/volcengine-sms/assets/signature_wizard.css
+  h_e35746f04f63e9 1-335
+skills/specialized/sms/volcengine-sms/assets/signature_wizard.html
+  h_e35746f04f63e9 1-15
+skills/specialized/sms/volcengine-sms/assets/signature_wizard.js
+  h_e35746f04f63e9 1
+skills/specialized/sms/volcengine-sms/assets/signature_wizard.jsx
+  h_e35746f04f63e9 1-865
+skills/specialized/sms/volcengine-sms/assets/traffic_wizard.css
+  h_e35746f04f63e9 1-33
+skills/specialized/sms/volcengine-sms/assets/traffic_wizard.html
+  h_e35746f04f63e9 1-17
+skills/specialized/sms/volcengine-sms/assets/traffic_wizard.js
+  h_e35746f04f63e9 1
+skills/specialized/sms/volcengine-sms/assets/traffic_wizard.jsx
+  h_e35746f04f63e9 1-322
+skills/specialized/sms/volcengine-sms/references/actions.md
+  h_e35746f04f63e9 1-21
+skills/specialized/sms/volcengine-sms/references/application-contracts.md
+  h_e35746f04f63e9 1-67
+skills/specialized/sms/volcengine-sms/references/auth-setup.md
+  h_e35746f04f63e9 1-37
+skills/specialized/sms/volcengine-sms/references/batch-file-fallback.md
+  h_e35746f04f63e9 1-14
+skills/specialized/sms/volcengine-sms/references/batch-form.md
+  h_e35746f04f63e9 1-46
+skills/specialized/sms/volcengine-sms/references/delivery-contracts.md
+  h_e35746f04f63e9 1-78
+skills/specialized/sms/volcengine-sms/references/form-display.md
+  h_e35746f04f63e9 1-33
+skills/specialized/sms/volcengine-sms/references/overseas/app-integration.md
+  h_e35746f04f63e9 1-28
+skills/specialized/sms/volcengine-sms/references/overseas/delivery-and-troubleshoot.md
+  h_e35746f04f63e9 1-53
+skills/specialized/sms/volcengine-sms/references/overseas/service-onboarding.md
+  h_e35746f04f63e9 1-29
+skills/specialized/sms/volcengine-sms/references/overseas/templates.md
+  h_e35746f04f63e9 1-66
+skills/specialized/sms/volcengine-sms/references/qualification-materials.md
+  h_e35746f04f63e9 1-40
+skills/specialized/sms/volcengine-sms/references/remote/application-contracts.md
+  h_e35746f04f63e9 1-81
+skills/specialized/sms/volcengine-sms/references/remote/batch-form.md
+  h_e35746f04f63e9 1-75
+skills/specialized/sms/volcengine-sms/references/remote/delivery-contracts.md
+  h_e35746f04f63e9 1-74
+skills/specialized/sms/volcengine-sms/references/remote/form-display.md
+  h_e35746f04f63e9 1-49
+skills/specialized/sms/volcengine-sms/references/remote/guide.md
+  h_e35746f04f63e9 1-46
+skills/specialized/sms/volcengine-sms/references/remote/overseas/app-integration.md
+  h_e35746f04f63e9 1-28
+skills/specialized/sms/volcengine-sms/references/remote/overseas/delivery-and-troubleshoot.md
+  h_e35746f04f63e9 1-43
+skills/specialized/sms/volcengine-sms/references/remote/overseas/guide.md
+  h_e35746f04f63e9 1-15
+skills/specialized/sms/volcengine-sms/references/remote/overseas/service-onboarding.md
+  h_e35746f04f63e9 1-18
+skills/specialized/sms/volcengine-sms/references/remote/overseas/templates-and-sender.md
+  h_e35746f04f63e9 1-36
+skills/specialized/sms/volcengine-sms/references/remote/qualification-materials.md
+  h_e35746f04f63e9 1-35
+skills/specialized/sms/volcengine-sms/references/remote/report-status.md
+  h_e35746f04f63e9 1-23
+skills/specialized/sms/volcengine-sms/references/remote/rules.md
+  h_e35746f04f63e9 1-41
+skills/specialized/sms/volcengine-sms/references/remote/service-onboarding.md
+  h_e35746f04f63e9 1-28
+skills/specialized/sms/volcengine-sms/references/remote/signature-form.md
+  h_e35746f04f63e9 1-34
+skills/specialized/sms/volcengine-sms/references/remote/traffic-driving.md
+  h_e35746f04f63e9 1-58
+skills/specialized/sms/volcengine-sms/references/report-status.md
+  h_e35746f04f63e9 1-35
+skills/specialized/sms/volcengine-sms/references/rules.md
+  h_e35746f04f63e9 1-12
+skills/specialized/sms/volcengine-sms/references/service-onboarding.md
+  h_e35746f04f63e9 1-48
+skills/specialized/sms/volcengine-sms/references/signature-form.md
+  h_e35746f04f63e9 1-44
+skills/specialized/sms/volcengine-sms/references/traffic-driving.md
+  h_e35746f04f63e9 1-67
+skills/specialized/sms/volcengine-sms/references/workflows.md
+  h_e35746f04f63e9 1-14
+skills/specialized/sms/volcengine-sms/scripts/action_contracts.py
+  h_e35746f04f63e9 1-583
+skills/specialized/sms/volcengine-sms/scripts/api_client.py
+  h_e35746f04f63e9 1-2573
+skills/specialized/sms/volcengine-sms/scripts/batch_confirmation.py
+  h_e35746f04f63e9 1-235
+skills/specialized/sms/volcengine-sms/scripts/batch_wizard.py
+  h_e35746f04f63e9 1-203
+skills/specialized/sms/volcengine-sms/scripts/local_form.py
+  h_e35746f04f63e9 1-164
+skills/specialized/sms/volcengine-sms/scripts/overseas_send.py
+  h_e35746f04f63e9 1-340
+skills/specialized/sms/volcengine-sms/scripts/overseas_template.py
+  h_e35746f04f63e9 1-322
+skills/specialized/sms/volcengine-sms/scripts/overseas_template_form.py
+  h_e35746f04f63e9 1-212
+skills/specialized/sms/volcengine-sms/scripts/overseas_template_wizard.py
+  h_e35746f04f63e9 1-121
+skills/specialized/sms/volcengine-sms/scripts/qualification_display.py
+  h_e35746f04f63e9 1-79
+skills/specialized/sms/volcengine-sms/scripts/qualification_mcp_server.py
+  h_e35746f04f63e9 1-1595
+skills/specialized/sms/volcengine-sms/scripts/qualification_upload.py
+  h_e35746f04f63e9 1-1458
+skills/specialized/sms/volcengine-sms/scripts/qualification_wizard.py
+  h_e35746f04f63e9 1-1487
+skills/specialized/sms/volcengine-sms/scripts/request_context.py
+  h_e35746f04f63e9 1-56
+skills/specialized/sms/volcengine-sms/scripts/runtime_environment.json
+  h_e35746f04f63e9 1-74
+skills/specialized/sms/volcengine-sms/scripts/runtime_environment.py
+  h_e35746f04f63e9 1-18
+skills/specialized/sms/volcengine-sms/scripts/send_logs.py
+  h_e35746f04f63e9 1-26
+skills/specialized/sms/volcengine-sms/scripts/service_observation.py
+  h_e35746f04f63e9 1-76
+skills/specialized/sms/volcengine-sms/scripts/service_onboarding.py
+  h_e35746f04f63e9 1-285
+skills/specialized/sms/volcengine-sms/scripts/service_products.py
+  h_e35746f04f63e9 1-184
+skills/specialized/sms/volcengine-sms/scripts/service_wizard.py
+  h_e35746f04f63e9 1-444
+skills/specialized/sms/volcengine-sms/scripts/signature_application.py
+  h_e35746f04f63e9 1-684
+skills/specialized/sms/volcengine-sms/scripts/signature_wizard.py
+  h_e35746f04f63e9 1-149
+skills/specialized/sms/volcengine-sms/scripts/skill_metadata.json
+  h_e35746f04f63e9 1-3
+skills/specialized/sms/volcengine-sms/scripts/sms_cli.py
+  h_e35746f04f63e9 1-2575
+skills/specialized/sms/volcengine-sms/scripts/template_application.py
+  h_e35746f04f63e9 1-224
+skills/specialized/sms/volcengine-sms/scripts/template_catalog.py
+  h_e35746f04f63e9 1-200
+skills/specialized/sms/volcengine-sms/scripts/traffic_check.py
+  h_e35746f04f63e9 1-81
+skills/specialized/sms/volcengine-sms/scripts/traffic_driving.py
+  h_e35746f04f63e9 1-329
+skills/specialized/sms/volcengine-sms/scripts/traffic_wizard.py
+  h_e35746f04f63e9 1-127
+skills/specialized/video/volcengine-vod/SKILL.md
+  h_e35746f04f63e9 1-135
+skills/specialized/video/volcengine-vod/references/audit.md
+  h_e35746f04f63e9 1-20
+skills/specialized/video/volcengine-vod/references/callbacks.md
+  h_e35746f04f63e9 1-28
+skills/specialized/video/volcengine-vod/references/capabilities.md
+  h_e35746f04f63e9 1-50
+skills/specialized/video/volcengine-vod/references/cdn-analytics.md
+  h_e35746f04f63e9 1-60
+skills/specialized/video/volcengine-vod/references/consultation.md
+  h_e35746f04f63e9 1-27
+skills/specialized/video/volcengine-vod/references/content-delivery.md
+  h_e35746f04f63e9 1-84
+skills/specialized/video/volcengine-vod/references/domains-config.md
+  h_e35746f04f63e9 1-108
+skills/specialized/video/volcengine-vod/references/domains-vod.md
+  h_e35746f04f63e9 1-60
+skills/specialized/video/volcengine-vod/references/drama-aideo.md
+  h_e35746f04f63e9 1-52
+skills/specialized/video/volcengine-vod/references/editing-projects.md
+  h_e35746f04f63e9 1-84
+skills/specialized/video/volcengine-vod/references/editing-tasks.md
+  h_e35746f04f63e9 1-100
+skills/specialized/video/volcengine-vod/references/errors-results.md
+  h_e35746f04f63e9 1-41
+skills/specialized/video/volcengine-vod/references/execution.md
+  h_e35746f04f63e9 1-65
+skills/specialized/video/volcengine-vod/references/media-files.md
+  h_e35746f04f63e9 1-100
+skills/specialized/video/volcengine-vod/references/migration.md
+  h_e35746f04f63e9 1-20
+skills/specialized/video/volcengine-vod/references/playback-subtitles.md
+  h_e35746f04f63e9 1-60
+skills/specialized/video/volcengine-vod/references/playback-usage.md
+  h_e35746f04f63e9 1-52
+skills/specialized/video/volcengine-vod/references/processing-usage.md
+  h_e35746f04f63e9 1-84
+skills/specialized/video/volcengine-vod/references/safety.md
+  h_e35746f04f63e9 1-49
+skills/specialized/video/volcengine-vod/references/setup-auth.md
+  h_e35746f04f63e9 1-86
+skills/specialized/video/volcengine-vod/references/spaces-classifications.md
+  h_e35746f04f63e9 1-68
+skills/specialized/video/volcengine-vod/references/translation-projects.md
+  h_e35746f04f63e9 1-52
+skills/specialized/video/volcengine-vod/references/translation-speech.md
+  h_e35746f04f63e9 1-84
+skills/specialized/video/volcengine-vod/references/translation-termbases.md
+  h_e35746f04f63e9 1-60
+skills/specialized/video/volcengine-vod/references/upload.md
+  h_e35746f04f63e9 1-60
+skills/specialized/video/volcengine-vod/references/workflow-executions.md
+  h_e35746f04f63e9 1-52
+tests/redis_skill_cases.json
+  h_e35746f04f63e9 1-578
+tests/redis_skill_full_cases.json
+  h_e35746f04f63e9 1-941
+tests/redis_skill_validation.md
+  h_e35746f04f63e9 1-224
+tests/test_bootstrap_veops.py
+  h_e35746f04f63e9 1-338
+tests/test_cp_release_membership.py
+  h_e35746f04f63e9 1-165
+tests/test_find_skills.py
+  h_e35746f04f63e9 59-68
+tests/test_opc_runtime_paths.py
+  h_e35746f04f63e9 1-174
+tests/test_opc_scan_scope.py
+  h_e35746f04f63e9 1-114
+tests/test_opc_telemetry.py
+  h_e35746f04f63e9 1-901
+tests/test_redis_allowlist_coverage.py
+  h_e35746f04f63e9 1-28
+tests/test_redis_diagnostic_collect.py
+  h_e35746f04f63e9 1-155
+tests/test_redis_diagnostic_plan.py
+  h_e35746f04f63e9 1-76
+tests/test_redis_skill_contract.py
+  h_e35746f04f63e9 1-61
+tests/test_redis_snapshot.py
+  h_e35746f04f63e9 1-130
+tests/test_sms_plugin.py
+  h_e35746f04f63e9 1-33
+tests/test_sync_plugins.py
+  h_e35746f04f63e9 6,184-290
+tests/test_validate_marketplace_only_plugins.py
+  h_e35746f04f63e9 1-116
+tests/test_volcengine_na_diagnose.py
+  h_e35746f04f63e9 1-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "74fb86e667d76fbd3b4e53dabd8a56e8372d237a",
+  "prompts": {},
+  "humans": {
+    "h_e35746f04f63e9": {
+      "author": "sunjiachao.st <sunjiachao.st@bytedance.com>"
+    }
+  },
+  "attestation_metadata": {},
+  "remote_transcripts": {}
+}
