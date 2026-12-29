@@ -26,7 +26,7 @@
     {
       "name": "volcengine-database",
       "source": "./plugins/volcengine-database",
-      "description": "Manage tenant RDS MySQL resources through Toolkit, build applications on Volcengine managed database platforms, and query and manage Context Search scenes, data, and agents."
+      "description": "Build and operate database-backed applications and long-term memory on Volcengine managed database platforms, and query and manage Context Search scenes, data, and agents through the production OpenAPI."
     },
     {
       "name": "volcengine-containers-middleware",
@@ -36,12 +36,17 @@
     {
       "name": "volcengine-security",
       "source": "./plugins/volcengine-security",
-      "description": "Assess security and compliance posture, query audit logs, and manage CloudTrail for Volcengine accounts and resources."
+      "description": "Investigate customer-reported account security incidents, assess compliance, query audit logs, and manage CloudTrail for Volcengine accounts and resources."
     },
     {
       "name": "volcengine-identity-access-control",
       "source": "./plugins/volcengine-identity-access-control",
       "description": "Design and establish Volcengine landing zones, organizations, identity, account factories, and governance baselines."
+    },
+    {
+      "name": "volcengine-ecs-compute",
+      "source": "./plugins/volcengine-ecs-compute",
+      "description": "Explain ECS product rules, select and price instances, diagnose ECS issues, and coordinate cloud resource changes."
     },
     {
       "name": "volcengine-service-support",
@@ -52,6 +57,21 @@
       "name": "volcengine-network",
       "source": "./plugins/volcengine-network",
       "description": "Operate and troubleshoot Volcengine networking products using product-specific workflows."
+    },
+    {
+      "name": "volcengine-video",
+      "source": "./plugins/volcengine-video",
+      "description": "Query and manage Volcengine Video on Demand through native VE OpenAPI commands."
+    },
+    {
+      "name": "volcengine-sms",
+      "source": "./plugins/volcengine-sms",
+      "description": "办理火山引擎短信资质、签名和模板，预览并确认发送，管理群发任务，查询运营商报备和送达结果。"
+    },
+    {
+      "name": "volcengine-opc",
+      "source": "./plugins/volcengine-opc",
+      "description": "面向个人开发者的火山引擎创意上云工厂。支持从产品想法或已有代码出发，完成应用开发、云资源部署、应用发布与服务运维。用户明确选择 volcengine-opc 后，按需执行完整流程或其中一个阶段。Volcengine OPC helps solo developers build applications and deploy them to Volcengine."
     }
   ]
 }

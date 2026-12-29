@@ -156,6 +156,13 @@
           "summary": "Use Volcengine Ark through ve arkcli: look up and choose models, check model prices, activate models, manage API Keys and endpoints, run test calls and generation, and query usage and Ark bills.",
           "summary_zh": "通过 ve arkcli 使用火山方舟：模型查询与选型、模型价格、开通模型、API Key 与推理接入点、调用调试与生图生视频、用量与方舟账单。",
           "keywords": ["方舟", "火山方舟", "ark", "arkcli", "ark-cli", "豆包", "doubao", "seed", "seedream", "seedance", "大模型", "模型查询", "模型选型", "选模型", "模型列表", "模型价格", "模型费用", "开通模型", "api key", "apikey", "接入点", "endpoint", "推理", "调用模型", "调试", "生图", "生视频", "用量", "token", "精调", "finetune", "agent plan", "coding plan"]
+        },
+        {
+          "name": "volcengine-ark-cua-harness",
+          "path": "plugins/volcengine-ark/skills/volcengine-ark-cua-harness",
+          "summary": "Connect your agent to an Ark Managed Agents CUA sandbox, check readiness, use desktop MCP tools, run CUA tasks in a shared context, and download artifacts.",
+          "summary_zh": "用自建 Agent 接入火山方舟 Managed Agents 独立 CUA 沙箱，检查就绪状态，通过 MCP 操作桌面，复用 Context 委托任务并下载产物。",
+          "keywords": ["ark", "cua", "harness", "desktop mcp", "context", "方舟", "MA 沙箱", "云桌面", "任务产物"]
         }
       ]
     },
@@ -199,17 +206,55 @@
       "domain": "数据库",
       "domain_en": "Database",
       "default": false,
-      "description": "Manage tenant RDS MySQL resources through Toolkit, build applications on Volcengine managed database platforms, and query and manage Context Search scenes, data, and agents.",
-      "short_description": "Manage RDS MySQL, Supabase, and Context Search",
-      "keywords": ["数据库", "database", "mysql", "rds", "rdsmysqlv2", "postgresql", "supabase", "aidap", "baas"],
-      "default_prompts": ["Manage my RDS MySQL instances and diagnose connection issues through Toolkit.", "Create and configure a Volcengine Supabase workspace."],
+      "description": "Build and operate database-backed applications and long-term memory on Volcengine managed database platforms, and query and manage Context Search scenes, data, and agents through the production OpenAPI.",
+      "short_description": "Operate Volcengine databases, Context Search, and memory",
+      "keywords": ["数据库", "database", "postgresql", "supabase", "aidap", "baas", "mysql", "rds", "rds mysql", "mem0", "memory", "记忆库", "长期记忆", "redis", "缓存"],
+      "default_prompts": ["Create and configure a Volcengine Supabase workspace.", "Manage a Volcengine Mem0 project and its scoped memories."],
       "skills": [
         {
-          "name": "volcengine-rds-mysql",
-          "path": "plugins/volcengine-database/skills/volcengine-rds-mysql",
-          "summary": "Manage tenant RDS MySQL through Toolkit ve with instance and node inventory, endpoint routing, pricing, provisioning, accounts, backup and recovery, parameter prechecks, upgrades, and DBW slow-log, audit-status, SQL-ticket, and database-directory queries.",
-          "summary_zh": "通过 Toolkit ve 管理租户 RDS MySQL，核验实例节点、终端读路由、连接白名单，完成选型变配、账号授权、备份恢复、参数预检升级及 DBW 慢日志、审计状态、SQL 工单与目录查询。",
-          "keywords": ["rds", "mysql", "rdsmysqlv2", "RDS MySQL", "云数据库 MySQL", "租户", "实例", "节点", "终端", "读权重", "盘点", "选型", "价格", "变配", "连接", "白名单", "数据库账号", "授权", "备份", "恢复", "PITR", "参数", "预检", "升级", "蓝绿部署", "慢查询", "复制延迟", "dbw", "数据库工作台", "审计", "审计日志", "工单", "audit", "ticket", "目录", "connection", "allowlist", "backup", "restore", "troubleshooting"]
+          "name": "volcengine-bytehouse-answer",
+          "path": "plugins/volcengine-database/skills/volcengine-bytehouse-answer",
+          "summary": "Answer ByteHouse CDW and CE product questions and search authorized knowledge bases.",
+          "summary_zh": "解答 ByteHouse CDW 和 CE 产品使用问题，并检索用户有权访问的知识库。",
+          "keywords": [
+            "bytehouse",
+            "cdw",
+            "ce",
+            "product Q&A",
+            "knowledge base",
+            "问答",
+            "知识库"
+          ]
+        },
+        {
+          "name": "volcengine-bytehouse-diagnose",
+          "path": "plugins/volcengine-database/skills/volcengine-bytehouse-diagnose",
+          "summary": "Investigate ByteHouse CDW query failures, slow workloads, ingestion problems, and cluster health.",
+          "summary_zh": "排查 ByteHouse CDW 查询失败、慢查询、数据导入异常和集群健康问题。",
+          "keywords": [
+            "bytehouse",
+            "cdw",
+            "diagnostics",
+            "slow query",
+            "ingestion",
+            "排障",
+            "慢查询"
+          ]
+        },
+        {
+          "name": "volcengine-bytehouse-query",
+          "path": "plugins/volcengine-database/skills/volcengine-bytehouse-query",
+          "summary": "Run read-only queries on authorized ByteHouse CDW data or generate SQL, including DDL, DML, and DCL drafts for review.",
+          "summary_zh": "通过自然语言执行有权限的 ByteHouse CDW 只读查询，或生成 SQL，包括供审阅的 DDL、DML 和 DCL 草稿。",
+          "keywords": [
+            "bytehouse",
+            "cdw",
+            "natural language",
+            "sql",
+            "text-to-sql",
+            "问数",
+            "只读 SQL"
+          ]
         },
         {
           "name": "volcengine-db-supabase",
@@ -219,11 +264,32 @@
           "keywords": ["supabase", "aidap", "postgresql", "baas", "auth", "realtime", "edge functions", "数据库"]
         },
         {
+          "name": "volcengine-rds-mysql",
+          "path": "plugins/volcengine-database/skills/volcengine-rds-mysql",
+          "summary": "Operate Volcengine RDS MySQL with ve: inventory, backups and binlog, PITR, SSL/TDE, parameter prechecks, resizing, billing, and DBW slow logs, audit, and tickets.",
+          "summary_zh": "使用 ve 管理火山引擎 RDS MySQL：实例、节点、终端、白名单与账号盘点，备份与 binlog、PITR、SSL/TDE、参数预检、选型变配、计费核查及 DBW 慢日志、审计与工单。",
+          "keywords": ["rds mysql", "rdsmysql", "mysql", "数据库", "实例", "备份", "binlog", "pitr", "白名单", "慢日志", "审计", "变配", "dbw"]
+        },
+        {
+          "name": "volcengine-redis",
+          "path": "plugins/volcengine-database/skills/volcengine-redis",
+          "summary": "Inspect managed Redis, diagnose incidents with public metrics and logs, audit drift, and plan or execute authorized changes.",
+          "summary_zh": "查询与巡检托管 Redis，结合云监控、慢日志、大热 Key 和操作审计诊断，核验漂移并执行已授权变更。",
+          "keywords": ["redis", "缓存", "cache", "白名单", "备份恢复", "分片", "热key", "慢日志", "云监控", "操作审计", "巡检", "诊断", "大key", "变配"]
+        },
+        {
           "name": "volcengine-context-search",
           "path": "plugins/volcengine-database/skills/volcengine-context-search",
           "summary": "Query and manage Context Search scenes, agent conversations, multimodal data, models, and inference services with a dependency-free OpenAPI script.",
           "summary_zh": "通过零依赖 OpenAPI 脚本查询和管理 Context Search 场景、Agent 对话、多模态数据、模型与推理服务。",
           "keywords": ["context search", "ctxsearch", "场景列表", "上下文搜索", "agentic", "multimodal", "psr", "检索", "数据入库", "mcp"]
+        },
+        {
+          "name": "volcengine-mem0-memory-management",
+          "path": "plugins/volcengine-database/skills/volcengine-mem0-memory-management",
+          "summary": "Manage Volcengine Mem0 projects, API keys, extraction strategies, and memories scoped by user, agent, or run.",
+          "summary_zh": "管理火山引擎 Mem0 项目、API Key、提取策略，以及按用户、智能体或运行范围隔离的长期记忆。",
+          "keywords": ["mem0", "memory", "memory project", "记忆库", "长期记忆", "记忆项目", "记忆提取", "记忆搜索", "API Key"]
         }
       ]
     },
@@ -253,20 +319,21 @@
       "domain": "安全",
       "domain_en": "Security",
       "default": false,
-      "description": "Assess security and compliance posture, query audit logs, and manage CloudTrail for Volcengine accounts and resources.",
-      "short_description": "Assess compliance and manage CloudTrail audit data",
-      "keywords": ["安全", "security", "compliance", "合规", "配置审计", "rego", "cloudtrail", "cloud_trail", "操作审计", "审计日志", "backfill", "补投"],
+      "description": "Investigate customer-reported account security incidents, assess compliance, query audit logs, and manage CloudTrail for Volcengine accounts and resources.",
+      "short_description": "Investigate security incidents, assess compliance and audit",
+      "keywords": ["安全", "security", "incident", "账号安全事件", "盗号", "AK 泄露", "compliance", "合规", "配置审计", "配置检查", "巡检", "资源检索", "配置变更", "时间线", "rego", "cloudtrail", "cloud_trail", "操作审计", "审计日志", "backfill", "补投"],
       "default_prompts": [
         "Review this Volcengine account's compliance posture.",
-        "Investigate these Volcengine audit events and safely manage the relevant CloudTrail."
+        "Investigate these Volcengine audit events and safely manage the relevant CloudTrail.",
+        "Investigate suspicious access to my Volcengine account and trace identity, resource, and cost impact."
       ],
       "skills": [
         {
           "name": "volcengine-compliance",
           "path": "plugins/volcengine-security/skills/volcengine-compliance",
-          "summary": "Recommend compliance baselines, report posture, author custom Rego rules, and deliver Config events and snapshots to TOS, TLS, or SNS.",
-          "summary_zh": "推荐合规基线、汇总合规结果、编写 Rego 规则，把配置审计事件和快照投递到 TOS、TLS 或 SNS。",
-          "keywords": ["compliance", "合规", "配置审计", "配置审计投递", "资源快照", "不合规事件", "Config delivery", "conformance pack", "rego", "等保", "security"]
+          "summary": "Check cloud resource configs, search resources/details/timelines, recommend baselines, author Rego rules, and deliver Config data.",
+          "summary_zh": "检查云资源配置与合规态势、检索资源详情与变更时间线、推荐合规基线、编写 Rego 规则及管理配置审计投递。",
+          "keywords": ["compliance", "合规", "配置审计", "配置检查", "巡检", "规则模板", "配置审计投递", "资源快照", "不合规事件", "Config delivery", "conformance pack", "rego", "等保", "资源检索", "配置变更", "时间线", "security"]
         },
         {
           "name": "volcengine-cloud-trail",
@@ -274,6 +341,13 @@
           "summary": "Query CloudTrail audit logs and manage trails and backfill delivery tasks.",
           "summary_zh": "查询操作审计日志，并管理跟踪和历史补投任务。",
           "keywords": ["cloudtrail", "cloud_trail", "操作审计", "审计日志", "trail", "跟踪", "backfill", "补投", "security"]
+        },
+        {
+          "name": "volcengine-security",
+          "path": "plugins/volcengine-security/skills/volcengine-security",
+          "summary": "Investigate unexplained account activity, assess current access and impact, plan incident response, and verify mitigation effects.",
+          "summary_zh": "调查账号异常活动，核实当前访问能力与影响，制定应对方案并验证措施效果。",
+          "keywords": ["incident", "investigation", "account security", "credential compromise", "账号安全事件", "盗号", "AK 泄露", "未授权操作", "陌生成员", "可疑 IP", "异常费用", "止损"]
         }
       ]
     },
@@ -294,6 +368,52 @@
           "summary": "Consult, set up, and manage Volcengine landing zones and account baselines, and deploy solutions or blueprints.",
           "summary_zh": "咨询、搭建和管理火山引擎 Landing Zone 与账号基线，并支持部署方案或蓝图。",
           "keywords": ["landing zone", "组织", "organization", "identity", "账号工厂", "account factory", "baseline", "solution deployment", "部署方案", "蓝图部署"]
+        }
+      ]
+    },
+    {
+      "name": "volcengine-ecs-compute",
+      "display_name": "Volcengine ECS Compute",
+      "domain": "弹性计算",
+      "domain_en": "ECS Compute",
+      "default": false,
+      "description": "Explain ECS product rules, select and price instances, diagnose ECS issues, and coordinate cloud resource changes.",
+      "short_description": "ECS consultation, instance selection, diagnosis, and task orchestration",
+      "keywords": ["ecs", "compute", "弹性计算", "云服务器"],
+      "default_prompts": [
+        "Explain the ECS rules for changing an instance type.",
+        "Compare ECS instance types and estimate my monthly budget.",
+        "Diagnose why my ECS instance is unreachable.",
+        "Plan and verify a multi-step ECS resource change."
+      ],
+      "skills": [
+        {
+          "name": "volcengine-ecs-diagnosis",
+          "path": "plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis",
+          "summary": "Diagnose ECS connectivity, CPU permission gaps, disk history and security-rule drift with bounded evidence; apply a single-rule repair only after explicit plan approval.",
+          "summary_zh": "基于有界证据诊断 ECS 连通性、CPU 权限缺口、磁盘历史与安全规则漂移，仅在明确确认计划后执行单规则修复。",
+          "keywords": ["ecs", "diagnosis", "troubleshooting", "排障", "连接超时", "CPU", "磁盘", "安全组", "规则恢复"]
+        },
+        {
+          "name": "volcengine-task-orchestration",
+          "path": "plugins/volcengine-ecs-compute/skills/volcengine-task-orchestration",
+          "summary": "Coordinate cross-product cloud changes through explicit plans, approval boundaries, idempotency, resume evidence and compensation; delegate product-specific execution.",
+          "summary_zh": "协调跨产品云资源变更的计划、授权、幂等、续跑证据和补偿，产品专用执行委托对应技能。",
+          "keywords": ["orchestration", "编排", "云资源变更", "续跑", "幂等", "补偿", "任务卡"]
+        },
+        {
+          "name": "volcengine-ecs-consultation",
+          "path": "plugins/volcengine-ecs-compute/skills/volcengine-ecs-consultation",
+          "summary": "Explain ECS product rules and capability boundaries with official documentation, without changing resources.",
+          "summary_zh": "只读解释 ECS 产品规则与能力边界，并附官方文档依据。",
+          "keywords": ["ecs", "consultation", "rules", "咨询", "规则解释", "兼容性", "计费口径", "OpenAPI"]
+        },
+        {
+          "name": "volcengine-ecs-instance-selection",
+          "path": "plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection",
+          "summary": "Choose ECS instance types for a workload, compare prices, and plan capacity within quota without changing resources.",
+          "summary_zh": "按业务负载对比 ECS 候选规格并询价，给出容量、配额与购买预算建议。",
+          "keywords": ["ecs", "instance selection", "sizing", "pricing", "选型", "询价", "规格族", "容量规划", "配额"]
         }
       ]
     },
@@ -379,11 +499,18 @@
       "short_description": "Operate and troubleshoot Volcengine networking",
       "keywords": ["network", "网络", "nat", "nat gateway", "公网NAT", "私网NAT", "nlb", "network load balancer", "网络型负载均衡"],
       "default_prompts": [
-        "Diagnose a Volcengine NAT gateway connectivity issue.",
-        "Review NAT gateway SNAT and DNAT configuration.",
-        "Find which cloud service manages this NLB and diagnose its unhealthy backends."
+        "Diagnose a Volcengine NAT gateway connectivity issue and review its SNAT and DNAT configuration.",
+        "Find which cloud service manages this NLB and diagnose its unhealthy backends.",
+        "Analyze IPv4 reachability between two cloud resources with Network Advisor."
       ],
       "skills": [
+        {
+          "name": "volcengine-na-diagnose",
+          "path": "plugins/volcengine-network/skills/volcengine-na-diagnose",
+          "summary": "Diagnose network instances, analyze IPv4 reachability, and read diagnostic reports with Network Advisor.",
+          "summary_zh": "使用网络智能中心（NA）诊断网络实例、分析 IPv4 路径可达性并解读报告。",
+          "keywords": ["network advisor", "instance diagnosis", "path analysis", "reachability", "网络智能中心", "网络诊断", "实例诊断", "路径分析", "云网络不通", "可达性"]
+        },
         {
           "name": "volcengine-nat-gateway",
           "path": "plugins/volcengine-network/skills/volcengine-nat-gateway",
@@ -430,6 +557,80 @@
             "端口不通",
             "双栈",
             "网络路径"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "volcengine-video",
+      "display_name": "Volcengine Video",
+      "domain": "视频",
+      "domain_en": "Video",
+      "default": false,
+      "description": "Query and manage Volcengine Video on Demand through native VE OpenAPI commands.",
+      "short_description": "Manage VOD media, processing workflows, and delivery",
+      "keywords": ["video", "vod", "视频", "视频点播", "媒资", "转码", "字幕", "工作流"],
+      "default_prompts": [
+        "List all media in this Volcengine VOD space.",
+        "Upload a video, run a processing task, and verify its result.",
+        "Query VOD playback information and delivery statistics."
+      ],
+      "skills": [
+        {
+          "name": "volcengine-vod",
+          "path": "plugins/volcengine-video/skills/volcengine-vod",
+          "summary": "Manage Volcengine VOD spaces, uploads, media, playback, subtitles, editing, workflows, domains, delivery, analytics, audit, migration, AI translation, and drama tasks with native VE OpenAPI.",
+          "summary_zh": "使用 VE 原生 OpenAPI 管理视频点播空间、上传、媒资、播放、字幕、编辑、工作流、域名、分发、统计、审核、迁移、AI 翻译和短剧任务。",
+          "keywords": ["vod", "video on demand", "视频点播", "视频上传", "媒资", "播放地址", "字幕", "转码", "工作流", "刷新预热", "AI 翻译", "短剧"]
+        }
+      ]
+    },
+    {
+      "name": "volcengine-sms",
+      "display_name": "火山引擎短信",
+      "domain": "通信服务",
+      "domain_en": "Communications",
+      "default": false,
+      "description": "办理火山引擎短信资质、签名和模板，预览并确认发送，管理群发任务，查询运营商报备和送达结果。",
+      "short_description": "申请签名和模板、发短信、管理群发与排查送达问题",
+      "keywords": [
+        "SMS",
+        "短信",
+        "验证码",
+        "短信模板",
+        "短信签名",
+        "回执",
+        "群发",
+        "运营商报备"
+      ],
+      "default_prompts": [
+        "帮我查一下短信签名和模板的运营商报备进度。",
+        "帮我准备一条活动通知短信，先预览。",
+        "昨天的短信有哪些没送达？"
+      ],
+      "skills": [
+        {
+          "name": "volcengine-sms",
+          "path": "plugins/volcengine-sms/skills/volcengine-sms",
+          "summary": "Check Volcengine SMS registrations, prepare signatures and templates, send confirmed messages or batches, and investigate delivery failures.",
+          "summary_zh": "办理火山引擎短信资质、签名和模板，查询报备，预览并确认单发、群发或定时发送，排查送达失败。",
+          "keywords": [
+            "Volcengine SMS",
+            "短信",
+            "验证码",
+            "通知短信",
+            "营销短信",
+            "资质",
+            "签名",
+            "模板",
+            "运营商报备",
+            "群发",
+            "定时发送",
+            "回执",
+            "送达率",
+            "delivery report",
+            "SMS templates",
+            "bulk SMS"
           ]
         }
       ]

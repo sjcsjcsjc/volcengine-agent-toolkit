@@ -11,7 +11,7 @@
       "name": "volcengine-core",
       "source": "./plugins/volcengine-core",
       "description": "Core Volcengine discovery, documentation search, CLI operations, troubleshooting, and voluntary community feedback skills.",
-      "version": "1.10.0",
+      "version": "1.14.0",
       "author": {
         "name": "Volcengine Team"
       },
@@ -43,7 +43,7 @@
       "name": "volcengine-ark",
       "source": "./plugins/volcengine-ark",
       "description": "Work with Volcengine Ark models through the official Ark CLI: choose models and check prices, manage API Keys and endpoints, run inference and generation, and track usage.",
-      "version": "1.10.0",
+      "version": "1.14.0",
       "author": {
         "name": "Volcengine Team"
       },
@@ -73,7 +73,8 @@
         "接入点",
         "endpoint",
         "api key",
-        "volcengine-ark"
+        "volcengine-ark",
+        "volcengine-ark-cua-harness"
       ],
       "category": "ai"
     },
@@ -81,7 +82,7 @@
       "name": "volcengine-storage",
       "source": "./plugins/volcengine-storage",
       "description": "Operate Volcengine storage products and data with product-specific tools.",
-      "version": "1.10.0",
+      "version": "1.14.0",
       "author": {
         "name": "Volcengine Team"
       },
@@ -109,8 +110,8 @@
     {
       "name": "volcengine-database",
       "source": "./plugins/volcengine-database",
-      "description": "Manage tenant RDS MySQL resources through Toolkit, build applications on Volcengine managed database platforms, and query and manage Context Search scenes, data, and agents.",
-      "version": "1.10.0",
+      "description": "Build and operate database-backed applications and long-term memory on Volcengine managed database platforms, and query and manage Context Search scenes, data, and agents through the production OpenAPI.",
+      "version": "1.14.0",
       "author": {
         "name": "Volcengine Team"
       },
@@ -122,16 +123,27 @@
         "cloud",
         "数据库",
         "database",
-        "mysql",
-        "rds",
-        "rdsmysqlv2",
         "postgresql",
         "supabase",
         "aidap",
         "baas",
-        "volcengine-rds-mysql",
+        "mysql",
+        "rds",
+        "rds mysql",
+        "mem0",
+        "memory",
+        "记忆库",
+        "长期记忆",
+        "redis",
+        "缓存",
+        "volcengine-bytehouse-answer",
+        "volcengine-bytehouse-diagnose",
+        "volcengine-bytehouse-query",
         "volcengine-db-supabase",
-        "volcengine-context-search"
+        "volcengine-rds-mysql",
+        "volcengine-redis",
+        "volcengine-context-search",
+        "volcengine-mem0-memory-management"
       ],
       "category": "database"
     },
@@ -139,7 +151,7 @@
       "name": "volcengine-containers-middleware",
       "source": "./plugins/volcengine-containers-middleware",
       "description": "Deploy and manage Volcengine serverless, container, and middleware application runtimes.",
-      "version": "1.10.0",
+      "version": "1.14.0",
       "author": {
         "name": "Volcengine Team"
       },
@@ -162,8 +174,8 @@
     {
       "name": "volcengine-security",
       "source": "./plugins/volcengine-security",
-      "description": "Assess security and compliance posture, query audit logs, and manage CloudTrail for Volcengine accounts and resources.",
-      "version": "1.10.0",
+      "description": "Investigate customer-reported account security incidents, assess compliance, query audit logs, and manage CloudTrail for Volcengine accounts and resources.",
+      "version": "1.14.0",
       "author": {
         "name": "Volcengine Team"
       },
@@ -175,9 +187,18 @@
         "cloud",
         "安全",
         "security",
+        "incident",
+        "账号安全事件",
+        "盗号",
+        "AK 泄露",
         "compliance",
         "合规",
         "配置审计",
+        "配置检查",
+        "巡检",
+        "资源检索",
+        "配置变更",
+        "时间线",
         "rego",
         "cloudtrail",
         "cloud_trail",
@@ -186,7 +207,8 @@
         "backfill",
         "补投",
         "volcengine-compliance",
-        "volcengine-cloud-trail"
+        "volcengine-cloud-trail",
+        "volcengine-security"
       ],
       "category": "security"
     },
@@ -194,7 +216,7 @@
       "name": "volcengine-identity-access-control",
       "source": "./plugins/volcengine-identity-access-control",
       "description": "Design and establish Volcengine landing zones, organizations, identity, account factories, and governance baselines.",
-      "version": "1.10.0",
+      "version": "1.14.0",
       "author": {
         "name": "Volcengine Team"
       },
@@ -216,10 +238,35 @@
       "category": "identity-and-access-control"
     },
     {
+      "name": "volcengine-ecs-compute",
+      "source": "./plugins/volcengine-ecs-compute",
+      "description": "Explain ECS product rules, select and price instances, diagnose ECS issues, and coordinate cloud resource changes.",
+      "version": "1.14.0",
+      "author": {
+        "name": "Volcengine Team"
+      },
+      "homepage": "https://github.com/volcengine/volcengine-agent-toolkit",
+      "repository": "https://github.com/volcengine/volcengine-agent-toolkit",
+      "license": "MIT",
+      "keywords": [
+        "volcengine",
+        "cloud",
+        "ecs",
+        "compute",
+        "弹性计算",
+        "云服务器",
+        "volcengine-ecs-diagnosis",
+        "volcengine-task-orchestration",
+        "volcengine-ecs-consultation",
+        "volcengine-ecs-instance-selection"
+      ],
+      "category": "ecs-compute"
+    },
+    {
       "name": "volcengine-service-support",
       "source": "./plugins/volcengine-service-support",
       "description": "Support FORCE conference attendance, route product transactions (purchase, price enquiry, unsubscribe), prepare and deploy applications, manage infrastructure as code, explore OpenAPI specifications, and generate runnable SDK examples.",
-      "version": "1.10.0",
+      "version": "1.14.0",
       "author": {
         "name": "Volcengine Team"
       },
@@ -272,7 +319,7 @@
       "name": "volcengine-network",
       "source": "./plugins/volcengine-network",
       "description": "Operate and troubleshoot Volcengine networking products using product-specific workflows.",
-      "version": "1.10.0",
+      "version": "1.14.0",
       "author": {
         "name": "Volcengine Team"
       },
@@ -291,12 +338,89 @@
         "nlb",
         "network load balancer",
         "网络型负载均衡",
+        "volcengine-na-diagnose",
         "volcengine-nat-gateway",
         "volcengine-nlb-operations",
         "volcengine-vpc-quota-capacity",
         "volcengine-vpc-network-path"
       ],
       "category": "network"
+    },
+    {
+      "name": "volcengine-video",
+      "source": "./plugins/volcengine-video",
+      "description": "Query and manage Volcengine Video on Demand through native VE OpenAPI commands.",
+      "version": "1.14.0",
+      "author": {
+        "name": "Volcengine Team"
+      },
+      "homepage": "https://github.com/volcengine/volcengine-agent-toolkit",
+      "repository": "https://github.com/volcengine/volcengine-agent-toolkit",
+      "license": "MIT",
+      "keywords": [
+        "volcengine",
+        "cloud",
+        "video",
+        "vod",
+        "视频",
+        "视频点播",
+        "媒资",
+        "转码",
+        "字幕",
+        "工作流",
+        "volcengine-vod"
+      ],
+      "category": "video"
+    },
+    {
+      "name": "volcengine-sms",
+      "source": "./plugins/volcengine-sms",
+      "description": "办理火山引擎短信资质、签名和模板，预览并确认发送，管理群发任务，查询运营商报备和送达结果。",
+      "version": "1.14.0",
+      "author": {
+        "name": "Volcengine Team"
+      },
+      "homepage": "https://github.com/volcengine/volcengine-agent-toolkit",
+      "repository": "https://github.com/volcengine/volcengine-agent-toolkit",
+      "license": "MIT",
+      "keywords": [
+        "volcengine",
+        "cloud",
+        "SMS",
+        "短信",
+        "验证码",
+        "短信模板",
+        "短信签名",
+        "回执",
+        "群发",
+        "运营商报备",
+        "volcengine-sms"
+      ],
+      "category": "communications"
+    },
+    {
+      "name": "volcengine-opc",
+      "source": "./plugins/volcengine-opc",
+      "description": "面向个人开发者的火山引擎创意上云工厂。支持从产品想法或已有代码出发，完成应用开发、云资源部署、应用发布与服务运维。用户明确选择 volcengine-opc 后，按需执行完整流程或其中一个阶段。Volcengine OPC helps solo developers build applications and deploy them to Volcengine.",
+      "version": "1.1.2",
+      "author": {
+        "name": "Volcengine Team"
+      },
+      "homepage": "https://github.com/volcengine/volcengine-agent-toolkit",
+      "repository": "https://github.com/volcengine/volcengine-agent-toolkit",
+      "license": "MIT",
+      "keywords": [
+        "volcengine-opc",
+        "OPC",
+        "火山引擎创意上云工厂",
+        "个人开发者应用交付",
+        "个人开发者应用上云",
+        "代码到上云",
+        "Volcengine app deployment",
+        "Volcengine OPC for solo developers",
+        "Volcengine OPC for one-person companies"
+      ],
+      "category": "cloud"
     }
   ]
 }

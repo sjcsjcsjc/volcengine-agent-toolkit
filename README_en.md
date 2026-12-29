@@ -30,14 +30,17 @@ For `ve arkcli ...`, `ve` translates the caller metadata. The Agent does not dup
 | Plugin | Product domain | Skills | Default |
 | --- | --- | --- | --- |
 | `volcengine-core` | Core | `volcengine-billing-and-cost-management`, `volcengine-cli`, `volcengine-troubleshooting`, `volcengine-knowledge-search`, `volcengine-find-skills`, `volcengine-feedback` | Yes |
-| `volcengine-ark` | AI | `volcengine-ark` | No |
+| `volcengine-ark` | AI | `volcengine-ark`, `volcengine-ark-cua-harness` | No |
 | `volcengine-storage` | Storage | `volcengine-tosutil`, `volcengine-tls`, `volcengine-tls-logcollector` | No |
-| `volcengine-database` | Database | `volcengine-rds-mysql`, `volcengine-db-supabase`, `volcengine-context-search` | No |
+| `volcengine-database` | Database | `volcengine-bytehouse-answer`, `volcengine-bytehouse-diagnose`, `volcengine-bytehouse-query`, `volcengine-db-supabase`, `volcengine-rds-mysql`, `volcengine-redis`, `volcengine-context-search`, `volcengine-mem0-memory-management` | No |
 | `volcengine-containers-middleware` | Containers and Middleware | `volcengine-vefaas` | No |
-| `volcengine-security` | Security | `volcengine-compliance`, `volcengine-cloud-trail` | No |
+| `volcengine-security` | Security | `volcengine-compliance`, `volcengine-cloud-trail`, `volcengine-security` | No |
 | `volcengine-identity-access-control` | Identity and Access Control | `volcengine-landing-zone` | No |
+| `volcengine-ecs-compute` | ECS Compute | `volcengine-ecs-diagnosis`, `volcengine-task-orchestration`, `volcengine-ecs-consultation`, `volcengine-ecs-instance-selection` | No |
 | `volcengine-service-support` | Service Support | `volcengine-force-conference`, `volcengine-sale`, `volcengine-prepare`, `volcengine-deploy`, `volcengine-iac`, `volcengine-api`, `volcengine-sdk-generator` | No |
-| `volcengine-network` | Network | `volcengine-nat-gateway`, `volcengine-nlb-operations`, `volcengine-vpc-quota-capacity`, `volcengine-vpc-network-path` | No |
+| `volcengine-network` | Network | `volcengine-na-diagnose`, `volcengine-nat-gateway`, `volcengine-nlb-operations`, `volcengine-vpc-quota-capacity`, `volcengine-vpc-network-path` | No |
+| `volcengine-video` | Video | `volcengine-vod` | No |
+| `volcengine-sms` | Communications | `volcengine-sms` | No |
 <!-- END GENERATED: plugin-catalog -->
 
 The core marketplace entry uses `INSTALLED_BY_DEFAULT`; all optional plugins use `AVAILABLE`.
@@ -58,16 +61,27 @@ are maintained in their plugins; the sync script generates the copies.
 | [`volcengine-find-skills`](./skills/core/volcengine-find-skills/SKILL.md) | `volcengine-core` | List all Volcengine skills so an agent can select and install missing capabilities. |
 | [`volcengine-feedback`](./skills/core/volcengine-feedback/SKILL.md) | `volcengine-core` | Draft and submit voluntary, redacted GitHub feedback on usage issues, capability needs, practical scenarios, and successful workflows without blocking the main task. |
 | [`volcengine-ark`](./plugins/volcengine-ark/skills/volcengine-ark/SKILL.md) | `volcengine-ark` | Use Volcengine Ark through ve arkcli: look up and choose models, check model prices, activate models, manage API Keys and endpoints, run test calls and generation, and query usage and Ark bills. |
+| [`volcengine-ark-cua-harness`](./plugins/volcengine-ark/skills/volcengine-ark-cua-harness/SKILL.md) | `volcengine-ark` | Connect your agent to an Ark Managed Agents CUA sandbox, check readiness, use desktop MCP tools, run CUA tasks in a shared context, and download artifacts. |
 | [`volcengine-tosutil`](./plugins/volcengine-storage/skills/volcengine-tosutil/SKILL.md) | `volcengine-storage` | Manage TOS buckets and objects with the tosutil command-line tool. |
 | [`volcengine-tls`](./plugins/volcengine-storage/skills/volcengine-tls/SKILL.md) | `volcengine-storage` | Operate Volcengine TLS log service with volclog: contract-first discover/describe/exec, log search, analysis, ingest, export, and error recovery. |
 | [`volcengine-tls-logcollector`](./plugins/volcengine-storage/skills/volcengine-tls-logcollector/SKILL.md) | `volcengine-storage` | Design, validate, deploy, and troubleshoot TLS LogCollector collection on Linux hosts or Kubernetes through volclog. |
-| [`volcengine-rds-mysql`](./plugins/volcengine-database/skills/volcengine-rds-mysql/SKILL.md) | `volcengine-database` | Manage tenant RDS MySQL through Toolkit ve with instance and node inventory, endpoint routing, pricing, provisioning, accounts, backup and recovery, parameter prechecks, upgrades, and DBW slow-log, audit-status, SQL-ticket, and database-directory queries. |
+| [`volcengine-bytehouse-answer`](./plugins/volcengine-database/skills/volcengine-bytehouse-answer/SKILL.md) | `volcengine-database` | Answer ByteHouse CDW and CE product questions and search authorized knowledge bases. |
+| [`volcengine-bytehouse-diagnose`](./plugins/volcengine-database/skills/volcengine-bytehouse-diagnose/SKILL.md) | `volcengine-database` | Investigate ByteHouse CDW query failures, slow workloads, ingestion problems, and cluster health. |
+| [`volcengine-bytehouse-query`](./plugins/volcengine-database/skills/volcengine-bytehouse-query/SKILL.md) | `volcengine-database` | Run read-only queries on authorized ByteHouse CDW data or generate SQL, including DDL, DML, and DCL drafts for review. |
 | [`volcengine-db-supabase`](./plugins/volcengine-database/skills/volcengine-db-supabase/SKILL.md) | `volcengine-database` | Manage Volcengine AI-native BaaS Supabase workspaces, SQL, Auth, Realtime, and Edge Functions. |
+| [`volcengine-rds-mysql`](./plugins/volcengine-database/skills/volcengine-rds-mysql/SKILL.md) | `volcengine-database` | Operate Volcengine RDS MySQL with ve: inventory, backups and binlog, PITR, SSL/TDE, parameter prechecks, resizing, billing, and DBW slow logs, audit, and tickets. |
+| [`volcengine-redis`](./plugins/volcengine-database/skills/volcengine-redis/SKILL.md) | `volcengine-database` | Inspect managed Redis, diagnose incidents with public metrics and logs, audit drift, and plan or execute authorized changes. |
 | [`volcengine-context-search`](./plugins/volcengine-database/skills/volcengine-context-search/SKILL.md) | `volcengine-database` | Query and manage Context Search scenes, agent conversations, multimodal data, models, and inference services with a dependency-free OpenAPI script. |
+| [`volcengine-mem0-memory-management`](./plugins/volcengine-database/skills/volcengine-mem0-memory-management/SKILL.md) | `volcengine-database` | Manage Volcengine Mem0 projects, API keys, extraction strategies, and memories scoped by user, agent, or run. |
 | [`volcengine-vefaas`](./plugins/volcengine-containers-middleware/skills/volcengine-vefaas/SKILL.md) | `volcengine-containers-middleware` | Deploy veFaaS applications and MCP servers, and manage functions, sandboxes, and OpenAPI calls through the vefaas CLI. |
-| [`volcengine-compliance`](./plugins/volcengine-security/skills/volcengine-compliance/SKILL.md) | `volcengine-security` | Recommend compliance baselines, report posture, author custom Rego rules, and deliver Config events and snapshots to TOS, TLS, or SNS. |
+| [`volcengine-compliance`](./plugins/volcengine-security/skills/volcengine-compliance/SKILL.md) | `volcengine-security` | Check cloud resource configs, search resources/details/timelines, recommend baselines, author Rego rules, and deliver Config data. |
 | [`volcengine-cloud-trail`](./plugins/volcengine-security/skills/volcengine-cloud-trail/SKILL.md) | `volcengine-security` | Query CloudTrail audit logs and manage trails and backfill delivery tasks. |
+| [`volcengine-security`](./plugins/volcengine-security/skills/volcengine-security/SKILL.md) | `volcengine-security` | Investigate unexplained account activity, assess current access and impact, plan incident response, and verify mitigation effects. |
 | [`volcengine-landing-zone`](./plugins/volcengine-identity-access-control/skills/volcengine-landing-zone/SKILL.md) | `volcengine-identity-access-control` | Consult, set up, and manage Volcengine landing zones and account baselines, and deploy solutions or blueprints. |
+| [`volcengine-ecs-diagnosis`](./plugins/volcengine-ecs-compute/skills/volcengine-ecs-diagnosis/SKILL.md) | `volcengine-ecs-compute` | Diagnose ECS connectivity, CPU permission gaps, disk history and security-rule drift with bounded evidence; apply a single-rule repair only after explicit plan approval. |
+| [`volcengine-task-orchestration`](./plugins/volcengine-ecs-compute/skills/volcengine-task-orchestration/SKILL.md) | `volcengine-ecs-compute` | Coordinate cross-product cloud changes through explicit plans, approval boundaries, idempotency, resume evidence and compensation; delegate product-specific execution. |
+| [`volcengine-ecs-consultation`](./plugins/volcengine-ecs-compute/skills/volcengine-ecs-consultation/SKILL.md) | `volcengine-ecs-compute` | Explain ECS product rules and capability boundaries with official documentation, without changing resources. |
+| [`volcengine-ecs-instance-selection`](./plugins/volcengine-ecs-compute/skills/volcengine-ecs-instance-selection/SKILL.md) | `volcengine-ecs-compute` | Choose ECS instance types for a workload, compare prices, and plan capacity within quota without changing resources. |
 | [`volcengine-force-conference`](./plugins/volcengine-service-support/skills/volcengine-force-conference/SKILL.md) | `volcengine-service-support` | Support current Volcengine FORCE conference discovery, personalized forum planning, ticket and subscription queries, forum subscription changes, and post-event summary availability. |
 | [`volcengine-sale`](./plugins/volcengine-service-support/skills/volcengine-sale/SKILL.md) | `volcengine-service-support` | Orchestrate Volcengine product transactions: purchase, price enquiry, and unsubscribe. |
 | [`volcengine-prepare`](./plugins/volcengine-service-support/skills/volcengine-prepare/SKILL.md) | `volcengine-service-support` | Analyze a repository and recommend ECS, VKE, or veFaaS deployment shapes. |
@@ -75,10 +89,13 @@ are maintained in their plugins; the sync script generates the copies.
 | [`volcengine-iac`](./plugins/volcengine-service-support/skills/volcengine-iac/SKILL.md) | `volcengine-service-support` | Manage Volcengine infrastructure with Terraform and infrastructure as code. |
 | [`volcengine-api`](./plugins/volcengine-service-support/skills/volcengine-api/SKILL.md) | `volcengine-service-support` | Query Volcengine API specifications, parameters, errors, and response structures. |
 | [`volcengine-sdk-generator`](./plugins/volcengine-service-support/skills/volcengine-sdk-generator/SKILL.md) | `volcengine-service-support` | Generate accurate, runnable Volcengine SDK examples in supported languages. |
+| [`volcengine-na-diagnose`](./plugins/volcengine-network/skills/volcengine-na-diagnose/SKILL.md) | `volcengine-network` | Diagnose network instances, analyze IPv4 reachability, and read diagnostic reports with Network Advisor. |
 | [`volcengine-nat-gateway`](./plugins/volcengine-network/skills/volcengine-nat-gateway/SKILL.md) | `volcengine-network` | Diagnose and operate public and private NAT gateways with scope-aware configuration and evidence checks. |
 | [`volcengine-nlb-operations`](./plugins/volcengine-network/skills/volcengine-nlb-operations/SKILL.md) | `volcengine-network` | Identify managed NLB resources, diagnose backend health and VIP reachability, configure TCP allowlists, and inspect TLS certificate metadata and security policies. |
 | [`volcengine-vpc-quota-capacity`](./plugins/volcengine-network/skills/volcengine-vpc-quota-capacity/SKILL.md) | `volcengine-network` | Precheck VPC expansion and CIDR plans; reconcile scoped resource inventories and historical capacity changes. |
 | [`volcengine-vpc-network-path`](./plugins/volcengine-network/skills/volcengine-vpc-network-path/SKILL.md) | `volcengine-network` | Diagnose effective VPC network paths and review least-privilege changes with association and time-scoped evidence. |
+| [`volcengine-vod`](./plugins/volcengine-video/skills/volcengine-vod/SKILL.md) | `volcengine-video` | Manage Volcengine VOD spaces, uploads, media, playback, subtitles, editing, workflows, domains, delivery, analytics, audit, migration, AI translation, and drama tasks with native VE OpenAPI. |
+| [`volcengine-sms`](./plugins/volcengine-sms/skills/volcengine-sms/SKILL.md) | `volcengine-sms` | Check Volcengine SMS registrations, prepare signatures and templates, send confirmed messages or batches, and investigate delivery failures. |
 <!-- END GENERATED: skill-catalog -->
 
 ## Default Installation
@@ -214,6 +231,14 @@ env_http_headers = { "X-Api-Key" = "ARK_API_KEY" }
 
 See [Ark image and video tools](./docs/mcp/README_en.md#ark-image-and-video-tools) for all twelve tools,
 their inputs, material formats, and the typical workflow.
+
+#### Volcengine SMS (optional)
+
+Ask `volcengine-find-skills` to install `volcengine-sms` for the local scripts alone. This does not register the remote MCP server.
+For remote SMS tools and forms, add the marketplace as described below and install `volcengine-sms@volcengine-skills`.
+The plugin uses the [SMS MCP configuration](./plugins/volcengine-sms/.mcp.json). Authorize your Volcengine account in the host.
+The service and account permissions determine which tools are available. Forms require MCP Apps support.
+Review the recipients and content before confirming a send, which can incur charges. [Privacy](https://www.volcengine.com/docs/6256/64902)
 
 ### Discover and install on demand
 

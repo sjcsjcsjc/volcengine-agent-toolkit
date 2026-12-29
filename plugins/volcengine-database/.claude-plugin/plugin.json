@@ -1,7 +1,7 @@
 {
   "name": "volcengine-database",
-  "description": "Manage tenant RDS MySQL resources through Toolkit, build applications on Volcengine managed database platforms, and query and manage Context Search scenes, data, and agents.",
-  "version": "1.10.0",
+  "description": "Build and operate database-backed applications and long-term memory on Volcengine managed database platforms, and query and manage Context Search scenes, data, and agents through the production OpenAPI.",
+  "version": "1.14.0",
   "author": {
     "name": "Volcengine Team"
   },
@@ -13,16 +13,27 @@
     "cloud",
     "数据库",
     "database",
-    "mysql",
-    "rds",
-    "rdsmysqlv2",
     "postgresql",
     "supabase",
     "aidap",
     "baas",
-    "volcengine-rds-mysql",
+    "mysql",
+    "rds",
+    "rds mysql",
+    "mem0",
+    "memory",
+    "记忆库",
+    "长期记忆",
+    "redis",
+    "缓存",
+    "volcengine-bytehouse-answer",
+    "volcengine-bytehouse-diagnose",
+    "volcengine-bytehouse-query",
     "volcengine-db-supabase",
-    "volcengine-context-search"
+    "volcengine-rds-mysql",
+    "volcengine-redis",
+    "volcengine-context-search",
+    "volcengine-mem0-memory-management"
   ],
   "skills": [
     "./skills/"
