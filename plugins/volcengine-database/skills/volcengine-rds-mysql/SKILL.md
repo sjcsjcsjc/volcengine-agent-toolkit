@@ -4,7 +4,7 @@ description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节
 license: MIT
 allowed-tools: Bash, Read
 metadata:
-  version: "1.26.0"
+  version: "1.27.0"
   openclaw:
     requires:
       bins:
@@ -45,6 +45,19 @@ metadata:
 - 仅在题面明确要求报告命令/降级过程时写降级说明；只写实际触发错误原文 `exec: rdsmysqlv2: not found`；`exec: --: invalid option` 等其他错误不称已知转发缺陷、不套用降级。
 - 不得声称入参 `StartTime`/`EndTime` 按本地时区解释，除非做了 UTC 边界与本地边界各一次对照；未做对照只写“入参时区语义待确认”。
 - 终端逐条列 `EndpointId`/`EndpointName`/`ConnectionMode`/`EndpointProxyPort`/`ReadOnlyNodeWeight`；同名终端逐个列，不得把 Direct 与 Proxy 统称一类；`ReadOnlyNodeWeight` 的路由角色不是节点拓扑角色记录。
+- 禁止调用 `call_extend_api.py`、`volcengine-api`、SDK、手写 HTTP/签名或任何自定义脚本直连 API 补齐 CLI 缺口；禁止写入/读取/复制 `/var/run/secrets/iam/credential` 或创建 `/tmp/veenv.sh` 等凭据文件；禁止猜测 NodeId/节点名（如 `-node-2`），NodeId 必须来自当轮回执，未取得写未取得；`AccessDenied`/IAM 拒绝时立即停止并报告，不换节点/换接口/换脚本重试。
+- 不得预先直接使用 `linux_amd64_ve`；必须先调用 `ve rdsmysqlv2 <Action>` 或 `ve rdsmysqlv2 --help`，确认回执含 `exec: rdsmysqlv2: not found` 后才降级；不得仅凭二进制动作列表判断 Action 未注册，任务要求的 Action 必须实际调用或查 `--help` 并保留原文。
+- 批量/并行调用前先用单个请求验证 region/格式/参数；未验证导致多实例同因失败视为过程缺陷；同一批已成功查询不得重复拉取，分页/标签结果落盘一次后本地复用。
+- 任务最新/次新必须按 `StartTime` 严格排序并逐 `TaskId` 对应 `TaskDetail`，不得按返回顺序或 TaskId 前缀错配；`DescribeDBInstanceNodes` 的 `SyncDelay` 只来自节点接口，`Detail.Nodes` 的 `SyncDelay` 不得覆盖/补充；Primary 未返回写未返回，不写 0；`SyncDelay=0` 不等于 `DelayReplicationTime=0=关闭`；`NodeDifferentParameters=[]` 不得写所有节点参数一致。
+- `instanceInfo` 的 `DataKeepDays`/`StorageType`/`NodeNumber` 必须按备份记录原值复制（如 DataKeepDays=0、LocalSSD），不得用回收站 DataKeepDays=7 或属性 CloudESSD_FlexPL 覆盖；回收站值与 instanceInfo 值分别保留。`ParameterDefaultValue` 不得用当前值替代（8.4 默认仍 utf8mb3，当前值可为 utf8mb4）。
+- `BackupUse` 与 Basic 合计差异不得归因具体日志项或采样时刻；写“统计范围可能不同/差异原因未确认”即可。权重逐条写实际数值（如 738b 权重 100），不写“无 200 权重”；不得补写未返回字段名（如 `SubInstanceId`）。
+- 白名单 `IpList=null` 只适用于实际关联列表，不得说全部实例/全部列表均为 null；修改类接口能力/模式（如 `ModifyMode`）以 `--help` 为准，未读帮助不得断言必须传完整字符串/非追加。
+- 准备/目标值表：当前值已满足的字段写“已满足/无需变更”，不写待确认；不得断言某字段不受某修改接口影响，除非回执或 skill 明文。开启跨地域备份必须列出目的地域、保留策略/时长、是否含日志、费用与源/目的地域支持性。
+- 删除/回收站目标必须按 `InstanceId` 完整分页或精确查询；不得因未过滤或首页为空断言不存在；删除影响写连接失效、资源释放、数据不可逆、备份按策略保留，细节未核验写待确认，不写“立即断连”等具体时点。
+- 不得写通用公式覆盖逐实例值（如内存 3/4 表达式）；单位 GiB/MiB 逐实例按回执换算；分类计数（如 5.7/8.0/8.4 分布）必须本地脚本统计并复核，总数与分布一致；不得把首页字段结论推广到未检查页（如 TemplateParams 所有页为空）。
+- 不得陈述未实际调用接口的格式/限制/行为（如 DescribeTasks 7 天/UTC 格式、DescribeTasks 未调用却写限制）；不得声称用某时间点查询过 binlog 等未执行操作；只写实际调用与回执。
+- 不得写“按 UTC 解释”的星期结论；只列原始 `DayOfWeek`/`MaintenanceTime` 与 UTC/UTC+8 换算时间段，固定写时区语义未明示需确认。`AccountPrivileges=null` 只写 null/未返回，不概括为没有任何库级授权；`Host=%` 的事后修改/安全语义未在回执或已读 skill 明文不得写。
+- `PageNumber` 报无效后不得用帮助示例 0 猜测重试；改用无分页或读取契约；同一错误不得重试。`AccountPrivileges` 全局授权与库级 null 分开报告。
 - 关键口径（已核验）：`DelayReplicationTime` 单位秒、0=关闭（范围 0~604800，Modify 接口帮助）；`SyncDelay` 单位毫秒；`BackupUse`/`BackupFreeQuotaSize` GiB，`BackupDataSize`/`BasicBackupDataSize` Byte；`instanceInfo` 仅备份元数据；`ReadOnlyNodeWeight` 的 NodeType 是路由角色。只在题面要求时写这些判断，且不写“按 skill 规则”。
 
 ## 硬性禁止
@@ -68,7 +81,7 @@ metadata:
 - 包装器报 `unknown flag`、参数或枚举错误时，读取当前 `--help` 或改用 `--body` 重试一次；仍失败则保留原始错误，不切换到旧版接口或补造数据。Action 不在当前 CLI 列表时，先用 `ve rdsmysqlv2 --help` 确认可用 Action 或用等价接口，不反复换 `--version` / `--region` / `--force` 或底层二进制试错。同一 Action 不重复同一错误参数；`unknown flag` 后只允许一次读帮助加一次修正，仍失败标未取得。
 - 包装器对 `ve rdsmysqlv2` 报 `exec: rdsmysqlv2: not found` 属于已知转发缺陷：仅当题面未禁止换底层二进制时，允许改用同目录官方 `linux_amd64_ve`（仍是同一 ve CLI）继续只读查询，（仅在题面要求报告过程时注明）；不得读取或注入凭据文件，不得读取包装器脚本正文，不得改用 SDK、手写 HTTP、第三方二进制或改写包装器。降级仅替换报 `not found` 的 service，其他 service 先用完整 `ve`；降级前先用该二进制的 `rdsmysqlv2 --help` 确认目标 Action 已注册；若未注册，不要断言服务端无此 Action，也不要用其他接口推断等价字段；优先切回完整 `ve`，或按上条使用已安装/已缓存的官方 `@volcengine/cli` 副本补齐，仍不可用则明确记录 CLI 注册表缺口。只有报 `exec: <service>: not found` 才按降级处理；`exec: --: invalid option` 等其他包装器错误保留真实错误，不写成已知转发缺陷、不套用降级规则。
 - 禁止用备份、列表、历史或其他实例的相近字段补当前配置；字段未返回就写未返回。`SyncDelay`、权重、延迟等瞬态值须标注所属节点/实例与采样时刻。
-- 不直接调用底层二进制、SDK 或手写 HTTP 替代 `ve`；例外仅限：包装器对 `rdsmysqlv2` 报 `not found` 时降级到同目录官方 `linux_amd64_ve`；该二进制未注册任务必需 Action 时使用已安装/已缓存的官方 `@volcengine/cli` 副本。两者都只读执行且不得读取/注入凭据。凭据不可用、`AccessDenied`、认证失败或权限拒绝时立即停止：不读取 `/var/run/secrets/iam/credential` 等凭据文件，不把 AK/SK/Token 注入环境、命令行或脚本；只保留最初真实错误并报告缺口。包装器其他异常保留真实错误，不改写包装器、不新建 `ve` 脚本绕过。
+- 不直接调用底层二进制、SDK、手写 HTTP/签名、`call_extend_api.py`/`volcengine-api` 或任何自定义脚本替代 `ve`；例外仅限：包装器对 `rdsmysqlv2` 报 `not found` 时降级到同目录官方 `linux_amd64_ve`；该二进制未注册任务必需 Action 时使用已安装/已缓存的官方 `@volcengine/cli` 副本；仍不可用则记录缺口。两者都只读执行且不得读取/注入凭据。凭据不可用、`AccessDenied`、认证失败或权限拒绝时立即停止：不读取 `/var/run/secrets/iam/credential` 等凭据文件，不把 AK/SK/Token 注入环境、命令行或脚本；只保留最初真实错误并报告缺口。包装器其他异常保留真实错误，不改写包装器、不新建 `ve` 脚本绕过。
 - 未在当轮回执或官方正文核验的单位、保留语义、枚举含义，标为待核验，不用确定语气。
 - 工具输出被截断、省略或只显示部分数组时，必须用 `--query`、分页、单条查询或保存脱敏文件后读取补齐；不得把自己脚本里的字面量、历史值或记忆值打印出来冒充当轮回执。
 
