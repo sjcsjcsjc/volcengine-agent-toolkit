@@ -4,7 +4,7 @@ description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节
 license: MIT
 allowed-tools: Bash, Read
 metadata:
-  version: "1.27.0"
+  version: "1.28.0"
   openclaw:
     requires:
       bins:
@@ -60,6 +60,8 @@ metadata:
 - 不得陈述未实际调用接口的格式/限制/行为（如 DescribeTasks 7 天/UTC 格式、DescribeTasks 未调用却写限制）；不得声称用某时间点查询过 binlog 等未执行操作；只写实际调用与回执。
 - 不得写“按 UTC 解释”的星期结论；只列原始 `DayOfWeek`/`MaintenanceTime` 与 UTC/UTC+8 换算时间段，固定写时区语义未明示需确认。`AccountPrivileges=null` 只写 null/未返回，不概括为没有任何库级授权；`Host=%` 的事后修改/安全语义未在回执或已读 skill 明文不得写。
 - `PageNumber` 报无效后不得用帮助示例 0 猜测重试；改用无分页或读取契约；同一错误不得重试。`AccountPrivileges` 全局授权与库级 null 分开报告。
+- 不得仅凭 `--help`/动作列表判断 Action 未注册；任务要求的 Action 先按标准 `ve rdsmysqlv2 <Action>` 实际调用一次，只有实际返回 `unknown command`/`not found` 才记录缺口或按规则降级；禁止因列表未列改用 `call_extend_api.py`/自定义脚本/SDK/手写 HTTP。
+- 独立标签接口是标签分页与计数的权威来源，属性内联 `Tags` 不能替代完整分页；未逐页检查的字段不得说“所有页均为空/均如此”。
 - 关键口径（已核验）：`DelayReplicationTime` 单位秒、0=关闭（范围 0~604800，Modify 接口帮助）；`SyncDelay` 单位毫秒；`BackupUse`/`BackupFreeQuotaSize` GiB，`BackupDataSize`/`BasicBackupDataSize` Byte；`instanceInfo` 仅备份元数据；`ReadOnlyNodeWeight` 的 NodeType 是路由角色。只在题面要求时写这些判断，且不写“按 skill 规则”。
 
 ## 硬性禁止
