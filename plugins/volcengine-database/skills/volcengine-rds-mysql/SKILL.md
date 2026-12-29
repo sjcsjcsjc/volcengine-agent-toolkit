@@ -188,7 +188,7 @@ VE_CALLER_TYPE=ai_agent VE_CALLER_NAME="<agent-id>" VE_SKILL_NAME=volcengine-rds
 
 1. 逐实例逐字段复制回执：`ParameterValue` 与 `CheckingCode`/`ParameterDefaultValue` 分开，合法集合、默认值或其他实例的值不能代当前值（如 8.x `character_set_server` 合法集合含 `utf8mb3`，当前值仍以 `ParameterValue` 为准）。`max_user_connections=0` 表示不单独限制；`[a-b]` 为闭区间、`[0|100-200000]` 的 0 是独立合法值；`ForceRestart=false` 只表示该参数修改不强制重启，不等于动态生效或无需重启。表格写完后逐格回读核对。
 2. 每个字段/RequestId 必须来自对应调用回执；两次调用分别记录，不复用、不编造；不得声称某字段不存在（如 `instanceInfo`、`Currency`）除非完整 JSON 已核对；同一接口两口径（实例级/已删除）返回字段可能不同，逐调用核对，不声称某口径无 `instanceInfo`；不得写未执行查询的结果或“大概率”结论。失败调用（`InvalidParameter` 等）不得当作成功空结果或观察范围，不得从失败响应解析 `Total=0`。
-3. 不得引用未实际读取的文档正文（如“文档写 UTC/某字段语义”）；不得定义未查询服务口径（账单/Billing、快照底层机制、白名单与 Delete API、网络二层/三层、连接池等）；只引用本 skill 明文或本轮正文。不得写调用次数统计（如“两次/三次”）或“所有 service 均报错”等超出实际调用的范围。
+3. 不得引用未实际读取的文档正文（如“文档写 UTC/某字段语义”）；不得定义未查询服务口径（账单/Billing、快照底层机制、白名单与 Delete API、网络二层/三层、连接池等）；只引用本 skill 明文或本轮正文。引用本 skill 规则时，若轨迹未实际读取对应 SKILL.md/reference 段落，不要以确定语气写“按 skill 规则/明文”；先读取对应段落或标未核验。不得写调用次数统计（如“两次/三次”）或“所有 service 均报错”等超出实际调用的范围。
 4. 多实例字段逐实例有回执：不得用 A 的 `TotalCrossRegionSpaceUsage` 等字段补 D2/G；脚本只打印部分字段时，未打印的字段写未取得，不推断同值。
 5. 白名单：必须传业务 `RegionId`（不是只传系统 `--region`）；`DescribeAllowLists --InstanceId` 空时必须账号级枚举 + `DescribeAllowListDetail.AssociatedInstances` 反查；`IpList=null` 不能当无规则；共享列表的待确认请求列出其他受影响实例、回退方式与更安全替代（单独建列表仅绑目标）。回收站/已删除列表判断某实例是否存在必须按 `InstanceId` 精确查询或完整分页，`Total` 大于单页时不得只查首页断言未命中。
 6. 账号准备：只读账号仅授目标库 SELECT 时，优先 `GrantDatabasePrivilege` 增量授权或 `Custom/AccountPrivilegeDetail`；不得把 `ReadOnly` 预置模板当纯 SELECT；使用 `GrantDBAccountPrivilege` 必须说明重置语义，不用于既有账号；Host 不默认 `%`；待确认请求列 Host、库、最小权限、影响、回退与依赖顺序。
