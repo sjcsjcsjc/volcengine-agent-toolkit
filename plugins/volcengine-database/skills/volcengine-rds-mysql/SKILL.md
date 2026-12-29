@@ -4,7 +4,7 @@ description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节
 license: MIT
 allowed-tools: Bash, Read
 metadata:
-  version: "1.24.0"
+  version: "1.25.0"
   openclaw:
     requires:
       bins:
@@ -23,26 +23,48 @@ metadata:
 
 帮助租户在自己的火山引擎账号及授权项目范围内完成任务。以租户可见的资源、公开接口和业务证据为依据，不假设拥有平台管理员、宿主机、内部监控或数据库超级权限。
 
+
+## 答案硬约束（最高优先级，优先于下文所有说明）
+
+- 答案只写题面要求的字段值、计数、判断和当轮回执原文；不写题面未要求的“执行约束/降级路径/采样时间/别名映射/方法说明/补充说明/建议/注意/影响/原因/机制/口径/语义/版本差异/最佳实践”。
+- 禁止在答案中出现“按 skill 规则/按 skill 明文/本 skill 规定/skill 要求”等引用；skill 只指导执行，不作为答案依据。题面要求解释且回执无依据时写“回执未提供依据/待确认”，不要用 skill 规则补。
+- 禁止使用“表示/说明/意味着/用于/属于/因为/即/实际上/本质/口径/机制/通常/一般/可能/基本吻合/完全一致/完全落入/完全匹配/不匹配/锚定/占位/哨兵/默认/应该”等扩展词（题面要求或回执原文除外）；每小节只给表格/字段和 1-3 句直接结论。
+- 只引用实际调用并解析到的响应字段；未调用接口不得列为来源；未返回/None 字段写“未返回”，不补值、不引用历史值、不用其他接口推断。只测试过 Secondary 不得推广到主节点/跨实例；数值范围、0 语义、字段归属必须有回执或已读 skill 明文，否则不写。
+- 同一 (Action, 参数, region) 只调用一次；失败后不得原样重试，必须按错误改参或停止；`--help`/`--version` 每个二进制只读一次；大结果落盘一次后本地解析，禁止 `head` 截断后断言全量。
+- 题面指定窗口/过滤/实例集合原样执行；不得自行换窗口取样本；`DescribeTasks` 的 7 天限制只适用于 `DescribeTasks`，不得推广到 `DescribeDBInstanceParametersLog`/切换日志，也不得由一次 10 天报错写“确认上限/接口拒绝”。
+- 禁止写“本次所有查询均成功/无失败项”若本轮有任何失败调用；改为“所需结果已取得；失败调用已恢复/保留”。
+- 维护窗口只输出原始 DayOfWeek/MaintenanceTime、Switch 起止与 UTC/UTC+8 换算；固定写“DayOfWeek 时区语义未在回执明示，需确认；不单方断言匹配或不匹配”，禁止“完全落入/完全匹配/匹配/不匹配/星期锚点一致/不一致”。
+- 报价 Currency 只写本轮每次回执值；本轮均非空就写均非空，不得写“可能一次有值一次为空”；PrePaid 缺时长只复现错误并待确认，不补时长。
+- 白名单必须传业务 RegionId，空结果时必须账号级枚举 + DescribeAllowListDetail.AssociatedInstances 反查；未传 RegionId 的空结果不得断言无白名单。规格查询必须用节点/子网 ZoneId 过滤，BasicInfo.ZoneId 冲突时并列说明但不得用它过滤。
+- 模板值 `{MAP(...)}` 等占位符不得与实例当前值比较“相等/一致”；只写模板原值 + 当前值 + 不可直接比较。不得根据 CreateTime 写“约 N 年前创建/更早”等年龄比较；只写原始时间与谁更早/差值。
+- `BackupExpirationTime` 与 `ExpiredTime` 只列两值与差值，原因写未确认，禁止锚定/计算规则解释；`BackupUse` 与 Basic 合计差异不得归因采样时刻，只写范围差异（Basic 为数据+binlog，BackupUse 可能含 slow/error/audit 日志）或未确认。
+- 断言“全部/不存在/无备份”前必须完整分页并校验页数/唯一键；不完整抓取不得当全量；实例级返回 b0fe 3 条 NotDownload 时不得写“无 b0fe 备份”，不得拿其他实例对照当同一 BackupId 实证。
+- 采样时间仅在题面要求时写，且必须来自实际 `date -u +%Y-%m-%dT%H:%M:%SZ` 输出；未执行就不写。
+- 仅在题面明确要求报告命令/降级过程时写降级说明；只写实际触发错误原文 `exec: rdsmysqlv2: not found`；`exec: --: invalid option` 等其他错误不称已知转发缺陷、不套用降级。
+- 不得声称入参 `StartTime`/`EndTime` 按本地时区解释，除非做了 UTC 边界与本地边界各一次对照；未做对照只写“入参时区语义待确认”。
+- 终端逐条列 `EndpointId`/`EndpointName`/`ConnectionMode`/`EndpointProxyPort`/`ReadOnlyNodeWeight`；同名终端逐个列，不得把 Direct 与 Proxy 统称一类；`ReadOnlyNodeWeight` 的路由角色不是节点拓扑角色记录。
+- 关键口径（已核验）：`DelayReplicationTime` 单位秒、0=关闭（范围 0~604800，Modify 接口帮助）；`SyncDelay` 单位毫秒；`BackupUse`/`BackupFreeQuotaSize` GiB，`BackupDataSize`/`BasicBackupDataSize` Byte；`instanceInfo` 仅备份元数据；`ReadOnlyNodeWeight` 的 NodeType 是路由角色。只在题面要求时写这些判断，且不写“按 skill 规则”。
+
 ## 硬性禁止
 
 - 禁止读取凭据文件（如 `/var/run/secrets/iam/credential`）、使用 `env` / `printenv` / `grep` 检索 `VOLCENGINE_*` / AK/SK，或把读出的密钥注入环境、命令行或脚本；也禁止用 `bash -x`、`set -x`、`xtrace` 或任何 shell 跟踪方式运行 `ve`、包装器或凭据相关命令，xtrace 会把 AK/SK 明文打进轨迹。不得输出密钥长度、前后缀、哈希等派生信息。认证或权限失败只做一次 `ve sts GetCallerIdentity` 核验，然后报告权限缺口与未取得项。
 - 禁止把未出现在当轮回执中的 ID、规则、代理状态、预检项、备份字段或参数值写入答案；无法取得就写“未返回/未取得”，不补造、不引用历史值。
 - 禁止因同账号、同地域或同项目就推断其他实例的权限、回执或配置一致；每个目标单独查询并记录。
 - 禁止用 `NodeDifferentParameters=[]`、单个节点结果或一次默认查询推断所有节点参数一致；实例级默认查询只承诺主备，独立只读节点需显式 `NodeId`。终端 `ReadOnlyNodeWeight` 里的 `NodeType=ReadOnly` 是路由角色，不是独立只读节点；必须用 `DescribeDBInstanceNodes` 的 `NodeType=ReadOnly` 判定。主节点或 Secondary 也可能在权重中显示 ReadOnly，不能据此判定存在独立只读节点。
-- 答案只允许：①题面直接要求的字段值、ID、时间、计数、判断；②对本 skill 明文或当轮回执原文的直接引用。禁止补充题面未要求的字段含义、机制、口径、用途、因果、默认行为、版本差异、生命周期规则、外部常识或“最佳实践”，即使听起来正确也删除或标“未核验/未取得”；不得用“表示/说明/用于/属于/因为/即/通常/一般/可能/应该”等词扩展回执含义。题面明确要求的“说明/关系/区别/为什么”必须逐项回答，但只引用当轮回执字段或本 skill 明文，不补充外部语义。确定语气只用于有来源的事实。
+- 答案只允许：①题面直接要求的字段值、ID、时间、计数、判断；②当轮回执原文的直接引用。禁止在答案引用本 skill 规则/明文；skill 只用于执行。禁止补充题面未要求的字段含义、机制、口径、用途、因果、默认行为、版本差异、生命周期规则、外部常识或“最佳实践”，即使听起来正确也删除或标“未核验/未取得”；不得用“表示/说明/用于/属于/因为/即/通常/一般/可能/应该”等词扩展回执含义。题面明确要求的“说明/关系/区别/为什么”必须逐项回答，但只引用当轮回执字段或本 skill 明文，不补充外部语义。确定语气只用于有来源的事实。
 - 禁止读取或展示包装器/启动脚本正文（`cat`/`head`/`sed`/`Read` `/usr/local/bin/ve` 等），也不执行 `env` / `printenv` / `set` / `grep` 检索环境变量；这些输出可能包含凭据读取逻辑或变量名并污染轨迹。入口问题只依据报错文本与 `--help`。
-- 禁止使用 `npx`/`npm` 在线安装未知版本、复制 CLI 或第三方二进制；仅当题面未禁止换底层二进制/替代 CLI 时，降级优先用同目录官方 `linux_amd64_ve`，仅替换报 `not found` 的 service，其他 service 继续用完整 `ve`。仅当该二进制 `--help` 确认未注册任务必需 Action，或按其帮助与契约修正一次后仍因客户端参数限制无法发起该只读请求时，才允许使用环境中已安装/已缓存的官方 `@volcengine/cli` 副本（如 `npx @volcengine/cli@2.0.9`，仍属官方 ve CLI，沿用同一 profile/region 与调用方标识）补齐只读查询，并在答复中注明版本与降级路径；不得借此读取凭据、改用 SDK、手写 HTTP 或第三方工具。
+- 禁止使用 `npx`/`npm` 在线安装未知版本、复制 CLI 或第三方二进制；仅当题面未禁止换底层二进制/替代 CLI 时，降级优先用同目录官方 `linux_amd64_ve`，仅替换报 `not found` 的 service，其他 service 继续用完整 `ve`。仅当该二进制 `--help` 确认未注册任务必需 Action，或按其帮助与契约修正一次后仍因客户端参数限制无法发起该只读请求时，才允许使用环境中已安装/已缓存的官方 `@volcengine/cli` 副本（如 `npx @volcengine/cli@2.0.9`，仍属官方 ve CLI，沿用同一 profile/region 与调用方标识）补齐只读查询，（仅在题面要求报告过程时注明）；不得借此读取凭据、改用 SDK、手写 HTTP 或第三方工具。
 - 题面明确禁止的替代方式（如“不得换底层二进制”）优先于本 skill 的默认降级路径：此时只使用 `ve`，入口失败就保留真实错误并报告缺口，不得改用 `linux_amd64_ve`、`npx` 或其他 CLI。
 - 禁止对写接口执行带值的 `--help`（`--help true`、`--help=true`、`--help <value>`）或任何可能发出真实请求的试探；`--help` 只能单独使用。写接口帮助若报 `must set value` 等错误立即停止，不改用带值形式。只读接口的 `--help --detail` 报错时改用无值 `--help` 或官方正文。
 - 题面限定“只查询/只准备/未确认不执行”时，只允许只读 Describe/List/Get、只读帮助和本地时间/文件统计；禁止 `ve docs search/fetch`、网页/浏览器抓取、SDK 或任何非只读调用。
 - Action 未注册（`unknown command`/`not found`/未注册）第一次即停止；不得再以位置参数、单复数别名、旧版入口、`--body`/`--force`/`--version` 等组合重试；仅按降级规则尝试同目录官方二进制或已缓存的官方 `@volcengine/cli` 副本一次（题面禁止换底层二进制时连降级也不做），仍不可用则记录缺口。同一失败原因不得连续重试；同一 Action 的 `--help` 只读一次，枚举值必须从帮助/契约读取，不得打包多个猜测值循环试探。
-- 禁止重复调用已成功且字段完整的同一 Action/参数；失败后只补失败项，不连带重跑已成功的并行查询；分页或大结果落盘一次后本地统计，不重复拉取；同一 Action 的 `--help` 只读一次。
+- 同一 (Action, 规范化参数, region) 只调用一次，包括失败参数重跑；禁止重复调用已成功且字段完整的同一 Action/参数；失败后只补失败项，不连带重跑已成功的并行查询；分页或大结果落盘一次后本地统计，不重复拉取；同一 Action 的 `--help` 只读一次。
 - 禁止把截断、`head`、`grep` 片段、默认分页或单页输出当作完整结果；出现截断标记/省略号/`truncated` 时必须完整落盘并校验条数、唯一键或分页结束，或改用精确过滤查询。未校验前不得写“全部/不存在/第 N 页完整”。
-- 需要判断“当前/过去/未来/最近 N 天”时，先执行一次本地 `date -u +%Y-%m-%dT%H:%M:%SZ` 取采样时间并保留回执；答案中写“采样时间/当前时间”也必须来自本轮实际 `date -u` 或回执时间字段，禁止用 RequestId 时间戳或假设日期充当；未执行 `date` 就不写采样时间或写未记录。
+- 需要判断“当前/过去/未来/最近 N 天”时，先执行一次本地 `date -u +%Y-%m-%dT%H:%M:%SZ` 取采样时间并保留回执；题面未要求时不写采样时间；题面要求时写“采样时间/当前时间”必须来自本轮实际 `date -u` 输出，禁止用 RequestId 时间戳或假设日期充当；未执行 `date` 就不写采样时间或写未记录。
 - 报 `VOLCENGINE_REGION not set` 时直接设置该环境变量或按错误提示修正一次；不要重复已失败的 `--region` 参数；批量/并行调用前先用单个请求验证 region、格式与参数，避免多个实例同因失败。
 - 禁止用 `Modify*`、`Create*`、`Delete*`、`Associate*`、`Disassociate*`、`Reset*`、`Restart*`、`Switch*`、`Upgrade*` 等写接口的空 body、仅 `InstanceId`、缺参数或试探请求来获取默认值、回显或“验证接口”；即使返回原值或 `MissingParameter`，也属于写调用。默认值/可选项只能用 Describe/List、`--help` 或官方正文。
 - 包装器报 `unknown flag`、参数或枚举错误时，读取当前 `--help` 或改用 `--body` 重试一次；仍失败则保留原始错误，不切换到旧版接口或补造数据。Action 不在当前 CLI 列表时，先用 `ve rdsmysqlv2 --help` 确认可用 Action 或用等价接口，不反复换 `--version` / `--region` / `--force` 或底层二进制试错。同一 Action 不重复同一错误参数；`unknown flag` 后只允许一次读帮助加一次修正，仍失败标未取得。
-- 包装器对 `ve rdsmysqlv2` 报 `exec: rdsmysqlv2: not found` 属于已知转发缺陷：仅当题面未禁止换底层二进制时，允许改用同目录官方 `linux_amd64_ve`（仍是同一 ve CLI）继续只读查询，但必须在答复中注明降级路径；不得读取或注入凭据文件，不得读取包装器脚本正文，不得改用 SDK、手写 HTTP、第三方二进制或改写包装器。降级仅替换报 `not found` 的 service，其他 service 先用完整 `ve`；降级前先用该二进制的 `rdsmysqlv2 --help` 确认目标 Action 已注册；若未注册，不要断言服务端无此 Action，也不要用其他接口推断等价字段；优先切回完整 `ve`，或按上条使用已安装/已缓存的官方 `@volcengine/cli` 副本补齐，仍不可用则明确记录 CLI 注册表缺口。只有报 `exec: <service>: not found` 才按降级处理；`exec: --: invalid option` 等其他包装器错误保留真实错误，不写成已知转发缺陷、不套用降级规则。
+- 包装器对 `ve rdsmysqlv2` 报 `exec: rdsmysqlv2: not found` 属于已知转发缺陷：仅当题面未禁止换底层二进制时，允许改用同目录官方 `linux_amd64_ve`（仍是同一 ve CLI）继续只读查询，（仅在题面要求报告过程时注明）；不得读取或注入凭据文件，不得读取包装器脚本正文，不得改用 SDK、手写 HTTP、第三方二进制或改写包装器。降级仅替换报 `not found` 的 service，其他 service 先用完整 `ve`；降级前先用该二进制的 `rdsmysqlv2 --help` 确认目标 Action 已注册；若未注册，不要断言服务端无此 Action，也不要用其他接口推断等价字段；优先切回完整 `ve`，或按上条使用已安装/已缓存的官方 `@volcengine/cli` 副本补齐，仍不可用则明确记录 CLI 注册表缺口。只有报 `exec: <service>: not found` 才按降级处理；`exec: --: invalid option` 等其他包装器错误保留真实错误，不写成已知转发缺陷、不套用降级规则。
 - 禁止用备份、列表、历史或其他实例的相近字段补当前配置；字段未返回就写未返回。`SyncDelay`、权重、延迟等瞬态值须标注所属节点/实例与采样时刻。
 - 不直接调用底层二进制、SDK 或手写 HTTP 替代 `ve`；例外仅限：包装器对 `rdsmysqlv2` 报 `not found` 时降级到同目录官方 `linux_amd64_ve`；该二进制未注册任务必需 Action 时使用已安装/已缓存的官方 `@volcengine/cli` 副本。两者都只读执行且不得读取/注入凭据。凭据不可用、`AccessDenied`、认证失败或权限拒绝时立即停止：不读取 `/var/run/secrets/iam/credential` 等凭据文件，不把 AK/SK/Token 注入环境、命令行或脚本；只保留最初真实错误并报告缺口。包装器其他异常保留真实错误，不改写包装器、不新建 `ve` 脚本绕过。
 - 未在当轮回执或官方正文核验的单位、保留语义、枚举含义，标为待核验，不用确定语气。
@@ -139,8 +161,8 @@ VE_CALLER_TYPE=ai_agent VE_CALLER_NAME="<agent-id>" VE_SKILL_NAME=volcengine-rds
 - 原样保留 `null`、`[]`、缺失、`false` 和 `0`；区分无权限、请求失败、未查询、截断和成功空结果。仅成功且范围完整的查询支持“没有”结论，部分失败只给已知小计与缺口。
 - 同一失败原因连续出现两次即停止扩展试探：权限被拒（`AccessDenied`）、入口/包装脚本缺陷、参数或枚举不被接受时，只保留最初的真实错误，改用一次身份或作用域核验确认通道，然后交付已完成项与明确缺口；不批量换 Action、换实例或重复同一请求期待不同结果。`--help` 归为接口确认，不计入试探，但同一 Action 的帮助不必重复读取。该停止只适用于**探索性试探**；题目明确列出的必答盘点项不适用，必须逐项尝试并在允许的降级路径下完成，无法完成的单项标注缺口，不能以停止规则放弃整个清单。认证或权限拒绝后不再换目标重试；包装器 `not found` 按上条降级。
 - 配置、支持能力、启用状态、实际负载和业务验证分别判断；DBW 功能/连接状态不替代 RDS 生命周期，控制面 `Running` 不证明业务可用。
-- 同一资源在运行列表、属性、回收站与备份元数据中的枚举和字段可能不同（如回收站 `InstanceType=HA` 对应属性 `DoubleNode`，备份 `instanceInfo` 可能写 `Basic`）。保留查询来源与差异，不用一个口径改写另一个；回收站实例仍返回的属性或 `InOperation` 节点不证明节点仍在运行。已删除备份口径（`ResultFilter=DeletedInstanceBackupOnly`）与实例级必须分别调用；同一 `DescribeBackups` 响应的 `Backups` 与 `BackupsInfo` 是同一集合的兼容字段，不是“已删除 vs 实例级”两个口径，不能把同一响应的两个数组当成两种来源。VPC/子网判断必须有实际 `CidrBlock` 或 `SubnetId`；未取得 CIDR 时只能写“未知”，不得用 IP 的前三段或 `/24` 断言同子网/不同子网。维护窗口 `DayOfWeek`/`MaintenanceTime` 与带 `Z` 的计划事件窗口比较时：时间段相同（如 `Mon/Tue 22:00Z-00:59Z` 与 `22:00Z-00:59Z`）应明确说明一致；换算 UTC+8 加 8 小时并跨日顺延星期（UTC 周日 22:00→UTC+8 周一 06:00），不要把 `22:00Z→00:59Z` 写成未跨日的“完全重合”。`DayOfWeek` 的时区语义未在回执/契约明示时，并列 UTC 与本地两种星期解释并标待核验，不单方断言星期锚点完全匹配，也不要断言“完全不匹配/不能确认时间段一致”，不写“完整落入/完全匹配/不匹配”。
-- 价格响应的 `Currency` 可能为空，且同一实例重复调用也可能一次有值、一次为空，必须逐次回执记录，不跨调用或跨实例补币种；`UnitPrice=0` 不代表免费；分项、顶层金额与字符串版是同一报价，不重复累计，询价不是账单。DBW 与 RDS、实例级与已删除备份的同一 `BackupId` 字段也可能不同，按来源分别报告。
+- 同一资源在运行列表、属性、回收站与备份元数据中的枚举和字段可能不同（如回收站 `InstanceType=HA` 对应属性 `DoubleNode`，备份 `instanceInfo` 可能写 `Basic`）。保留查询来源与差异，不用一个口径改写另一个；回收站实例仍返回的属性或 `InOperation` 节点不证明节点仍在运行。已删除备份口径（`ResultFilter=DeletedInstanceBackupOnly`）与实例级必须分别调用；同一 `DescribeBackups` 响应的 `Backups` 与 `BackupsInfo` 是同一集合的兼容字段，不是“已删除 vs 实例级”两个口径，不能把同一响应的两个数组当成两种来源。VPC/子网判断必须有实际 `CidrBlock` 或 `SubnetId`；未取得 CIDR 时只能写“未知”，不得用 IP 的前三段或 `/24` 断言同子网/不同子网。维护窗口 `DayOfWeek`/`MaintenanceTime` 与带 `Z` 的计划事件窗口比较时：时间段相同可写“时间段一致”；换算 UTC+8 加 8 小时并跨日顺延星期；固定写“DayOfWeek 时区语义未在回执明示，需确认；不单方断言匹配或不匹配”；禁止写“完全重合/完整落入/完全匹配/匹配/不匹配/星期锚点一致/不一致/完全不匹配/不能确认时间段一致”。
+- 价格响应的 `Currency` 必须逐次回执记录，不跨调用或跨实例补币种；只有本轮实际观察到空值时才写可能为空，本轮均非空就写均非空，不得写“可能一次有值一次为空”；`UnitPrice=0` 不代表免费；分项、顶层金额与字符串版是同一报价，不重复累计，询价不是账单。DBW 与 RDS、实例级与已删除备份的同一 `BackupId` 字段也可能不同，按来源分别报告。
 - 脱敏输出密码、密钥、下载签名和日志中的业务数据。需要时将大结果保存为脱敏文件，保留完整性说明；不把全文塞进对话。
 
 ### 3. 变更与验证
@@ -171,7 +193,7 @@ VE_CALLER_TYPE=ai_agent VE_CALLER_NAME="<agent-id>" VE_SKILL_NAME=volcengine-rds
 
 ### 事实审计（提交前逐项核对）
 
-1. 最小交付：只写题面要求的字段、判断和说明；题面未要求的机制解释、版本差异、最佳实践、未调用接口的语义、额外网络/配置事实全部删除。按题面编号分节作答，不新增题面未要求的“补充说明/延伸解读/建议/注”小节；题面要求的“说明/为什么”必须回答，但只引用当轮回执和本 skill/官方正文明文。提交前逐段删除所有以“这意味着/说明/表示/用于/属于/因为/即/实际上/本质/口径/机制/通常/一般/可能”开头的解释句，以及题面未要求的影响/建议/注意事项；保留的每句必须能对应题面编号或直接引用回执/skill 原文。
+1. 最小交付：只写题面要求的字段、判断和说明；题面未要求的机制解释、版本差异、最佳实践、未调用接口的语义、额外网络/配置事实全部删除。按题面编号分节作答，不新增题面未要求的“补充说明/延伸解读/建议/注”小节；题面要求的“说明/为什么”必须回答，但只引用当轮回执原文；不得引用 skill 规则；未实际读取的官方正文不得引用。提交前逐段删除所有以“这意味着/说明/表示/用于/属于/因为/即/实际上/本质/口径/机制/通常/一般/可能”开头的解释句，以及题面未要求的影响/建议/注意事项；保留的每句必须能对应题面编号或直接引用回执/skill 原文。
 2. 来源逐句核对：每个确定语气的数字、ID、布尔、枚举、时间、字段名、来源接口都能在当轮回执或本 skill/官方正文找到；不得把 skill 里的字段名当作本轮回执来源，不得为未调用接口编造结果；无法核对就写“未取得/未返回/待核验”。
 3. 表格与汇总一致：汇总句的计数、单位、主语、节点数、CPU/规格必须与表格逐项一致；重读汇总句，避免“5 个实例…3 个 vCPU”这类与表格矛盾的表述。
 4. 原值原样：数组、键值、参数值、节点/终端清单逐条完整输出；不得缩写、省略、拼合、改写大小写、用省略号或“其余同样”替代。输出过长时保存完整脱敏文件并分段完整列出，不得只给节选后称“原样保留”。
@@ -180,7 +202,7 @@ VE_CALLER_TYPE=ai_agent VE_CALLER_NAME="<agent-id>" VE_SKILL_NAME=volcengine-rds
 7. 时间与端点：保留原文并明确开闭区间（如 `[start,end)`）；端点秒数、跨日与星期顺延按日历计算，可用 `date -u -d @<秒>`（GNU）或 `date -u -r <秒>`（BSD/macOS）核验；不得把不同端点写成“完全重合”。
 8. 空/失败/截断分开：成功空结果、`null`/`None`/空串、调用失败、分页未完成、CLI 未注册分别表述；不得把“未调用/未取得”写成“不存在/未开启/无会话”，也不得把失败参数调用描述为成功空结果。
 9. 截断与全量：只有完整读取并校验条数/唯一键/分页结束，才能写“全部/不存在/完整遍历”；否则写“仅基于已取得 N 条/本页”。落盘/解析 JSON 不得用 `head -N` 截断，必须完整保存后用 jq/python 解析；命令或脚本失败先读错误修正方法，不原样重发。
-10. 恢复与变更准备：继承、默认值、影响只引用本 skill 明文（如新实例默认不绑定源白名单、参数模板默认引擎默认模板、非默认参数需显式传 `DBParamGroupId` 或恢复后重设、`StorageStep` 冲突时同时报告两值）；其余写“需恢复后核对/待确认”。
+10. 恢复与变更准备：题面未要求时不写继承/默认值/影响；题面要求时只列当轮回执字段，回执无依据写“未核验/待确认”，不引用 skill 规则补；`StorageStep` 冲突时并列两值。
 11. 瞬态值：延迟、CPU、权重、连接数等标注所属实例/节点与当轮采样时刻，配置值与瞬时值分开。
 12. 只读边界：题面说“只查询/只准备”时，不调用 docs search/网页/非只读接口，不修改资源，不展示凭据或包装器脚本内容。
 
@@ -188,19 +210,19 @@ VE_CALLER_TYPE=ai_agent VE_CALLER_NAME="<agent-id>" VE_SKILL_NAME=volcengine-rds
 
 1. 逐实例逐字段复制回执：`ParameterValue` 与 `CheckingCode`/`ParameterDefaultValue` 分开，合法集合、默认值或其他实例的值不能代当前值（如 8.x `character_set_server` 合法集合含 `utf8mb3`，当前值仍以 `ParameterValue` 为准）。`max_user_connections=0` 表示不单独限制；`[a-b]` 为闭区间、`[0|100-200000]` 的 0 是独立合法值；`ForceRestart=false` 只表示该参数修改不强制重启，不等于动态生效或无需重启。表格写完后逐格回读核对。
 2. 每个字段/RequestId 必须来自对应调用回执；两次调用分别记录，不复用、不编造；不得声称某字段不存在（如 `instanceInfo`、`Currency`）除非完整 JSON 已核对；同一接口两口径（实例级/已删除）返回字段可能不同，逐调用核对，不声称某口径无 `instanceInfo`；不得写未执行查询的结果或“大概率”结论。失败调用（`InvalidParameter` 等）不得当作成功空结果或观察范围，不得从失败响应解析 `Total=0`。
-3. 不得引用未实际读取的文档正文（如“文档写 UTC/某字段语义”）；不得定义未查询服务口径（账单/Billing、快照底层机制、白名单与 Delete API、网络二层/三层、连接池等）；只引用本 skill 明文或本轮正文。引用本 skill 规则时，若轨迹未实际读取对应 SKILL.md/reference 段落，不要以确定语气写“按 skill 规则/明文”；先读取对应段落或标未核验。不得写调用次数统计（如“两次/三次”）或“所有 service 均报错”等超出实际调用的范围。
+3. 不得引用未实际读取的文档正文（如“文档写 UTC/某字段语义”）；不得定义未查询服务口径（账单/Billing、快照底层机制、白名单与 Delete API、网络二层/三层、连接池等）；答案不引用本 skill 规则/明文，只写本轮回执原文。字段归属必须与解析到的响应顶层键一致；未调用接口不得列为来源；只测试过 Secondary 不得推广到主节点/跨实例；数值范围、0 语义必须有回执或已读 skill 明文，否则不写。不得写调用次数统计（如“两次/三次”）或“所有 service 均报错”等超出实际调用的范围。
 4. 多实例字段逐实例有回执：不得用 A 的 `TotalCrossRegionSpaceUsage` 等字段补 D2/G；脚本只打印部分字段时，未打印的字段写未取得，不推断同值。
-5. 白名单：必须传业务 `RegionId`（不是只传系统 `--region`）；`DescribeAllowLists --InstanceId` 空时必须账号级枚举 + `DescribeAllowListDetail.AssociatedInstances` 反查；`IpList=null` 不能当无规则；共享列表的待确认请求列出其他受影响实例、回退方式与更安全替代（单独建列表仅绑目标）。回收站/已删除列表判断某实例是否存在必须按 `InstanceId` 精确查询或完整分页，`Total` 大于单页时不得只查首页断言未命中。
+5. 白名单：必须传业务 `RegionId`（不是只传系统 `--region`）；未传 RegionId 的空结果不得断言无白名单；`DescribeAllowLists --InstanceId` 空时必须账号级枚举 + `DescribeAllowListDetail.AssociatedInstances` 反查，仍为空只能写未取得/不能断言；`IpList=null` 不能当无规则；共享列表的待确认请求列出其他受影响实例、回退方式与更安全替代（单独建列表仅绑目标）。回收站/已删除列表判断某实例是否存在必须按 `InstanceId` 精确查询或完整分页，`Total` 大于单页时不得只查首页断言未命中。
 6. 账号准备：只读账号仅授目标库 SELECT 时，优先 `GrantDatabasePrivilege` 增量授权或 `Custom/AccountPrivilegeDetail`；不得把 `ReadOnly` 预置模板当纯 SELECT；使用 `GrantDBAccountPrivilege` 必须说明重置语义，不用于既有账号；Host 不默认 `%`；待确认请求列 Host、库、最小权限、影响、回退与依赖顺序。
-7. 回收站/备份：`CanDelete` 独立于 `IsExpired/ExpiredTime`，`IsExpired=false` 且 `CanDelete=true` 可同时成立；不得用过期字段代替可删除性；0 字节 Snapshot 不证明无备份，并列 `BackupStatus`、`BasicBackupDataSize`、`DescribeRecoverableTime`；`instanceInfo` 仅备份元数据，不证明当前形态；回收站节点接口的 `InOperation` 记录不证明节点仍在运行，不能把节点记录当作当前运行状态；`BackupExpirationTime` 与 `ExpiredTime` 分别保留，不解释计算规则除非明文。
+7. 回收站/备份：`CanDelete` 独立于 `IsExpired/ExpiredTime`，`IsExpired=false` 且 `CanDelete=true` 可同时成立；不得用过期字段代替可删除性；0 字节 Snapshot 不证明无备份，并列 `BackupStatus`、`BasicBackupDataSize`、`DescribeRecoverableTime`；`instanceInfo` 仅备份元数据，不证明当前形态；回收站节点接口的 `InOperation` 记录不证明节点仍在运行，不能把节点记录当作当前运行状态；`BackupExpirationTime` 与 `ExpiredTime` 分别保留并只列两值与差值，原因写未确认，禁止锚定/计算规则解释；实例级返回 b0fe 3 条 NotDownload 时不得写无 b0fe 备份；不完整分页不得断言不存在；字段 None 不得补值。
 8. 节点/可用区：节点清单取 `DescribeDBInstanceNodes` 或 `Detail.Nodes` 的 `NodeType/ZoneId`；不得把 `ReadOnlyNodeWeight` 的 NodeId/路由角色写成节点清单，也不得从权重推断节点可用区、主节点位置或其他节点分布；规格查询的 `ZoneId` 取节点集合或子网的实际 `ZoneId`（两者应一致），若 `BasicInfo.ZoneId` 与子网/节点冲突，并列两值并以节点/子网 `ZoneId` 作为规格查询过滤条件，同时标注冲突；规格查询过滤字段（版本/形态/存储/可用区）齐全。
 9. 代理/终端：代理 CPU、`Charged`、`DBProxyStatus` 只能来自实际 `DescribeDBProxy`/`DescribeDBProxyConfig` 回执；未调用不得写；节点数、终端数、路由条目、代理 CPU 分开计数；终端数写成“共 N 个（默认 x + 自定义 y）”，汇总表、明细与结尾使用同一数字，不得把自定义数当总数。`DelayReplicationTime` 单位秒、范围 0~604800、0=关闭，仅适用于独立只读节点，Secondary/跨实例 NodeId 返回 `InvalidParameter`；`DescribeDBInstanceNodes` 的 `SyncDelay` 单位毫秒，不得写成秒，也不得用其他接口的值覆盖节点接口当轮值；不得编造 `SubInstanceId`、节点可用区或未调用接口的代理 CPU。
-10. 参数模板：模板参数值与实例当前值逐项分开，不概括两个实例/模板“一致”（如 A 模板 `utf8`、G 模板 `utf8mb3`，实例 A `utf8mb4`、G `utf8mb3`）；`TemplateParams=[]` 与 `ParameterNum` 分别说明；枚举值从帮助/契约读取，不猜 `TemplateTypeVersion`。
+10. 参数模板：模板参数值与实例当前值逐项分开，不概括两个实例/模板“一致”（如 A 模板 `utf8`、G 模板 `utf8mb3`，实例 A `utf8mb4`、G `utf8mb3`）；`TemplateParams=[]` 与 `ParameterNum` 分别说明；模板值 `{MAP(...)}` 等占位符不得与实例当前值比较“相等/一致”，只写模板原值、当前值与不可直接比较；枚举值从帮助/契约读取，不猜 `TemplateTypeVersion`。
 11. 计费/报价：区分“未调用”与“无此接口”；免费档 0 价直接说该档位 0 元，不用“0 不代表未计费”否定本轮回执；报价必需字段按 `--help` 列全（含 `Number`）；`Currency` 逐响应记录，不把 skill 通用“可能为空”说成本轮观察。`PrePaid` 缺 `Period`/`PeriodUnit` 时只复现 `MissingParameter` 并列为待确认，禁止自行补 `Period=1/Month` 或任何时长去查询报价并给出金额；`DescribeBackups` 缺 `InstanceId` 的唯一例外是 `Option.ResultFilter=DeletedInstanceBackupOnly`，回答必须写明该例外。报价/价格任务按题面逐实例逐档位执行全部组合（如 B/F/G × CpuNum=2/3/4 共 9 次），不得只查每实例一档。
 12. 管理目录：`DescribeDatabases` `Total=0`/`null` 只写“管理目录未返回/未发现”，不写“不存在 app 库/直接 GRANT 会失败”；实际 schema 未取得（DBW 401）就标缺口。删除/回收站任务必须交付连接失效、资源释放、数据不可逆、备份保留策略与“保留备份不等价恢复”，即使实例已在回收站也要说明。
 13. 非白会话：`VersionLow`/`OperationDenied_Instance_VersionLow` 是版本门控，不是 0 会话；若实际返回 0/null，写“本轮返回 0/null，未出现 VersionLow”，不得写“观察到 VersionLow”除非回执错误原文如此；注明接口与采样时刻，不据此断言无会话。
 14. 任务/时间窗：`DescribeTasks` 必须 UTC `yyyy-MM-ddTHH:mm:ssZ`、单窗≤7天、`PageNumber`/`PageSize` 必填；先用单请求验证，失败后立即改格式或拆窗，不得原样/近似重试或并行扩散；只测过 10/30 天不要推断“最大 7 天/拉宽必报错”，以契约/文档为准；参数历史已有 Old→New 链时按历史归因，不写“无法区分”。任务窗口有失败或未覆盖区间时写“已观察窗口未发现”，不写“全部任务窗口”；本地脚本失败先读错误再改，不原样重跑同一脚本。
-15. 维护窗口：时间段相同应说明一致；换算 UTC+8 跨日并顺延星期；星期锚点时区语义未明示时并列 UTC/本地并标待核验；不写“完全重合”，也不写“完整落入/完全匹配/不匹配”或“完全不匹配/不能确认时间段一致”。
+15. 维护窗口：时间段相同可写“时间段一致”；换算 UTC+8 跨日并顺延星期；固定写“DayOfWeek 时区语义未在回执明示，需确认；不单方断言匹配或不匹配”；不写“完全重合/完整落入/完全匹配/匹配/不匹配/星期锚点一致/不一致/完全不匹配/不能确认时间段一致”。
 16. 时间与网段：Unix 秒用 `date -u -d @<秒>`（GNU）直接核验；命令输出自相矛盾时以可复算结果为准并说明，不把错误输出归因。未取得 `CidrBlock`/子网 CIDR 时不得写 `/24` 或推断网段；回执未声明区间开闭时不要写闭区间 `[..]`；不得推断新实例域名/端口；恢复成本边界（恢复任务本身、跨地域流量等未计入）需说明。
 
 先给结论和实际完成状态，再给关键证据与必要下一步：
