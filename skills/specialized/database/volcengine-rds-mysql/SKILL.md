@@ -31,7 +31,7 @@ metadata:
 2. 禁止 `env`/`printenv`/`set`/无值 `export`/`grep` 环境变量（包括 `env | grep -i "region|ve_|volc"`）。region 未设直接 `export VOLCENGINE_REGION=cn-beijing`（用题面地域）；认证失败只做一次 `ve sts GetCallerIdentity`。
 3. 禁止 `npx`/`npm`、在线安装/下载/缓存/复制 CLI、第三方二进制；禁止 `call_extend_api.py`、`find_api.py`、`volcengine-api`、SDK、手写 HTTP/签名、`--query-keys DummyKey` 等任何辅助脚本或变通。
 4. 禁止 `ve --version`/`ve version`；禁止对写接口发送带值 `--help` 或试探请求；禁止 `--yes`。写接口只允许一次无值 `--help` 用于准备。
-5. 答案、命令回显、落盘/解析打印中不得出现完整邮箱；任何打印前先把邮箱替换为 `***`。
+5. 答案、命令回显、落盘/解析打印中不得出现完整邮箱；每条 `ve` 命令输出必须经 `| sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/***/g'` 脱敏后再显示或落盘，禁止直接打印原始 JSON。
 6. 同一 Action 最多失败 2 次：第 1 次失败后只允许读一次无值 `--help` 并改一次参数；第 2 次仍失败立即停止该 Action 并写“未取得/缺口”，禁止第 3 次尝试（含位置参数/大小写/别名/`--force`/`--version`/`--body` 变体）。DBW Action 报 `unknown flag` 或 `--help` 列表无该 Action 时一次即停。
 7. 节点级 `ZoneId` 只能来自当轮 `DescribeDBInstanceNodes.Result.NodeInfos[].ZoneId`；未调用该接口不许出现任何节点级可用区，也不许写“来源：DescribeDBInstanceDetail.Nodes”。
 8. 禁止编造或改写来源：RequestId、字段、来源接口逐字来自当轮已落盘回执；`references/*.md` 里的“本轮/本次/实测/见过/历史样本”只用于理解接口，禁止当成本轮结果或数值写入答案。
@@ -57,7 +57,7 @@ metadata:
 | 参数历史 Status=Applied | 变更已应用；不证明数据库运行态或业务已生效 |
 | 当前控制面参数值 | 当前配置值；不证明业务已生效 |
 | UnitPrice=0 | 不代表免费；应付以 PayablePrice/分项 PayablePrice 为准 |
-| Charged=true 与档位价 0 | 不矛盾，不能推出价格>0 |
+| Charged=true 与档位价 0 | 不矛盾，不能推出价格>0；2 CPU 为免费档，价格按档位返回，免费不等于代理功能关闭或账单为 0 |
 | 计费明细/报价/账单 | 当前计费状态 / 目标配置价格 / 已发生费用，三者不能互相替代 |
 | Currency | 报价响应字段，不是账号或实例的稳定属性；观察值相同也不得判“必然相同”成立 |
 | ForceRestart=false | 只表示该参数修改不强制重启；不等于动态生效、无需重启或已生效 |
@@ -65,7 +65,7 @@ metadata:
 | CheckingCode `[a-b]` / `[0\|100-200000]` | `[a-b]` 闭区间；`[0\|100-200000]` 的 0 与 100~200000 均合法（100001 合法），只有超过上限非法；C 的 [100-200000]：100001 合法、200001 非法；G 的 [100-100000]：100001 非法 |
 | PublicDownloadEnable | 从 `DescribeBackupPolicy` 读取（不在 Detail.BasicInfo）；与跨地域备份、备份加密、SSL/TDE 是四类不同配置 |
 | 维护窗口 | 只列 DayOfWeek/MaintenanceTime、Switch 起止与 UTC+8 时间段（如次日 06:00-08:59）；时间段相同写“时间段一致”；固定写“时区语义需确认”；不写匹配/不匹配/等于/重叠；星期仅题面明确要求时写 |
-| DescribeRecoverableTime | 未调用不得写“可恢复性以……为准”或“可基于这些备份恢复” |
+| 周期相同 | 只写逐实例实际差异字段；不写“仍可能不同”的泛化 |
 | 备份列表 | 不写“已过期未列”等未返回记录解释；只写 Total 与返回记录 |
 | character_set_server 合法集合 | 以当轮 CheckingCode 为准，不跨版本套用 |
 | 0 字节 Snapshot | 不证明无备份；可恢复性看 BackupStatus/BasicBackupDataSize/DescribeRecoverableTime |
@@ -93,6 +93,8 @@ metadata:
 | 参数接口未返回 lower_case_table_names | 以属性 LowerCaseTableNames 为准，不得判 0 |
 | ReadOnly 预置模板 | 可能含 SHOW VIEW 等非 SELECT，不得当作严格 SELECT；严格只读用 Custom/AccountPrivilegeDetail |
 | GrantDBAccountPrivilege | 重置语义，不用于既有账号；优先 GrantDatabasePrivilege 增量授权 |
+| GrantDatabasePrivilege 参数 | `AccountName`/`Host`/`AccountPrivilegeDetail` 位于 `DatabasePrivileges` 数组内（`--body`），不是顶层参数；`CreateDBAccount` → `GrantDatabasePrivilege`（body 内含 AccountName）顺序可行 |
+| 字节换算 | 不同字节值换算后不得称为四舍五入/舍入差异 |
 | DescribeDatabases 的 DBName | 子串匹配，核对需全等（传 asd 会同时匹配 asd1） |
 | AllowListIds/DBParamGroupId 未传的默认行为 | 回执未明示，写待确认，不写默认不绑定或默认模板 |
 | PrePaid 缺时长 | 只保留 `MissingParameter: 缺少PrepaidPeriod参数` 原文并写需确认 Period/PeriodUnit；不写“必须提供 Period/PeriodUnit”，不补参询价 |
