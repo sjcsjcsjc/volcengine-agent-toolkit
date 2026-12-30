@@ -33,9 +33,12 @@ def redact(obj):
 
 def main():
     if len(sys.argv) < 2:
-        raise SystemExit("usage: redact.py <input.json> [output.json]")
-    with open(sys.argv[1], "r", encoding="utf-8") as fh:
-        data = json.load(fh)
+        raise SystemExit("usage: redact.py <input.json|-> [output.json]")
+    if sys.argv[1] == "-":
+        data = json.load(sys.stdin)
+    else:
+        with open(sys.argv[1], "r", encoding="utf-8") as fh:
+            data = json.load(fh)
     redacted = redact(data)
     text = json.dumps(redacted, ensure_ascii=False, indent=2)
     if len(sys.argv) >= 3:

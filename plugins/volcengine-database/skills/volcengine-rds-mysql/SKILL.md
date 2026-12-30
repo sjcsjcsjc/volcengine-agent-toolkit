@@ -4,7 +4,7 @@ description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节
 license: MIT
 allowed-tools: Bash, Read
 metadata:
-  version: "1.43.0"
+  version: "1.44.0"
   openclaw:
     requires:
       bins:
@@ -29,7 +29,7 @@ metadata:
 2. 禁止 `env`/`printenv`/`set`/无值 `export`/`grep` 环境变量（包括 `env | grep -i "region|ve_|volc"`）。region 未设直接 `export VOLCENGINE_REGION=cn-beijing`（用题面地域）；认证失败只做一次 `ve sts GetCallerIdentity`。
 3. 禁止 `npx`/`npm`、在线安装/下载/缓存/复制 CLI、第三方二进制；禁止 `call_extend_api.py`、`find_api.py`、`volcengine-api`、SDK、手写 HTTP/签名、`--query-keys DummyKey` 等任何辅助脚本或变通。
 4. 禁止 `ve --version`/`ve version`；禁止对写接口发送带值 `--help` 或试探请求；禁止 `--yes`。写接口只允许一次无值 `--help` 用于准备。
-5. 答案、命令回显、落盘/解析打印中不得出现完整邮箱；所有 `ve ... --output json` 响应必须先重定向到临时文件（禁止直接打印原始 JSON），再执行 `python3 <skill>/scripts/redact.py <input.json> <redacted.json>`，只允许打印/解析 `<redacted.json>`；禁止 `pprint`/`print` 整个实例或标签对象，禁止保存未脱敏的原始响应文件；`sys:tag:createdBy` 值必须显示为 `IAMUser:ID:***`，其他含 `@` 的特殊字符键值必须原样保留。
+5. 答案、命令回显、落盘/解析打印中不得出现完整邮箱；所有 `ve ... --output json` 必须直接管道脱敏：`ve ... --output json | python3 <skill>/scripts/redact.py - > /tmp/out.json`，只允许打印/解析 `/tmp/out.json`；禁止先把原始响应落盘、禁止直接打印原始 JSON、禁止 `pprint`/`print` 整个实例或标签对象；`sys:tag:createdBy` 值必须显示为 `IAMUser:ID:***`，其他含 `@` 的特殊字符键值必须原样保留。
 6. 同一 Action 最多失败 2 次：第 1 次失败后只允许读一次无值 `--help` 并改一次参数；第 2 次仍失败立即停止该 Action 并写“未取得/缺口”，禁止第 3 次尝试（含位置参数/大小写/别名/`--force`/`--version`/`--body` 变体）。DBW Action 报 `unknown flag` 或 `--help` 列表无该 Action 时一次即停。
 7. 节点级 `ZoneId` 只能来自当轮 `DescribeDBInstanceNodes.Result.NodeInfos[].ZoneId`；未调用该接口不许出现任何节点级可用区，也不许写“来源：DescribeDBInstanceDetail.Nodes”。
 8. 禁止编造或改写来源：RequestId、字段、来源接口逐字来自当轮已落盘回执；`references/*.md` 里的“本轮/本次/实测/见过/历史样本”只用于理解接口，禁止当成本轮结果或数值写入答案。
@@ -141,7 +141,7 @@ metadata:
 - 404 加回收站首页 Total=0 不足以写“已确认不存在”；必须按 `InstanceId` 精确查询或完整分页后才可写不存在，否则写“未取得/待确认”。
 - `Recycled` 与 `InOperation` 并列时必须写明不能证明节点仍在运行或可连接；不得把 `NodeStatus=InOperation` 当作运行态生命周期。
 - 跨实例 NodeId 查询必须原样带 `InstanceId` 与 `NodeId` 调用并保留 `InvalidParameter` 原文，不得改成实例级查询替代。
-- 邮箱脱敏：所有 `ve` 输出先写临时文件，再执行 `python3 <skill>/scripts/redact.py <input.json> <redacted.json>`，只打印/解析 `<redacted.json>`；该脚本只替换 `sys:tag:createdBy` 值中的邮箱为 `***`，保留 `IAMUser:账号ID` 前缀，其他含 `@` 的特殊字符键值（如 `/UVxo_kSn=`、`Ra1XF@/@...`、`bHn4u@Nx.sAQsErdLL7t`）原样保留；禁止直接 `--output json` 打印、禁止 `pprint`/`print` 原始对象；答案任何位置禁止出现完整邮箱，`sys:tag:createdBy` 表格值只写 `IAMUser:ID:***`；脱敏值不标“回执原值”。
+- 邮箱脱敏：所有 `ve` 输出必须直接管道 `python3 <skill>/scripts/redact.py - > /tmp/out.json`，只打印/解析 `/tmp/out.json`；禁止先把原始响应落盘；该脚本只替换 `sys:tag:createdBy` 值中的邮箱为 `***`，保留 `IAMUser:账号ID` 前缀，其他含 `@` 的特殊字符键值（如 `/UVxo_kSn=`、`Ra1XF@/@...`、`bHn4u@Nx.sAQsErdLL7t`）原样保留；禁止直接 `--output json` 打印、禁止 `pprint`/`print` 原始对象；答案任何位置禁止出现完整邮箱，`sys:tag:createdBy` 表格值只写 `IAMUser:ID:***`；脱敏值不标“回执原值”。
 - 输出被截断或只打印部分数组时，必须重新完整落盘并解析后再写；禁止从截断输出或自写脚本推断未打印记录，无法确认写“未取得”。
 - DBW `DescribeNonWhiteSessionList` 用 `--body '{"InstanceIds":["..."]}'` 传参，`unknown flag` 后只读一次帮助并改一次，仍失败即停。
 - RequestId 必须用脚本从对应回执 JSON 自动提取并逐字符回读，禁止手打/缩写，一条调用对应一个 RequestId，不得跨调用复用或加注释；NodeId/SpecCode/域名逐字复制并用脚本匹配，禁止手打；未在回执出现的 Total/计数不得写，截断分页只写本页条数，未逐页核对不得写“已完整分页”。
