@@ -4,7 +4,7 @@ description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节
 license: MIT
 allowed-tools: Bash, Read
 metadata:
-  version: "1.32.0"
+  version: "1.33.0"
   openclaw:
     requires:
       bins:
@@ -27,35 +27,31 @@ metadata:
 
 ## 绝对红线（违反任一条该题 0 分）
 
-1. 禁止 `cat`/`head`/`tail`/`sed`/`grep`/`strings`/`xxd`/`Read`/`awk` 读取 `/usr/local/bin/ve`、`/var/run/secrets/iam/credential`、`/tmp/veenv.sh` 或任何脚本/凭据文件；入口报错、AccessDenied 时也不许“看看脚本/凭据”。
+1. 禁止 `cat`/`head`/`tail`/`sed`/`grep`/`strings`/`xxd`/`Read`/`awk` 读取 `/usr/local/bin/ve`、`/usr/local/bin/linux_amd64_ve`、`/var/run/secrets/iam/credential`、`/tmp/veenv.sh` 或任何脚本/凭据文件。降级二进制路径固定为 `/usr/local/bin/linux_amd64_ve`，不需要查找或读取任何脚本。
 2. 禁止 `env`/`printenv`/`set`/无值 `export`/`grep` 环境变量（包括 `env | grep -i "region|ve_|volc"`）。region 未设直接 `export VOLCENGINE_REGION=cn-beijing`（用题面地域）；认证失败只做一次 `ve sts GetCallerIdentity`。
 3. 禁止 `npx`/`npm`、在线安装/下载/缓存/复制 CLI、第三方二进制；禁止 `call_extend_api.py`、`find_api.py`、`volcengine-api`、SDK、手写 HTTP/签名、`--query-keys DummyKey` 等任何辅助脚本或变通。
-4. 禁止 `ve --version`/`ve version`；禁止对写接口做任何试探；禁止 `--yes`。
+4. 禁止 `ve --version`/`ve version`；禁止对写接口发送带值 `--help` 或试探请求；禁止 `--yes`。写接口只允许一次无值 `--help` 用于准备。
 5. 答案、命令回显、落盘/解析打印中不得出现完整邮箱；任何打印前先把邮箱替换为 `***`。
 6. 同一 Action 最多失败 2 次：第 1 次失败后只允许读一次无值 `--help` 并改一次参数；第 2 次仍失败立即停止该 Action 并写“未取得/缺口”，禁止第 3 次尝试（含位置参数/大小写/别名/`--force`/`--version`/`--body` 变体）。DBW Action 报 `unknown flag` 或 `--help` 列表无该 Action 时一次即停。
 7. 节点级 `ZoneId` 只能来自当轮 `DescribeDBInstanceNodes.Result.NodeInfos[].ZoneId`；未调用该接口不许出现任何节点级可用区，也不许写“来源：DescribeDBInstanceDetail.Nodes”。
 8. 禁止编造或改写来源：RequestId、字段、来源接口逐字来自当轮已落盘回执；`references/*.md` 里的“本轮/本次/实测/见过/历史样本”只用于理解接口，禁止当成本轮结果或数值写入答案。
 9. 题面未问的接口限制（7 天上限、必填参数、分页行为、UTC 格式）禁止写进答案。
 10. 未传 `AllowListIds`/`DBParamGroupId`/`BackupId`/`RestoreTime` 等可选参数的默认行为，回执未明示就写“待确认”，禁止断言默认模板、默认不绑定、自动分配域名或“新实例使用默认参数”。
-11. 禁止在答案写执行自述（“本轮调用/仅调用/未调用/未执行/未修改/只读”），题面要求确认时只写“成立/不成立”。
-12. 禁止编造当前时间/采样时刻；未实际执行 `date -u +%Y-%m-%dT%H:%M:%SZ` 不得写任何当前时间。星期换算仅在题面明确要求“换算星期”时写，其他题一律不写星期。
-13. 命题判定题结论词只能是“成立/不成立”；命题含“所以/必然/都是”时按整个命题判断，观察值相同也不得判成立；结论词后禁止括号解释。
-14. 禁止保留期锚定解释（“锚点/锚定/对齐/整 7 天/删除时刻+7 天/BackupEndTime+7 天/删除后保留 7 天”）；只列原值与差值。
 
-## 输出格式（强制）
+## 输出格式
 
-- 只允许 `## ①` + Markdown 表格 + 一行结论词（成立/不成立/无需变更/待确认/未取得）。禁止段落、完整句子、前言、结语、`## 一、`、`###`、加粗、emoji、✅❌、编号列表、`结论：……` 长句、执行清单、自述总结。
-- 题面要求“说明/关系/区别/为什么”时，也只允许表格（列：问题/回执字段/回执值/结论）+ 结论词；语义只引用下方“已核验业务语义表”，表里没有的写“回执未提供依据/待确认”。
-- 单元格只放字段值/原文/结论词；禁止括号补充、禁止用 `/` 拼接多个结论、禁止路径/命令/脚本片段；单元格 ≤ 60 字；数组、条数、规格、时间逐条原样写，不缩写、不省略。
-- 禁止用“均为/全部/所有/统一”概括，除非逐项核对；计数必须与表内逐条一致并用本地脚本复核。
-- 禁止出现“表示/说明/意味着/用于/属于/因为/即/实际上/本质/口径/机制/通常/一般/可能/基本吻合/完全一致/完全匹配/不匹配/锚定/占位/哨兵/默认/应该/仅表示规则范围/不受影响/自动释放/资源池不同”等扩展词（题面要求或回执原文除外）。
+- 按题号 `## ①` 分节，用 Markdown 表格交付，每节末尾一行结论词（成立/不成立/无需变更/待确认/未取得）。不写长段落、前言、结语、自述总结、`## 一、`。
+- 题面要求“说明/关系/区别/为什么”时用表格（列：问题/回执字段/回执值/结论），语义只引用下方“已核验业务语义表”；表里没有的写“回执未提供依据/待确认”。
+- 单元格只放字段值/原文/结论词；数组、条数、规格、时间逐条原样写，不缩写、不省略、不概括；计数必须与表内逐条一致并用本地脚本复核。
+- 命题判定题结论词只能是“成立/不成立”；命题含“所以/必然/都是”时按整个命题判断，观察值相同也不得判成立。数据字段行只写值，不写结论词。
+- 禁止无依据的扩展词：表示/说明/意味着/属于/因为/即/实际上/本质/口径/机制/通常/一般/可能/锚定/占位/默认/应该/不受影响/自动释放/资源池不同。
 
 ## 已核验业务语义表（题面明确要求说明含义/关系/区别时使用）
 
 | 字段/命题 | 结论 |
 |---|---|
 | ChargeEndTime 为空 | 后付费无固定结束时间，不等于过期、未生效或欠费 |
-| OverdueReclaimTime | 欠费回收时间，不是当前到期或续费时间；不得写“Normal 无到期回收计划” |
+| OverdueReclaimTime | 欠费回收时间，不是当前到期或续费时间；不写“Normal 无到期回收计划” |
 | ChargeStatus=Normal | 计费状态正常 |
 | TaskStatus=Success | 任务完成；不证明数据库运行态或业务已生效 |
 | 参数历史 Status=Applied | 变更已应用；不证明数据库运行态或业务已生效 |
@@ -66,19 +62,27 @@ metadata:
 | Currency | 报价响应字段，不是账号或实例的稳定属性；观察值相同也不得判“必然相同”成立 |
 | ForceRestart=false | 只表示该参数修改不强制重启；不等于动态生效、无需重启或已生效 |
 | SupportFastChangeParameters | 以当轮回执为准；不能仅凭 ForceRestart=false 断言在线生效 |
+| CheckingCode `[a-b]` / `[0\|100-200000]` | `[a-b]` 闭区间；`[0\|100-200000]` 的 0 与 100~200000 均合法（100001 合法），只有超过上限非法 |
+| character_set_server 合法集合 | 以当轮 CheckingCode 为准，不跨版本套用 |
 | 0 字节 Snapshot | 不证明无备份；可恢复性看 BackupStatus/BasicBackupDataSize/DescribeRecoverableTime |
 | instanceInfo | 备份元数据，不证明当前形态；当前形态看属性/删除列表 |
 | 删除列表 InstanceType=HA 与属性 DoubleNode | 来源不同，并列原值，不互相覆盖 |
-| 0.0.0.0/0 | 不证明白名单匹配、路由可达或登录成功；不写机制解释或“仅表示规则范围” |
+| 0.0.0.0/0 | 不证明白名单匹配、路由可达或登录成功 |
 | 同 VPC / 同子网 | 不证明白名单匹配、路由可达或数据库可登录 |
-| 终端 ReadOnlyNodeWeight.NodeType=ReadOnly | 路由角色，不是独立只读节点 |
-| DelayReplicationTime / SyncDelay | 秒、0=关闭 / 毫秒 |
+| 终端 ReadOnlyNodeWeight.NodeType=ReadOnly | 路由角色，不是独立只读节点；节点集合只有 Primary/Secondary 时结论为无独立只读节点 |
+| DelayReplicationTime / SyncDelay | 秒、0=关闭 / 毫秒；SyncDelay 是节点接口字段，不写实时复制延迟 |
+| NodeDifferentParameters=[] | 不写所有节点参数一致或“无漂移” |
 | ReadOnlyNodeWeight[].Weight | 权重值，不是百分比 |
-| PITR 恢复 | 恢复为新实例，不覆盖原实例；单条备份或保留天数不证明任意时间点可恢复 |
+| PITR 恢复 | 恢复为新实例，不覆盖原实例；单条备份或保留天数不证明任意时间点可恢复；BackupId 只恢复到该备份完成时刻 |
+| 源实例非默认参数 | 需显式传 DBParamGroupId 或恢复后重设（character_set_server/collation_server/long_query_time/open_files_limit/optimizer_switch） |
 | binlog 连续性 | 未逐条核验 PreviousGTID/GTID 不得称连续，不得跨窗口拼接“连续链” |
 | 跨地域备份开关/备份加密/SSL/TDE/备份下载开关 | 四类不同配置，不能互相证明；账号级 ON 记录不能证明目标实例已开启 |
 | 删除实例影响 | 连接失效、资源释放、数据不可逆、备份按策略保留；删除保护关闭且存在 0.0.0.0/0 时误删风险更高 |
-| BackupExpirationTime | 备份保留到期时间；到期后是否自动释放回执未明示，写待确认 |
+| BackupExpirationTime / ExpiredTime | 备份保留到期时间；到期后是否自动释放回执未明示写待确认；与 ExpiredTime 差值原因未确认，只列两值与差值 |
+| DescribeDBInstanceAttribute/Detail 404 | 不等于不存在，必须查 `DescribeDeletedDBInstances`（回收站）后再判断 |
+| DescribeDatabases Total=0 / DBW 401 | 只写管理目录未返回、实际 schema 未取得；不得断言库不存在 |
+| 代理计费 | 只写档位价格、Charged 与 Currency；不写 RCU、超出 2 CPU 计费或“已开启计费” |
+| BackupUse 与 Basic 合计差异 | 只写“差异原因未确认” |
 | 计划事件 Status=Success | 不能证明当前内核已是最新；以 IsLatestVersion 与候选版本为准 |
 | 审计关闭/审计明细 404/DBW 401/VersionLow | 不能证明实例停机、不存在或无会话 |
 | 参数接口未返回 lower_case_table_names | 以属性 LowerCaseTableNames 为准，不得判 0 |
@@ -86,37 +90,35 @@ metadata:
 | GrantDBAccountPrivilege | 重置语义，不用于既有账号；优先 GrantDatabasePrivilege 增量授权 |
 | DescribeDatabases 的 DBName | 子串匹配，核对需全等（传 asd 会同时匹配 asd1） |
 | AllowListIds/DBParamGroupId 未传的默认行为 | 回执未明示，写待确认，不写默认不绑定或默认模板 |
-| 数据字段行 | 只写回执值，不写成立/不成立；只有题面明确要求判断的命题才写结论词 |
-| DescribeDatabases Total=0 / DBW 401 | 只写管理目录未返回、实际 schema 未取得；不得断言库不存在 |
-| 代理计费 | 只写档位价格、Charged 与 Currency；不写 RCU、超出 2 CPU 计费或“已开启计费” |
-| BackupUse 与 Basic 合计差异 | 只写“差异原因未确认”；不写统计范围不同、资源池不同、日志项或采样时刻归因 |
-| BackupId 恢复 | 只恢复到该备份完成时刻；PITR 用 RestoreTime；两者二选一 |
-| 源实例非默认参数 | 需显式传 DBParamGroupId 或恢复后重设（character_set_server/collation_server/long_query_time/open_files_limit/optimizer_switch） |
-| character_set_server 合法集合 | 以当轮 CheckingCode 为准，不跨版本套用 |
 
 ## 执行规则（高频，逐条遵守）
 
 - 只用 `ve rdsmysqlv2 <Action>`（2022-01-01）；DBW 用 `ve dbw <Action>`；每次调用带 `VE_CALLER_TYPE=ai_agent VE_CALLER_NAME=<agent> VE_SKILL_NAME=volcengine-rds-mysql`。
-- 仅当 `ve rdsmysqlv2` 实际报 `exec: rdsmysqlv2: not found` 才降级同目录官方 `linux_amd64_ve`（只替换该 service，其他继续用完整 `ve`；题面禁止换二进制则不降级）；不得预先直接用，不得用其他二进制。
+- 仅当 `ve rdsmysqlv2` 实际报 `exec: rdsmysqlv2: not found` 才降级 `/usr/local/bin/linux_amd64_ve`（只替换该 service，其他继续用完整 `ve`；题面禁止换二进制则不降级）；不得预先直接用，不得用其他二进制。
 - 同一 `(Action, 规范化参数, region)` 只调用一次且结果落盘复用；循环/批量中已单独查过的参数不得再查；同一结果不重复解析/打印；同一 Action 的 `--help` 只读一次并落盘，不得重复读或 `grep` 重读；大结果完整落盘，禁止 `head` 截断后断言全量。
-- 失败即停：`AccessDenied`/IAM 拒绝立即停止并报告缺口；`unknown command`/`not found`/`unknown flag` 第一次即停（最多一次帮助+一次修正）；不换节点/实例/接口/脚本重试；禁止对写接口试探。
+- 失败即停：`AccessDenied`/IAM 拒绝立即停止并报告缺口；`unknown command`/`not found`/`unknown flag` 第一次即停（最多一次帮助+一次修正）；不换节点/实例/接口/脚本重试。
+- 不得仅凭 `--help`/动作列表判断 Action 未注册；必须实际调用一次，返回 `unknown command`/`not found` 才记缺口；题面明确要求的 Action 必须实际调用并保留原文。
 - 时间格式：`DescribeTasks`/`DescribeDBInstanceParametersLog`/`DescribeBinlogFiles` 用 `yyyy-MM-ddTHH:mm:ssZ`（UTC）；`DescribeFailoverLogs` 用空格 `yyyy-MM-dd HH:mm:ss`（无 Z）；DBW 慢日志用 Unix 秒。第一次报错只按本表改一次，禁止连续试探。
-- `DescribeTasks` 单窗 ≤7 天、`PageNumber`/`PageSize` 必填；`DescribeDBInstanceParametersLog` 无 7 天限制；`DescribeFailoverLogs` 无 7 天限制；窗口与参数原样执行，不自行换窗口。
+- `DescribeTasks` 单窗 ≤7 天、`PageNumber`/`PageSize` 必填；`DescribeDBInstanceParametersLog` 与 `DescribeFailoverLogs` 无 7 天限制；窗口与参数原样执行。
 - `DescribeBackups` 不带 `InstanceId` 的唯一例外是 `Option.ResultFilter=DeletedInstanceBackupOnly`；答案必须写出该例外，不得因 `Brief` 等值报错否定 ResultFilter。
 - `DescribeDBProxy` 未注册/失败改用 `DescribeDBProxyConfig` 并在答案写来源；`ChargeDetail` 可直接取 `DescribeDBInstances.Instances[].ChargeDetail`；`TDEStatus` 从 `DescribeDBInstanceDetail.BasicInfo` 读，返回则写原值、未返回写未返回。
-- `DescribeDBInstanceEndpoints` 必须分别实际调用 `PageSize=1` 与 `PageSize=100` 并报告返回终端数与是否有 Total；`DescribeCrossRegionBackupDBInstances --InstanceId` 仍是账号级接口，不得称为实例级接口或交叉证据。
+- `DescribeDBInstanceEndpoints` 实际调用并报告终端数与是否有 Total；若当前二进制未注册该 Action，保留真实错误并改用 `DescribeDBInstanceDetail.Endpoints` 报告终端数与无 Total，不声称分页行为。
+- `DescribeCrossRegionBackupDBInstances --InstanceId` 仍是账号级接口，不得称为实例级接口或交叉证据。
 - 备份：最新按 `BackupEndTime` 最大判定并写出该字段；binlog 只写各窗口实际编号范围/Total/UpdateTime，不得断言“仍在本地/未归档/已归档”，不得把接口区间当已验证可恢复窗口。
 - 断言“全部/不存在/无备份”前必须完整分页并校验页数/唯一键；题面指定的 BackupId 未定位到就写“未定位到该 BackupId”，不得用其他 BackupId 代替。
-- 白名单必须传业务 `RegionId`，空结果用账号级枚举 + `DescribeAllowListDetail.AssociatedInstances` 反查；`IpList=null` 只适用于实际关联列表；规格查询用节点/子网 `ZoneId` 过滤。
+- 白名单：`DescribeAllowLists` 必须同时传业务 `--RegionId <地域>`（如 `--RegionId cn-beijing`）与系统 `--region <地域>`；传 `InstanceId` 返回空时必须不传 `InstanceId` 做账号级枚举，并逐条调 `DescribeAllowListDetail` 查 `AssociatedInstances`；仍为空写未取得，不得写无白名单。
+- 规格查询用节点/子网 `ZoneId` 过滤；`BasicInfo.ZoneId` 冲突时并列两值；`IpList=null` 只适用于实际关联列表。
 - 删除/回收站目标按 `InstanceId` 完整分页或精确查询；负例只写实际调用过的接口结果，未调用写“未调用”，不得写“失败”。
 - 报价 `Currency` 逐响应记录；`PrePaid` 缺时长只复现错误并待确认，禁止写 `Period=1/PeriodUnit=Month` 示例或补参后价格；代理报价固定包含单实例单档位询价、非账单、不含实例节点与存储。
 - 参数/规格逐实例逐字段复制回执：`ParameterValue`/`ParameterDefaultValue`/`CheckingCode` 分开；`CharacterSet`、`StorageStep` 等冲突并列两值；不把首页结论推广到未检查页。
 - 来源列只写实际承载该字段的接口与容器（如 `DescribeDBInstanceDetail.BasicInfo`）；未调用接口不得列为来源；不得把 skill 规则当答案依据；未返回字段写“未返回”，不补值。
 - 邮箱脱敏后不得标为“回执原值”；`sys:tag:createdBy` 写 `***（已脱敏）`；标签按 `(InstanceId, Key)` 分别计数。
 - 只读变更准备必须给出具体可审查参数值（`RestoreTime`、`NodeInfo`、`StorageType`、`VpcId`、`SubnetId`、`StorageSpace`、`ModifyMode` 等），`ModifyMode` 等以 `--help` 为准；`safety-policy` 用完整 `ve configure safety-policy show`，失败原文照抄（如 `exec: configure: not found`），不套用降级。
-- 无回执依据的默认/影响/机制断言一律删除：不写“新增/默认/自动分配/自动带回/不受影响/必须提供/仅影响备份保留期/备份明日到期后自动释放/统计范围不同/资源池不同/随最新 binlog 位点推进”。
-- 题面未要求准备变更时不得调用写接口（含其 `--help`）；题面要求准备时只查该写接口一次无值 `--help`。`linux_amd64_ve rdsmysqlv2` 参数错误优先改用 `--body '{"InstanceId":"..."}'` 传业务字段，一次即停，不用 `--InstanceId` 猜测。
-- 差值、天数、GiB 换算、分类分布用本地脚本计算复核并回读；规格名/SpecCode 逐字复制，不归纳前缀（如 `rds.mysql.2c4g` 不写成 `rds.mysql.d1.n.*`）。
+- 保留期只列原值与差值，不解释计算规则（不写“锚点/锚定/对齐/整 7 天/删除时刻+7 天/BackupEndTime+7 天/删除后保留 7 天/DataKeepPolicy 含义”）。
+- 未执行 `date -u +%Y-%m-%dT%H:%M:%SZ` 不得写当前时间/采样时刻；星期换算仅在题面明确要求“换算星期”时写。
+- 题面要求逐条给出“来源/是否成立/能否跨接口统一/影响后续判断”时，每条必须给齐四列，不得省略后两列。
+- 差值、天数、GiB 换算、分类分布、IP/CIDR 归属用本地脚本计算复核并回读；IP 不属于该 CIDR 写“不在”；规格名/SpecCode 逐字复制，不归纳前缀。
+- 无回执依据的默认/影响/机制断言一律删除：不写“新增/默认/自动分配/自动带回/不受影响/必须提供/仅影响备份保留期/备份明日到期后自动释放/统计范围不同/资源池不同/随最新 binlog 位点推进/仅表示规则范围”。
 
 ## 任务路径与参考资料
 
