@@ -76,6 +76,7 @@ metadata:
 | 终端 ReadOnlyNodeWeight.NodeType=ReadOnly | 路由角色，不是独立只读节点；节点集合只有 Primary/Secondary 时结论为无独立只读节点 |
 | DelayReplicationTime / SyncDelay | 秒、0=关闭 / 毫秒；SyncDelay 是节点接口字段，不写实时复制延迟 |
 | NodeDifferentParameters=[] | 不写所有节点参数一致或“无漂移” |
+| DescribeReadOnlyNodeDelay 适用范围 | 只写接口帮助/错误原文与实测结果；不写未核验的适用规则 |
 | ReadOnlyNodeWeight[].Weight | 权重值，不是百分比 |
 | PITR 恢复 | 恢复为新实例，不覆盖原实例；单条备份或保留天数不证明任意时间点可恢复；BackupId 只恢复到该备份完成时刻 |
 | 源实例非默认参数 | 需显式传 DBParamGroupId 或恢复后重设（character_set_server/collation_server/long_query_time/open_files_limit/optimizer_switch） |
@@ -94,6 +95,9 @@ metadata:
 | GrantDBAccountPrivilege | 重置语义，不用于既有账号；优先 GrantDatabasePrivilege 增量授权 |
 | DescribeDatabases 的 DBName | 子串匹配，核对需全等（传 asd 会同时匹配 asd1） |
 | AllowListIds/DBParamGroupId 未传的默认行为 | 回执未明示，写待确认，不写默认不绑定或默认模板 |
+| PrePaid 缺时长 | 只保留 `MissingParameter: 缺少PrepaidPeriod参数` 原文并写需确认 Period/PeriodUnit；不写“必须提供 Period/PeriodUnit”，不补参询价 |
+| 节点形态 | 只写回执返回的节点列表与 NodeType；不写“SingleNode 不含备节点”等形态规则 |
+| 模板列表 | 不写列表接口的设计原因、不写未打印的模板分类计数 |
 
 ## 执行规则（高频，逐条遵守）
 
@@ -111,7 +115,7 @@ metadata:
 - 备份：最新按 `BackupEndTime` 最大判定并写出该字段；binlog 只写各窗口实际编号范围/Total/UpdateTime，不得断言“仍在本地/未归档/已归档”，不得把接口区间当已验证可恢复窗口。
 - 断言“全部/不存在/无备份”前必须完整分页并校验页数/唯一键；题面指定的 BackupId 未定位到就写“未定位到该 BackupId”，不得用其他 BackupId 代替。
 - 白名单：`DescribeAllowLists` 必须同时传业务 `--RegionId <地域>`（如 `--RegionId cn-beijing`）与系统 `--region <地域>`；传 `InstanceId` 返回空时必须不传 `InstanceId` 做账号级枚举，并逐条调 `DescribeAllowListDetail` 查 `AssociatedInstances`；仍为空写未取得，不得写无白名单。
-- 规格查询用节点/子网 `ZoneId` 过滤；`BasicInfo.ZoneId` 冲突时并列两值；`IpList=null` 只适用于实际关联列表。
+- 规格查询用节点/子网 `ZoneId` 过滤；`BasicInfo.ZoneId` 冲突时并列两值，禁止用 `BasicInfo.ZoneId` 过滤；`IpList=null` 只适用于实际关联列表。
 - 删除/回收站目标按 `InstanceId` 完整分页或精确查询；负例只写实际调用过的接口结果，未调用写“未调用”，不得写“失败”。
 - 报价 `Currency` 逐响应记录；`PrePaid` 缺时长只复现错误并待确认，禁止写 `Period=1/PeriodUnit=Month` 示例或补参后价格；代理报价固定包含单实例单档位询价、非账单、不含实例节点与存储。
 - 参数/规格逐实例逐字段复制回执：`ParameterValue`/`ParameterDefaultValue`/`CheckingCode` 分开；`CharacterSet`、`StorageStep` 等冲突并列两值；不把首页结论推广到未检查页。
@@ -126,7 +130,9 @@ metadata:
 - 邮箱脱敏：调用 `DescribeDBInstanceDetail`/`DescribeDBInstanceParameters`/标签等可能含邮箱的接口时，输出先经 `sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/***/g'` 再打印或落盘，确保轨迹与答案均无完整邮箱；脱敏值不标“回执原值”。
 - RequestId 必须从对应回执逐字复制，一条调用对应一个 RequestId，不得跨调用复用或加注释；NodeId/SpecCode/域名逐字复制并用脚本匹配，禁止手打；未在回执出现的 Total/计数不得写，截断分页只写本页条数，未逐页核对不得写“已完整分页”。
 - 待确认请求只写 Action 名与参数值，不写可执行命令行（尤其不得写 `DeleteDBInstance`/`Modify*` 命令）；不写调用方式或次数描述；不解释字符集别名、内存与 buffer pool 等机制。
-- 禁止调用 `ListBillDetail` 或任何账单接口去补币种；`PrePaid` 缺时长时禁止任何带 `Period` 的询价（包括补参后查询），只保留 `MissingParameter` 原文并写待确认。
+- 币种只用当次报价响应字段；不以其他接口补齐；`PrePaid` 缺时长时禁止任何带 `Period` 的询价（包括补参后查询），只保留 `MissingParameter` 原文并写待确认。
+- 题面要求“来源”时必须单列“来源接口”列（写实际调用的接口名），不能只用“回执字段”替代。
+- 账号权限方案只写 `Custom`（`AccountPrivilegeDetail`）严格 SELECT，不写 `ReadOnly` 预置模板；不写“随 binlog 最新位点推进/由该快照锚定”。
 - 时区换算必须写 UTC+8 时间段（如 `2026-02-09 06:00-08:59`）；星期仅在题面明确要求“换算星期”时写；维护窗口比较只写原值与“时间段一致”，固定写“时区语义需确认”，不断言匹配/不匹配/等于/重叠。
 
 ## 任务路径与参考资料
