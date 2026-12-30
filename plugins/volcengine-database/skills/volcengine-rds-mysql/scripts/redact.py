@@ -16,6 +16,9 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 def redact(obj):
     if isinstance(obj, dict):
+        # Handle {"Key": "sys:tag:createdBy", "Value": "..."} tag entries.
+        if obj.get("Key") == "sys:tag:createdBy" and isinstance(obj.get("Value"), str):
+            return {**obj, "Value": EMAIL.sub("***", obj["Value"])}
         out = {}
         for key, value in obj.items():
             if key == "sys:tag:createdBy" and isinstance(value, str):
