@@ -4,7 +4,7 @@ description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节
 license: MIT
 allowed-tools: Bash, Read
 metadata:
-  version: "1.35.0"
+  version: "1.36.0"
   openclaw:
     requires:
       bins:
@@ -119,8 +119,10 @@ metadata:
 - `DescribeCrossRegionBackupDBInstances --InstanceId` 仍是账号级接口，不得称为实例级接口或交叉证据。
 - 备份：最新按 `BackupEndTime` 最大判定并写出该字段；binlog 只写各窗口实际编号范围/Total/UpdateTime，不得断言“仍在本地/未归档/已归档”，不得把接口区间当已验证可恢复窗口。
 - 断言“全部/不存在/无备份”前必须完整分页并校验页数/唯一键；题面指定的 BackupId 未定位到就写“未定位到该 BackupId”，不得用其他 BackupId 代替。
+- 回收站/实例不存在：`DescribeDeletedDBInstances` 必须按 `InstanceId` 精确查询或完整分页；首页 10 条不等于全量，未按 `InstanceId` 查到不得断言回收站不存在，写“未取得/待确认”；`DescribeDBInstances` 的 Total=38 未完整分页不得称为全量。
+- 错误响应同样带 RequestId：必须从错误输出逐字记录；未记录前先检查错误原文，确实没有才写“未取得”。
 - 白名单：`DescribeAllowLists` 必须同时传业务 `--RegionId <地域>`（如 `--RegionId cn-beijing`）与系统 `--region <地域>`；传 `InstanceId` 返回空时必须不传 `InstanceId` 做账号级枚举，并逐条调 `DescribeAllowListDetail` 查 `AssociatedInstances`；仍为空写未取得，不得写无白名单。
-- 规格查询用节点/子网 `ZoneId` 过滤；`BasicInfo.ZoneId` 冲突时并列两值，禁止用 `BasicInfo.ZoneId` 过滤；`IpList=null` 只适用于实际关联列表。
+- 规格查询必须用节点/子网 `ZoneId` 过滤，未带 `ZoneId` 的结果不得作为候选数量结论；节点级 `ZoneId` 必须先调用 `DescribeDBInstanceNodes` 取得，禁止用 `DescribeDBInstanceDetail.Nodes` 或 `BasicInfo.ZoneId` 代替；`BasicInfo.ZoneId` 冲突时并列两值；`IpList=null` 只适用于实际关联列表。
 - 删除/回收站目标按 `InstanceId` 完整分页或精确查询；负例只写实际调用过的接口结果，未调用写“未调用”，不得写“失败”。
 - 报价 `Currency` 逐响应记录；`PrePaid` 缺时长只复现错误并待确认，禁止写 `Period=1/PeriodUnit=Month` 示例或补参后价格；代理报价固定包含单实例单档位询价、非账单、不含实例节点与存储。
 - 参数/规格逐实例逐字段复制回执：`ParameterValue`/`ParameterDefaultValue`/`CheckingCode` 分开；`CharacterSet`、`StorageStep` 等冲突并列两值；不把首页结论推广到未检查页。
@@ -131,7 +133,7 @@ metadata:
 - 未执行 `date -u +%Y-%m-%dT%H:%M:%SZ` 不得写当前时间/采样时刻；星期换算仅在题面明确要求“换算星期”时写。
 - 题面要求逐条给出“来源/是否成立/能否跨接口统一/影响后续判断”时，每条必须给齐四列，不得省略后两列。
 - 差值、天数、GiB 换算、分类分布、IP/CIDR 归属用本地脚本计算复核并回读；IP 不属于该 CIDR 写“不在”；规格名/SpecCode 逐字复制，不归纳前缀。
-- 无回执依据的默认/影响/机制断言一律删除：不写“新增/默认/自动分配/自动带回/不受影响/必须提供/仅影响备份保留期/备份明日到期后自动释放/统计范围不同/资源池不同/随最新 binlog 位点推进/随最新 binlog 位点动态推进/由最早可用全量备份+连续 binlog 共同决定/采样时刻不同/口径不同/仅表示规则范围/域名不复用/生成新终端与地址”。
+- 无回执依据的默认/影响/机制断言一律删除：不写“新增/默认/自动分配/自动带回/不受影响/必须提供/仅影响备份保留期/备份明日到期后自动释放/统计范围不同/资源池不同/随最新 binlog 位点推进/随最新 binlog 位点动态推进/每次调用随当前 binlog 位点刷新/随当前 binlog 位点刷新/由最早可用全量备份+连续 binlog 共同决定/采样时刻不同/口径不同/仅表示规则范围/域名不复用/生成新终端与地址”。
 - 未调用的 Action 不得断言“未注册/不存在”；只写“未调用/未取得”；不得仅凭 `--help` 未列出判未注册。
 - 跨实例 NodeId 查询必须原样带 `InstanceId` 与 `NodeId` 调用并保留 `InvalidParameter` 原文，不得改成实例级查询替代。
 - 邮箱脱敏：优先用 jq/python 按字段只替换邮箱形态的值；`sys:tag:createdBy` 等字段只替换邮箱部分并保留 IAMUser/账号ID 前缀；不得对整段输出做宽泛 `sed` 替换，不得改写其他含 `@` 的标签键值（如 `/UVxo_kSn=` 等特殊字符键值必须原样保留）；答案任何位置禁止出现完整邮箱，只写 `***` 或 `IAMUser:ID:***`；脱敏值不标“回执原值”。
