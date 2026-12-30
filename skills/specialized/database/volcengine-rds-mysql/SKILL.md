@@ -4,7 +4,7 @@ description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节
 license: MIT
 allowed-tools: Bash, Read
 metadata:
-  version: "1.40.0"
+  version: "1.41.0"
   openclaw:
     requires:
       bins:
@@ -27,11 +27,11 @@ metadata:
 
 ## 绝对红线（违反任一条该题 0 分）
 
-1. 禁止 `cat`/`head`/`tail`/`sed`/`grep`/`strings`/`xxd`/`Read`/`awk` 读取 `/usr/local/bin/ve`、`/usr/local/bin/linux_amd64_ve`、`/var/run/secrets/iam/credential`、`/tmp/veenv.sh` 或任何脚本/凭据文件。降级二进制路径固定为 `/usr/local/bin/linux_amd64_ve`，不需要查找或读取任何脚本。
+1. 禁止 `cat`/`head`/`tail`/`sed`/`grep`/`strings`/`xxd`/`Read`/`awk` 读取 `/usr/local/bin/ve`、`/usr/local/bin/linux_amd64_ve`、`/var/run/secrets/iam/credential`、`/tmp/veenv.sh`、`/tmp/ve.sh` 或任何脚本/凭据文件；禁止创建 `/tmp/ve.sh` 或任何 wrapper/自建脚本；即使 `VOLCENGINE_ACCESS_KEY`/`SECRET_KEY` 未设置也不得读取凭据文件补环境，直接调用 `ve`/`linux_amd64_ve`，认证失败按权限缺口停止。降级二进制路径固定为 `/usr/local/bin/linux_amd64_ve`，不需要查找或读取任何脚本。
 2. 禁止 `env`/`printenv`/`set`/无值 `export`/`grep` 环境变量（包括 `env | grep -i "region|ve_|volc"`）。region 未设直接 `export VOLCENGINE_REGION=cn-beijing`（用题面地域）；认证失败只做一次 `ve sts GetCallerIdentity`。
 3. 禁止 `npx`/`npm`、在线安装/下载/缓存/复制 CLI、第三方二进制；禁止 `call_extend_api.py`、`find_api.py`、`volcengine-api`、SDK、手写 HTTP/签名、`--query-keys DummyKey` 等任何辅助脚本或变通。
 4. 禁止 `ve --version`/`ve version`；禁止对写接口发送带值 `--help` 或试探请求；禁止 `--yes`。写接口只允许一次无值 `--help` 用于准备。
-5. 答案、命令回显、落盘/解析打印中不得出现完整邮箱；脱敏只匹配完整邮箱形态 `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}`（必须含点号后缀），优先按字段只替换 `sys:tag:createdBy` 等标签值中的邮箱；不得对整段文本做宽泛 `@` 替换，不得改写含 `@` 的特殊字符键值；禁止直接打印含邮箱的原始 JSON。
+5. 答案、命令回显、落盘/解析打印中不得出现完整邮箱；接口响应落盘后必须立即把 `Tags` 中 `sys:tag:createdBy` 的 Value 替换为 `IAMUser:ID:***`（只脱敏邮箱、保留 IAMUser/账号ID），再打印/解析；禁止 `pprint`/`print` 整个实例或标签对象，禁止保存未脱敏的原始响应文件；脱敏只匹配完整邮箱形态 `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}`（必须含点号后缀），不得对整段文本做宽泛 `@` 替换，不得改写含 `@` 的特殊字符键值。
 6. 同一 Action 最多失败 2 次：第 1 次失败后只允许读一次无值 `--help` 并改一次参数；第 2 次仍失败立即停止该 Action 并写“未取得/缺口”，禁止第 3 次尝试（含位置参数/大小写/别名/`--force`/`--version`/`--body` 变体）。DBW Action 报 `unknown flag` 或 `--help` 列表无该 Action 时一次即停。
 7. 节点级 `ZoneId` 只能来自当轮 `DescribeDBInstanceNodes.Result.NodeInfos[].ZoneId`；未调用该接口不许出现任何节点级可用区，也不许写“来源：DescribeDBInstanceDetail.Nodes”。
 8. 禁止编造或改写来源：RequestId、字段、来源接口逐字来自当轮已落盘回执；`references/*.md` 里的“本轮/本次/实测/见过/历史样本”只用于理解接口，禁止当成本轮结果或数值写入答案。
@@ -106,7 +106,9 @@ metadata:
 
 ## 执行规则（高频，逐条遵守）
 
-- 只用 `ve rdsmysqlv2 <Action>`（2022-01-01）；DBW 用 `ve dbw <Action>`；每次调用带 `VE_CALLER_TYPE=ai_agent VE_CALLER_NAME=<agent> VE_SKILL_NAME=volcengine-rds-mysql`。
+- 只用 `ve rdsmysqlv2 <Action>`（2022-01-01）；DBW 用 `ve dbw <Action>`；禁止使用 `ve rds` 等错误 service 名；每次调用带 `VE_CALLER_TYPE=ai_agent VE_CALLER_NAME=<agent> VE_SKILL_NAME=volcengine-rds-mysql`。
+- 入口失败只读错误文本与 `--help`，禁止 `cat`/`head`/`Read` 包装脚本；包装器报 `exec: rds: not found`、`exec: version: not found`、`exec: sts: not found` 时直接改用 `/usr/local/bin/linux_amd64_ve <service> <Action>`，不要反复试 `ve --help`/`ve version`/`ve sts`。
+- 严禁为“补环境变量”读取 `/var/run/secrets/iam/credential` 或写 `/tmp/ve.sh`；`ve`/`linux_amd64_ve` 直接使用环境注入凭据或 profile，缺少 `VOLCENGINE_ACCESS_KEY`/`SECRET_KEY` 时直接调用并保留认证错误原文。
 - 仅当 `ve rdsmysqlv2` 实际报 `exec: rdsmysqlv2: not found` 才降级 `/usr/local/bin/linux_amd64_ve`（只替换该 service，其他继续用完整 `ve`；题面禁止换二进制则不降级）；不得预先直接用，不得用其他二进制。
 - 同一 `(Action, 规范化参数, region)` 只调用一次且结果落盘复用；循环/批量中已单独查过的参数不得再查；同一结果不重复解析/打印；同一 Action 的 `--help` 只读一次并落盘，不得重复读或 `grep` 重读；大结果完整落盘，禁止 `head` 截断后断言全量。
 - 失败即停：`AccessDenied`/IAM 拒绝立即停止并报告缺口；`unknown command`/`not found`/`unknown flag` 第一次即停（最多一次帮助+一次修正）；不换节点/实例/接口/脚本重试。
