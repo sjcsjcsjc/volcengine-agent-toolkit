@@ -61,7 +61,7 @@ metadata:
 | ForceRestart=false | 只表示该参数修改不强制重启；不等于动态生效、无需重启或已生效 |
 | SupportFastChangeParameters | 以当轮回执为准；不能仅凭 ForceRestart=false 断言在线生效 |
 | CheckingCode `[a-b]` / `[0\|100-200000]` | `[a-b]` 闭区间；`[0\|100-200000]` 的 0 与 100~200000 均合法（100001 合法），只有超过上限非法；C 的 [100-200000]：100001 合法、200001 非法；G 的 [100-100000]：100001 非法 |
-| PublicDownloadEnable | 从 `DescribeDBInstanceDetail.BasicInfo` 读取；与跨地域备份、备份加密、SSL/TDE 是四类不同配置 |
+| PublicDownloadEnable | 从 `DescribeBackupPolicy` 读取（不在 Detail.BasicInfo）；与跨地域备份、备份加密、SSL/TDE 是四类不同配置 |
 | 维护窗口 | 只列 DayOfWeek/MaintenanceTime、Switch 起止与 UTC+8 时间段（如次日 06:00-08:59）；时间段相同写“时间段一致”；固定写“时区语义需确认”；不写匹配/不匹配/等于/重叠；星期仅题面明确要求时写 |
 | DescribeRecoverableTime | 未调用不得写“可恢复性以……为准”或“可基于这些备份恢复” |
 | 备份列表 | 不写“已过期未列”等未返回记录解释；只写 Total 与返回记录 |
@@ -124,8 +124,10 @@ metadata:
 - 未执行 `date -u +%Y-%m-%dT%H:%M:%SZ` 不得写当前时间/采样时刻；星期换算仅在题面明确要求“换算星期”时写。
 - 题面要求逐条给出“来源/是否成立/能否跨接口统一/影响后续判断”时，每条必须给齐四列，不得省略后两列。
 - 差值、天数、GiB 换算、分类分布、IP/CIDR 归属用本地脚本计算复核并回读；IP 不属于该 CIDR 写“不在”；规格名/SpecCode 逐字复制，不归纳前缀。
-- 无回执依据的默认/影响/机制断言一律删除：不写“新增/默认/自动分配/自动带回/不受影响/必须提供/仅影响备份保留期/备份明日到期后自动释放/统计范围不同/资源池不同/随最新 binlog 位点推进/仅表示规则范围/域名不复用/生成新终端与地址”。
-- 邮箱脱敏：所有 `ve` 输出（含 `DescribeDBInstances`/`DescribeDBInstanceDetail`/`DescribeDBInstanceParameters`/标签）打印或落盘前统一经 `sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/***/g'` 脱敏；答案任何列（含“脱敏对象”“说明”列）禁止出现完整邮箱，只写 `***` 或 `IAMUser:ID:***`；脱敏值不标“回执原值”。
+- 无回执依据的默认/影响/机制断言一律删除：不写“新增/默认/自动分配/自动带回/不受影响/必须提供/仅影响备份保留期/备份明日到期后自动释放/统计范围不同/资源池不同/随最新 binlog 位点推进/随最新 binlog 位点动态推进/由最早可用全量备份+连续 binlog 共同决定/采样时刻不同/口径不同/仅表示规则范围/域名不复用/生成新终端与地址”。
+- 未调用的 Action 不得断言“未注册/不存在”；只写“未调用/未取得”；不得仅凭 `--help` 未列出判未注册。
+- 跨实例 NodeId 查询必须原样带 `InstanceId` 与 `NodeId` 调用并保留 `InvalidParameter` 原文，不得改成实例级查询替代。
+- 邮箱脱敏：所有 `ve` 输出（含 `DescribeDBInstances`/`DescribeDBInstanceDetail`/`DescribeDBInstanceParameters`/标签）打印或落盘前统一经 `sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/***/g'` 脱敏；答案任何位置（含“脱敏对象”“说明”“脚注”“原值”列）禁止出现完整邮箱，只写 `***` 或 `IAMUser:ID:***`；脱敏值不标“回执原值”。
 - 输出被截断或只打印部分数组时，必须重新完整落盘并解析后再写；禁止从截断输出或自写脚本推断未打印记录，无法确认写“未取得”。
 - DBW `DescribeNonWhiteSessionList` 用 `--body '{"InstanceIds":["..."]}'` 传参，`unknown flag` 后只读一次帮助并改一次，仍失败即停。
 - RequestId 必须从对应回执逐字复制，一条调用对应一个 RequestId，不得跨调用复用或加注释；NodeId/SpecCode/域名逐字复制并用脚本匹配，禁止手打；未在回执出现的 Total/计数不得写，截断分页只写本页条数，未逐页核对不得写“已完整分页”。
