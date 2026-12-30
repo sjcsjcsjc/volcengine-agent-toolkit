@@ -1,10 +1,10 @@
 ---
 name: volcengine-rds-mysql
-description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节点、终端、白名单与账号盘点、备份和 binlog、PITR、SSL/TDE、参数预检、选型变配、资源与计费核查及 DBW 慢日志、审计和工单。产品咨询也适用；不用于自建 MySQL、veDB、ByteRDS 或其他引擎。
+description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节点、终端、白名单与账号盘点、备份和 binlog、PITR、SSL/TDE、参数预检、版本升级预检、蓝绿切换预检、选型变配、资源与计费核查及 DBW 慢日志、审计和工单；所有 RDS MySQL 任务（含升级/蓝绿/查询）必须先读本 skill。产品咨询也适用；不用于自建 MySQL、veDB、ByteRDS 或其他引擎。
 license: MIT
 allowed-tools: Bash, Read
 metadata:
-  version: "1.45.0"
+  version: "1.46.0"
   openclaw:
     requires:
       bins:
