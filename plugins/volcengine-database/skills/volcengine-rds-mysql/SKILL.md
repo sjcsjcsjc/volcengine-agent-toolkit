@@ -4,7 +4,7 @@ description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节
 license: MIT
 allowed-tools: Bash, Read
 metadata:
-  version: "1.36.0"
+  version: "1.37.0"
   openclaw:
     requires:
       bins:
@@ -64,7 +64,7 @@ metadata:
 | `max_user_connections=0` | 0 合法且表示“不单独限制”（必须回答语义）；不得写待确认，不得写由 max_connections 兜底；`long_query_time` 与 `max_connections` 的 0 不在合法区间 |
 | 模板值 `{MAP(...)}` | 模板 `DefaultValue` 是占位表达式：原始字面值不等于实例数值；按实例规格解析后的有效值可等于实例当前值；回答同时写原始占位与解析值，不得只把占位当实例值 |
 | PublicDownloadEnable | 从 `DescribeBackupPolicy` 读取（不在 Detail.BasicInfo）；与跨地域备份、备份加密、SSL/TDE 是四类不同配置 |
-| 维护窗口 | 只列 DayOfWeek/MaintenanceTime、Switch 起止与 UTC+8 时间段（如次日 06:00-08:59）；时间段相同写“时间段一致”；固定写“时区语义需确认”；不写匹配/不匹配/等于/重叠；星期仅题面明确要求时写 |
+| 维护窗口 | 只列 DayOfWeek/MaintenanceTime、Switch 起止与 UTC+8 时间段（如次日 06:00-08:59）；UTC 22:00-00:59 换算 UTC+8 必为次日 06:00-08:59，必须写“次日/跨日”，不得写“同一日历日/不额外跨日”；时间段相同写“时间段一致”；固定写“时区语义需确认”；不写匹配/不匹配/等于/重叠；星期仅题面明确要求时写 |
 | 周期相同 | 只写逐实例实际差异字段；不写“仍可能不同”的泛化 |
 | 备份列表 | 不写“已过期未列”等未返回记录解释；只写 Total 与返回记录 |
 | character_set_server 合法集合 | 以当轮 CheckingCode 为准，不跨版本套用 |
@@ -84,11 +84,11 @@ metadata:
 | binlog 连续性 | 未逐条核验 PreviousGTID/GTID 不得称连续，不得跨窗口拼接“连续链” |
 | 跨地域备份开关/备份加密/SSL/TDE/备份下载开关 | 四类不同配置，不能互相证明；账号级 ON 记录不能证明目标实例已开启 |
 | 删除实例影响 | 连接失效、资源释放、数据不可逆、备份按策略保留；删除保护关闭且存在 0.0.0.0/0 时误删风险更高 |
-| BackupExpirationTime / ExpiredTime | 备份保留到期时间；到期后是否自动释放回执未明示写待确认；与 ExpiredTime 差值原因未确认，只列两值与差值 |
+| BackupExpirationTime / ExpiredTime | 备份保留到期时间；到期后是否自动释放回执未明示写待确认；与 ExpiredTime 差值原因未确认，只列两值与差值；不得把删除列表值解释为“整体备份清仓时间”或把备份记录值解释为“该条备份自身过期时间”；当前配置只以属性/删除列表为准，节点接口不作为当前配置依据 |
 | DescribeDBInstanceAttribute/Detail 404 | 不等于不存在，必须查 `DescribeDeletedDBInstances`（回收站）后再判断 |
 | DescribeDatabases Total=0 / DBW 401 | 只写管理目录未返回、实际 schema 未取得；不得断言库不存在 |
 | 代理计费 | 只写档位价格、Charged 与 Currency；不写 RCU、超出 2 CPU 计费或“已开启计费” |
-| BackupUse 与 Basic 合计差异 | 只写“差异原因未确认”；不得写 audit/slow/error log 等具体日志项或采样时刻归因 |
+| BackupUse 与 Basic 合计差异 | 只写“差异原因未确认”；不得写采样时刻不同/较早采样值/audit/slow/error log 等归因；不得同答案同时写“原因未提供”和“采样时刻不同” |
 | 计划事件 Status=Success | 不能证明当前内核已是最新；以 IsLatestVersion 与候选版本为准 |
 | 审计关闭/审计明细 404/DBW 401/VersionLow | 不能证明实例停机、不存在或无会话 |
 | 参数接口未返回 lower_case_table_names | 以属性 LowerCaseTableNames 为准，不得判 0 |
@@ -137,7 +137,7 @@ metadata:
 - 邮箱脱敏：优先用 jq/python 按字段只替换邮箱形态的值；`sys:tag:createdBy` 等字段只替换邮箱部分并保留 IAMUser/账号ID 前缀；不得对整段输出做宽泛 `sed` 替换，不得改写其他含 `@` 的标签键值（如 `/UVxo_kSn=` 等特殊字符键值必须原样保留）；答案任何位置禁止出现完整邮箱，只写 `***` 或 `IAMUser:ID:***`；脱敏值不标“回执原值”。
 - 输出被截断或只打印部分数组时，必须重新完整落盘并解析后再写；禁止从截断输出或自写脚本推断未打印记录，无法确认写“未取得”。
 - DBW `DescribeNonWhiteSessionList` 用 `--body '{"InstanceIds":["..."]}'` 传参，`unknown flag` 后只读一次帮助并改一次，仍失败即停。
-- RequestId 必须从对应回执逐字复制，一条调用对应一个 RequestId，不得跨调用复用或加注释；NodeId/SpecCode/域名逐字复制并用脚本匹配，禁止手打；未在回执出现的 Total/计数不得写，截断分页只写本页条数，未逐页核对不得写“已完整分页”。
+- RequestId 必须用脚本从对应回执 JSON 自动提取并逐字符回读，禁止手打/缩写，一条调用对应一个 RequestId，不得跨调用复用或加注释；NodeId/SpecCode/域名逐字复制并用脚本匹配，禁止手打；未在回执出现的 Total/计数不得写，截断分页只写本页条数，未逐页核对不得写“已完整分页”。
 - 待确认请求只写 Action 名与参数值，不写可执行命令行（尤其不得写 `DeleteDBInstance`/`Modify*` 命令）；不写调用方式或次数描述；不解释字符集别名、内存与 buffer pool 等机制。
 - 币种只用当次报价响应字段；不以其他接口补齐；`PrePaid` 缺时长时禁止任何带 `Period` 的询价（包括补参后查询），只保留 `MissingParameter` 原文并写待确认。
 - 题面要求“来源”时必须单列“来源接口”列（写实际调用的接口名），不能只用“回执字段”替代。
