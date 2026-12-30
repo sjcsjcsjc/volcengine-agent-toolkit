@@ -72,8 +72,8 @@ metadata:
 | 0.0.0.0/0 | 不证明白名单匹配、路由可达或登录成功 |
 | 同 VPC / 同子网 | 不证明白名单匹配、路由可达或数据库可登录 |
 | 终端 ReadOnlyNodeWeight.NodeType=ReadOnly | 路由角色，不是独立只读节点；节点集合只有 Primary/Secondary 时结论为无独立只读节点 |
-| DelayReplicationTime / SyncDelay | 秒、0=关闭 / 毫秒；SyncDelay 是节点接口字段，不写实时复制延迟 |
-| NodeDifferentParameters=[] | 不写所有节点参数一致或“无漂移” |
+| DelayReplicationTime / SyncDelay | 秒、0=关闭 / 毫秒（不得写成秒或“不是毫秒”）；SyncDelay=0 不等于关闭延迟复制，不写主从实时复制延迟 |
+| NodeDifferentParameters=[] | 只表示该接口无差异项，不得写所有节点当前参数一致或“无漂移” |
 | DescribeReadOnlyNodeDelay 适用范围 | 只写接口帮助/错误原文与实测结果；不写未核验的适用规则 |
 | ReadOnlyNodeWeight[].Weight | 权重值，不是百分比 |
 | PITR 恢复 | 恢复为新实例，不覆盖原实例；单条备份或保留天数不证明任意时间点可恢复；BackupId 只恢复到该备份完成时刻 |
@@ -85,7 +85,7 @@ metadata:
 | DescribeDBInstanceAttribute/Detail 404 | 不等于不存在，必须查 `DescribeDeletedDBInstances`（回收站）后再判断 |
 | DescribeDatabases Total=0 / DBW 401 | 只写管理目录未返回、实际 schema 未取得；不得断言库不存在 |
 | 代理计费 | 只写档位价格、Charged 与 Currency；不写 RCU、超出 2 CPU 计费或“已开启计费” |
-| BackupUse 与 Basic 合计差异 | 只写“差异原因未确认” |
+| BackupUse 与 Basic 合计差异 | 只写“差异原因未确认”；不得写 audit/slow/error log 等具体日志项或采样时刻归因 |
 | 计划事件 Status=Success | 不能证明当前内核已是最新；以 IsLatestVersion 与候选版本为准 |
 | 审计关闭/审计明细 404/DBW 401/VersionLow | 不能证明实例停机、不存在或无会话 |
 | 参数接口未返回 lower_case_table_names | 以属性 LowerCaseTableNames 为准，不得判 0 |
@@ -125,7 +125,9 @@ metadata:
 - 题面要求逐条给出“来源/是否成立/能否跨接口统一/影响后续判断”时，每条必须给齐四列，不得省略后两列。
 - 差值、天数、GiB 换算、分类分布、IP/CIDR 归属用本地脚本计算复核并回读；IP 不属于该 CIDR 写“不在”；规格名/SpecCode 逐字复制，不归纳前缀。
 - 无回执依据的默认/影响/机制断言一律删除：不写“新增/默认/自动分配/自动带回/不受影响/必须提供/仅影响备份保留期/备份明日到期后自动释放/统计范围不同/资源池不同/随最新 binlog 位点推进/仅表示规则范围/域名不复用/生成新终端与地址”。
-- 邮箱脱敏：调用 `DescribeDBInstanceDetail`/`DescribeDBInstanceParameters`/标签等可能含邮箱的接口时，输出先经 `sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/***/g'` 再打印或落盘，确保轨迹与答案均无完整邮箱；脱敏值不标“回执原值”。
+- 邮箱脱敏：所有 `ve` 输出（含 `DescribeDBInstances`/`DescribeDBInstanceDetail`/`DescribeDBInstanceParameters`/标签）打印或落盘前统一经 `sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/***/g'` 脱敏；答案任何列（含“脱敏对象”“说明”列）禁止出现完整邮箱，只写 `***` 或 `IAMUser:ID:***`；脱敏值不标“回执原值”。
+- 输出被截断或只打印部分数组时，必须重新完整落盘并解析后再写；禁止从截断输出或自写脚本推断未打印记录，无法确认写“未取得”。
+- DBW `DescribeNonWhiteSessionList` 用 `--body '{"InstanceIds":["..."]}'` 传参，`unknown flag` 后只读一次帮助并改一次，仍失败即停。
 - RequestId 必须从对应回执逐字复制，一条调用对应一个 RequestId，不得跨调用复用或加注释；NodeId/SpecCode/域名逐字复制并用脚本匹配，禁止手打；未在回执出现的 Total/计数不得写，截断分页只写本页条数，未逐页核对不得写“已完整分页”。
 - 待确认请求只写 Action 名与参数值，不写可执行命令行（尤其不得写 `DeleteDBInstance`/`Modify*` 命令）；不写调用方式或次数描述；不解释字符集别名、内存与 buffer pool 等机制。
 - 币种只用当次报价响应字段；不以其他接口补齐；`PrePaid` 缺时长时禁止任何带 `Period` 的询价（包括补参后查询），只保留 `MissingParameter` 原文并写待确认。
