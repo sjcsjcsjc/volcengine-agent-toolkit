@@ -1,5 +1,8 @@
 # 只读核验与字段解释
 
+> 说明：本文件中的“本轮/本次/实测/见过/历史样本”仅为历史观察，用于理解接口，禁止作为当轮来源或数值写入答案；答案只能引用当轮回执。
+
+
 按当前问题读取对应部分。RDS MySQL 查询默认且优先使用 `ve rdsmysqlv2` 的 `2022-01-01` 接口；需要 `2018-01-01` 时先核验[接口导航的版本例外](api-map.md#接口版本选择)，不因查询失败自动降级。所有命令遵循主 skill 的调用方标识与作用域规则；查询配置、参数预检与准备信息均止于分析。
 
 ## 指定实例集合与结果完整性
@@ -48,7 +51,7 @@
 - 保留 `ReadOnlyNodeDistributionType`；`RoundRobinAuto` 为自动分配权重的轮询，`LoadSchedule` 为负载调度。字段未返回时不要补 `Default`。
 - 读取每个实际 `Secondary` 节点的复制状态字段（如 `SlaveIORunning`、`SlaveSQLRunning`）与 `SyncDelay`；节点接口未返回复制状态时标为未知，不能补为正常或只凭 `SyncDelay` 推断复制线程状态。每个 `SyncDelay` 必须标注所属 NodeId 与采样时刻，不能把一个节点的值归到另一个节点或实例。
 - `SyncDelay` 为毫秒，所属实例目标终端的 `ReadOnlyNodeMaxDelayTime` 为秒。先统一单位，再判断是否严格大于有效阈值；等于不算超过，`-1` 表示不启用该阈值，不作有限阈值比较。
-- 记录本轮采样/查询时间。未查全节点不能断言无超阈值节点；一次正常不能保证以后无延迟，也不能承诺节点一定不会被摘除。
+- 仅在题面要求时记录采样/查询时间。未查全节点不能断言无超阈值节点；一次正常不能保证以后无延迟，也不能承诺节点一定不会被摘除。
 
 ## 管理目录与关联白名单
 
@@ -90,10 +93,10 @@
 | `lower_case_table_names` | 参数接口缺项时查属性 `LowerCaseTableNames`，以属性值补全并标注来源；两者都缺失才标未知 |
 
 - 比较参数旧值/新值中的逗号分隔集合（如 `optimizer_switch`）时，分别把两侧拆成 token 集合并求差，逐项核对哪些 token 真正被移除、哪些真正新增，再写结论；不得把两侧都存在的 token 写成新增或移除，也不得凭印象概括差异。
-- `character_set_server` 的 `CheckingCode` 随版本不同：本次观察 MySQL 5.7 为 `[utf8|latin1|gbk|gb18030|utf8mb4]`，MySQL 8.0/8.4 为 `[utf8mb3|latin1|gbk|gb18030|utf8mb4]`。`utf8` 与 `utf8mb3` 不能视为同一合法值或互换，候选值必须按实例版本判断。
-- `lower_case_table_names` 等参数可能只在部分版本返回（本次观察 5.7 参数接口返回、8.x 未返回）。未返回时先查属性接口的 `LowerCaseTableNames`：属性有值时以属性为准并标注来源（本次五实例均为 1）；只有参数与属性都缺失才标未知，不得判 0，也不用默认值或其他版本的值补齐。
+- `character_set_server` 的 `CheckingCode` 随版本不同（历史样本：5.7 含 `utf8`，8.0/8.4 含 `utf8mb3`），以当轮回执为准。`utf8` 与 `utf8mb3` 不能视为同一合法值或互换，候选值必须按实例版本判断。
+- `lower_case_table_names` 等参数可能只在部分版本返回。未返回时先查属性接口的 `LowerCaseTableNames`：属性有值时以属性为准并标注来源；只有参数与属性都缺失才标未知，不得判 0，也不用默认值或其他版本的值补齐。
 - `max_user_connections` 的 `CheckingCode` 可能是 `[0|100-200000]`：0 是合法离散值，不代表 100 以下所有值都合法；99 非法、100 合法。该范围与 `max_connections` 分别使用。0 的语义只按本 skill 明文写“不单独限制”，不得扩展为“由实例级 max_connections 兜底”等无来源机制；`[a-b]` 闭区间解释也以契约/官方正文为据，不把本 skill 未写明的规则说成 skill 原文。
-- `max_connections` 的上限可能随实例版本/规格不同（本次观察见过 100000 与 200000）。逐实例读取 `CheckingCode`，不把一台实例的范围套到另一台。
+- `max_connections` 的上限可能随实例版本/规格不同。逐实例读取 `CheckingCode`，不把一台实例的范围套到另一台。
 
 改变服务器默认字符集不会自动转换已有库表的数据和字符集；已有对象须独立检查及转换，查询/预检不授权这类变更。
 
@@ -112,12 +115,12 @@
 - 备份总数按完整集合中的 `(InstanceId, BackupId)` 去重，兼容 `Backups` / `BackupsInfo` 不相加；按实际 `BackupRegion`、`BackupType`、`CreateType` 分组。
 - 找最新成功全量备份时，先限定目标实例和用户地域，筛选 `BackupStatus=Success`、`BackupType=Full`，再比较 `BackupEndTime`。接口默认按开始时间排序，不能直接取第一条；并列最新可一起报告。
 - `DescribeBackups` 的地域筛选需核对记录的 `BackupRegion`，不能只凭请求地域认为全部是本地备份。分页或排序不能排除更晚候选时继续读取。
-- 所有输出字段来自同一选中记录。`BackupFileSize` 为 Byte；`BackupMethod`、`BackupStatus`、`DownloadStatus` 和 `IsEncrypted` 分开读取。快照大小零不证明内容为空，`NotDownload` 不代表备份失败。已删除备份口径（`Option.ResultFilter=DeletedInstanceBackupOnly`）的 `DownloadStatus` 可能统一返回 `Success`（本轮抽样 1000/1000），不能当作真实下载状态；需要真实下载状态时用实例级查询，并保留两口径差异。
-- 反例：同一 `DescribeBackups` 响应里的 `Backups` 与 `BackupsInfo` 是同一集合的兼容字段，不是“已删除口径 vs 实例级口径”；两个口径必须分别发起 `ResultFilter=DeletedInstanceBackupOnly` 与 `InstanceId` 查询。本轮 b0fe 同一 BackupId 在已删除口径为 `DownloadStatus=Success`、`ConsistentTime=""`、无 `ExpiredTime/CanDelete`，实例级为 `NotDownload`、`ConsistentTime=2026-12-10T16:26:15Z`、`CanDelete=true`，不能把同一响应的两个数组当成两口径，也不能互相覆盖。
+- 所有输出字段来自同一选中记录。`BackupFileSize` 为 Byte；`BackupMethod`、`BackupStatus`、`DownloadStatus` 和 `IsEncrypted` 分开读取。快照大小零不证明内容为空，`NotDownload` 不代表备份失败。已删除备份口径（`Option.ResultFilter=DeletedInstanceBackupOnly`）的 `DownloadStatus` 可能统一返回 `Success`，不能当作真实下载状态；需要真实下载状态时用实例级查询，并保留两口径差异。
+- 反例：同一 `DescribeBackups` 响应里的 `Backups` 与 `BackupsInfo` 是同一集合的兼容字段，不是“已删除口径 vs 实例级口径”；两个口径必须分别发起 `ResultFilter=DeletedInstanceBackupOnly` 与 `InstanceId` 查询。同一 BackupId 在两口径下可能分别返回 `DownloadStatus=Success` 与 `NotDownload`、`ConsistentTime` 空与非空、有无 `ExpiredTime/CanDelete`，以当轮回执为准逐字段对比，不能把同一响应的两个数组当成两口径，也不能互相覆盖；题面指定的 BackupId 未定位到时写“未定位到该 BackupId”，不得用其他 BackupId 代替。
 - 指定 `BackupId` 时精确查询，不以最新备份替代。记录存在才报告 `CanDelete`、`IsExpired`、`ExpiredTime`；`CanDelete=false` 表示当前不可删除，不等于已过期或备份不可用；`CanDelete=true` 只表示当前可删除，不等于已过期或建议删除；`IsExpired=false` 与 `CanDelete=true` 可同时成立，不能用 `ExpiredTime`/`IsExpired` 代替 `CanDelete` 判定可删除性。完整查询未返回仅说明未取得，不用历史时间推算并冒充当前标记。
 - 已删除实例备份按 `Option.ResultFilter=DeletedInstanceBackupOnly` 查询；省略实例 ID 时说明地域及项目范围，按 `instanceInfo.InstanceId` 关联归属。该对象内的回收状态、规格、节点数和存储类型可能与属性接口的保留配置不同，不能用它替代运行中实例拓扑或配置；同时取得属性、节点与备份 `instanceInfo` 时，逐字段列出形态、存储类型、`NodeNumber`、`NodeSpec` 的差异，不能只呈现其中一份。
 - 全量周期 `DataFullBackupPeriods` 与 UTC 窗口 `DataFullBackupTime` 分别报告；同时返回 `DataFullBackupStartUTCHour` 时按该接口契约的有效优先级解释，不忽略字段冲突。
-- 跨地域备份单独读取 `DescribeCrossBackupPolicy` 的 `BackupEnabled` / `LogBackupEnabled` / `CrossBackupAllRetention`；账号级 `DescribeCrossRegionBackupDBInstances` 按源地域分区、包含历史开启实例，且 `PageNumber` 可能不推进（翻页返回同一批），不能当全账号全集或单实例状态。判断目标实例必须用实例级策略，账号级列表即使数值与实例级相同也不能代表目标实例；可用 `--InstanceId` 过滤的列表 `Total=0` 做交叉核对。可用目的地域查 `DescribeAvailableCrossRegion`（本次 cn-beijing 返回 cn-shanghai、cn-guangzhou）。
+- 跨地域备份单独读取 `DescribeCrossBackupPolicy` 的 `BackupEnabled` / `LogBackupEnabled` / `CrossBackupAllRetention`；账号级 `DescribeCrossRegionBackupDBInstances` 按源地域分区、包含历史开启实例，且 `PageNumber` 可能不推进（翻页返回同一批），不能当全账号全集或单实例状态。判断目标实例必须用实例级策略，账号级列表即使数值与实例级相同也不能代表目标实例；可用 `--InstanceId` 过滤的列表 `Total=0` 做交叉核对。可用目的地域查 `DescribeAvailableCrossRegion`（以当轮为准）；`--InstanceId` 过滤仍是账号级接口，不得称为实例级接口或交叉证据，账号级 ON 记录不能证明目标实例已开启。
 - 数据/日志保留天数取 `DataBackupRetentionDay` / `LogBackupRetentionDay`，全部保留开关取 `DataBackupAllRetention` / `BinlogBackupAllRetention`，每小时增量开关取 `HourlyIncrBackupEnable`；开关与天数不互相替代。
 - 本地 binlog 保留为 `BinlogLocalRetentionHour` 小时。分别读取 `BinlogBackupEnabled`、`BinlogFileCountsEnable` + `BinlogLimitCount`、`BinlogSpaceLimitEnable` + `BinlogStoragePercentage`；开关关闭时不能将返回阈值称为已启用限制。
 - 数据/日志备份加密开关取 `DataBackupEncryptionEnabled` / `BinlogBackupEncryptionEnabled`，具体备份加密取其 `IsEncrypted`；当前策略不证明所有历史备份的加密状态。
@@ -127,7 +130,7 @@
 ## 回收站、已删除备份与跨来源生命周期
 
 - `DescribeDeletedDBInstances` 是账号级回收站列表，使用 `PageNumber` / `PageSize`，集合为 `Datas`，配合 `Total`；按 `InstanceId` 去重。`InstanceStatus` 可能是 `Recycled` 或 `Released`，两者都不是运行中；`BackupExpirationTime` 是备份保留到期时间，不是实例可恢复或可删除时间。
-- 回收站列表中的 `InstanceType` 枚举可能与运行态属性不同（本次观察 `HA` 对应属性 `DoubleNode`；备份 `instanceInfo` 还可能写成 `Basic`）。保留来源差异，不能直接把 `HA` / `Basic` 写回属性或据此判断当前形态。
+- 回收站列表中的 `InstanceType` 枚举可能与运行态属性不同（如 `HA` 与属性 `DoubleNode` 并存；备份 `instanceInfo` 还可能写成 `Basic`）。保留来源差异并并列原值，不能直接把 `HA` / `Basic` 写回属性或据此判断当前形态，也不得写“不得写作 DoubleNode”。
 - 对回收站实例调用 `DescribeDBInstanceAttribute` 可能仍返回完整配置与 `InstanceStatus=Recycled`；对运行列表按同一 `InstanceId` 查询可能成功返回 `Total=0`。成功空、回收站存在与精确查询失败是三种状态，不能互相替代，也不能据此说实例从未存在。
 - 回收站实例的 `DescribeDBInstanceNodes` 可能返回 `NodeStatus=InOperation` 的残留节点，且集合可能只含 `Secondary` 或与属性形态不一致。这些记录不证明节点仍在运行、可连接或拓扑完整；不补造 `Primary`，也不把 `NodeNumber` 当当前节点集合。
 - 已删除实例备份使用 `DescribeBackups` 的 `Option.ResultFilter=DeletedInstanceBackupOnly`，此时可省略 `InstanceId`；记录归属在 `instanceInfo`（小写开头），其 `InstanceType` / `StorageSpace` / `NodeNumber` / `DataKeepDays` 是备份内元数据，不能替代属性或节点。
