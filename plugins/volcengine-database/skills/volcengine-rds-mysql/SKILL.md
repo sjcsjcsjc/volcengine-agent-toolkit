@@ -4,7 +4,7 @@ description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节
 license: MIT
 allowed-tools: Bash, Read
 metadata:
-  version: "1.34.0"
+  version: "1.35.0"
   openclaw:
     requires:
       bins:
@@ -29,7 +29,7 @@ metadata:
 2. 禁止 `env`/`printenv`/`set`/无值 `export`/`grep` 环境变量（包括 `env | grep -i "region|ve_|volc"`）。region 未设直接 `export VOLCENGINE_REGION=cn-beijing`（用题面地域）；认证失败只做一次 `ve sts GetCallerIdentity`。
 3. 禁止 `npx`/`npm`、在线安装/下载/缓存/复制 CLI、第三方二进制；禁止 `call_extend_api.py`、`find_api.py`、`volcengine-api`、SDK、手写 HTTP/签名、`--query-keys DummyKey` 等任何辅助脚本或变通。
 4. 禁止 `ve --version`/`ve version`；禁止对写接口发送带值 `--help` 或试探请求；禁止 `--yes`。写接口只允许一次无值 `--help` 用于准备。
-5. 答案、命令回显、落盘/解析打印中不得出现完整邮箱；每条 `ve` 命令输出必须经 `| sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/***/g'` 脱敏后再显示或落盘，禁止直接打印原始 JSON。
+5. 答案、命令回显、落盘/解析打印中不得出现完整邮箱；优先用 jq/python 按字段只替换邮箱形态的值，禁止对整段文本做宽泛 `@` 替换；禁止直接打印含邮箱的原始 JSON。
 6. 同一 Action 最多失败 2 次：第 1 次失败后只允许读一次无值 `--help` 并改一次参数；第 2 次仍失败立即停止该 Action 并写“未取得/缺口”，禁止第 3 次尝试（含位置参数/大小写/别名/`--force`/`--version`/`--body` 变体）。DBW Action 报 `unknown flag` 或 `--help` 列表无该 Action 时一次即停。
 7. 节点级 `ZoneId` 只能来自当轮 `DescribeDBInstanceNodes.Result.NodeInfos[].ZoneId`；未调用该接口不许出现任何节点级可用区，也不许写“来源：DescribeDBInstanceDetail.Nodes”。
 8. 禁止编造或改写来源：RequestId、字段、来源接口逐字来自当轮已落盘回执；`references/*.md` 里的“本轮/本次/实测/见过/历史样本”只用于理解接口，禁止当成本轮结果或数值写入答案。
@@ -61,6 +61,8 @@ metadata:
 | ForceRestart=false | 只表示该参数修改不强制重启；不等于动态生效、无需重启或已生效 |
 | SupportFastChangeParameters | 以当轮回执为准；不能仅凭 ForceRestart=false 断言在线生效 |
 | CheckingCode `[a-b]` / `[0\|100-200000]` | `[a-b]` 闭区间；`[0\|100-200000]` 的 0 与 100~200000 均合法（100001 合法），只有超过上限非法；C 的 [100-200000]：100001 合法、200001 非法；G 的 [100-100000]：100001 非法 |
+| `max_user_connections=0` | 0 合法且表示“不单独限制”（必须回答语义）；不得写待确认，不得写由 max_connections 兜底；`long_query_time` 与 `max_connections` 的 0 不在合法区间 |
+| 模板值 `{MAP(...)}` | 模板 `DefaultValue` 是占位表达式：原始字面值不等于实例数值；按实例规格解析后的有效值可等于实例当前值；回答同时写原始占位与解析值，不得只把占位当实例值 |
 | PublicDownloadEnable | 从 `DescribeBackupPolicy` 读取（不在 Detail.BasicInfo）；与跨地域备份、备份加密、SSL/TDE 是四类不同配置 |
 | 维护窗口 | 只列 DayOfWeek/MaintenanceTime、Switch 起止与 UTC+8 时间段（如次日 06:00-08:59）；时间段相同写“时间段一致”；固定写“时区语义需确认”；不写匹配/不匹配/等于/重叠；星期仅题面明确要求时写 |
 | 周期相同 | 只写逐实例实际差异字段；不写“仍可能不同”的泛化 |
@@ -72,9 +74,10 @@ metadata:
 | 0.0.0.0/0 | 不证明白名单匹配、路由可达或登录成功 |
 | 同 VPC / 同子网 | 不证明白名单匹配、路由可达或数据库可登录 |
 | 终端 ReadOnlyNodeWeight.NodeType=ReadOnly | 路由角色，不是独立只读节点；节点集合只有 Primary/Secondary 时结论为无独立只读节点 |
+| 路由条目/数据库节点/代理节点 | 三类不同对象，不能互相计数或替代：路由条目是终端 ReadOnlyNodeWeight 配置，数据库节点以 `DescribeDBInstanceNodes` 的 NodeType 为准，代理节点是代理层资源；代理 CPU 取代理接口的 CurrentProxyCpuNum，不得用 MinProxyCpuNum 代替 |
 | DelayReplicationTime / SyncDelay | 秒、0=关闭 / 毫秒（不得写成秒或“不是毫秒”）；SyncDelay=0 不等于关闭延迟复制，不写主从实时复制延迟 |
 | NodeDifferentParameters=[] | 只表示该接口无差异项，不得写所有节点当前参数一致或“无漂移” |
-| DescribeReadOnlyNodeDelay 适用范围 | 只写接口帮助/错误原文与实测结果；不写未核验的适用规则 |
+| DescribeReadOnlyNodeDelay 适用范围 | 必填参数与适用节点以当轮 `--help`/错误原文为准；不引用历史 api-map 断言，不写未核验的适用规则 |
 | ReadOnlyNodeWeight[].Weight | 权重值，不是百分比 |
 | PITR 恢复 | 恢复为新实例，不覆盖原实例；单条备份或保留天数不证明任意时间点可恢复；BackupId 只恢复到该备份完成时刻 |
 | 源实例非默认参数 | 需显式传 DBParamGroupId 或恢复后重设（character_set_server/collation_server/long_query_time/open_files_limit/optimizer_switch） |
@@ -129,7 +132,7 @@ metadata:
 - 无回执依据的默认/影响/机制断言一律删除：不写“新增/默认/自动分配/自动带回/不受影响/必须提供/仅影响备份保留期/备份明日到期后自动释放/统计范围不同/资源池不同/随最新 binlog 位点推进/随最新 binlog 位点动态推进/由最早可用全量备份+连续 binlog 共同决定/采样时刻不同/口径不同/仅表示规则范围/域名不复用/生成新终端与地址”。
 - 未调用的 Action 不得断言“未注册/不存在”；只写“未调用/未取得”；不得仅凭 `--help` 未列出判未注册。
 - 跨实例 NodeId 查询必须原样带 `InstanceId` 与 `NodeId` 调用并保留 `InvalidParameter` 原文，不得改成实例级查询替代。
-- 邮箱脱敏：所有 `ve` 输出（含 `DescribeDBInstances`/`DescribeDBInstanceDetail`/`DescribeDBInstanceParameters`/标签）打印或落盘前统一经 `sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/***/g'` 脱敏；答案任何位置（含“脱敏对象”“说明”“脚注”“原值”列）禁止出现完整邮箱，只写 `***` 或 `IAMUser:ID:***`；脱敏值不标“回执原值”。
+- 邮箱脱敏：优先用 jq/python 按字段只替换邮箱形态的值；`sys:tag:createdBy` 等字段只替换邮箱部分并保留 IAMUser/账号ID 前缀；不得对整段输出做宽泛 `sed` 替换，不得改写其他含 `@` 的标签键值（如 `/UVxo_kSn=` 等特殊字符键值必须原样保留）；答案任何位置禁止出现完整邮箱，只写 `***` 或 `IAMUser:ID:***`；脱敏值不标“回执原值”。
 - 输出被截断或只打印部分数组时，必须重新完整落盘并解析后再写；禁止从截断输出或自写脚本推断未打印记录，无法确认写“未取得”。
 - DBW `DescribeNonWhiteSessionList` 用 `--body '{"InstanceIds":["..."]}'` 传参，`unknown flag` 后只读一次帮助并改一次，仍失败即停。
 - RequestId 必须从对应回执逐字复制，一条调用对应一个 RequestId，不得跨调用复用或加注释；NodeId/SpecCode/域名逐字复制并用脚本匹配，禁止手打；未在回执出现的 Total/计数不得写，截断分页只写本页条数，未逐页核对不得写“已完整分页”。
