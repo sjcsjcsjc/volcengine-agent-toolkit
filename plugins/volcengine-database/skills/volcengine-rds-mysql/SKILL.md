@@ -4,7 +4,7 @@ description: 使用 Toolkit ve 管理火山引擎 RDS MySQL。用于实例、节
 license: MIT
 allowed-tools: Bash, Read
 metadata:
-  version: "1.39.0"
+  version: "1.40.0"
   openclaw:
     requires:
       bins:
@@ -133,7 +133,10 @@ metadata:
 - 差值、天数、GiB 换算、分类分布、IP/CIDR 归属用本地脚本计算复核并回读；IP 不属于该 CIDR 写“不在”；规格名/SpecCode 逐字复制，不归纳前缀。
 - 无回执依据的默认/影响/机制断言一律删除：不写“新增/默认/自动分配/自动带回/不受影响/必须提供/仅影响备份保留期/备份明日到期后自动释放/统计范围不同/资源池不同/随最新 binlog 位点推进/随最新 binlog 位点动态推进/每次调用随当前 binlog 位点刷新/随当前 binlog 位点刷新/由最早可用全量备份+连续 binlog 共同决定/采样时刻不同/口径不同/仅表示规则范围/域名不复用/生成新终端与地址”。
 - 未调用的 Action 不得断言“未注册/不存在”；只写“未调用/未取得”；不得仅凭 `--help` 未列出判未注册；未调用接口不得描述其行为、队列或记录形态；未调用维护窗口修改接口不得写“未修改维护窗口”，只写“未调用”。
-- `DescribeRecoverableTime` 的窗口边界不得写“按边界三个时间点均不可恢复”或排除窗口外其他恢复路径；只写窗口内/外与需进一步验证（binlog 连续性/跨地域副本）。
+- `DescribeRecoverableTime`：早于当轮 `EarliestRecoverableTime` 或晚于 `LatestRecoverableTime` 的时间点结论写“不可恢复（窗口外）”，不要只写“待确认”；同时列需进一步验证的证据（binlog 连续性/跨地域副本）；不得写“按边界均不可恢复”或排除窗口外其他恢复路径。
+- `SingleNode` 只有主节点，无备节点；不得写“应有备节点/待确认”。存在负例或错误时不得写“无任何调用返回错误/失败”；`DescribeDBAccounts`/`DescribeDatabases` 等账号级接口不得称为实例级过滤。
+- `PrePaid` 报价必须按实例实际节点数与规格传全部节点（MultiNode 3 节点，不得只传一个 Primary）；报价金额必须与节点数对应。
+- 404 加回收站首页 Total=0 不足以写“已确认不存在”；必须按 `InstanceId` 精确查询或完整分页后才可写不存在，否则写“未取得/待确认”。
 - `Recycled` 与 `InOperation` 并列时必须写明不能证明节点仍在运行或可连接；不得把 `NodeStatus=InOperation` 当作运行态生命周期。
 - 跨实例 NodeId 查询必须原样带 `InstanceId` 与 `NodeId` 调用并保留 `InvalidParameter` 原文，不得改成实例级查询替代。
 - 邮箱脱敏：只匹配完整邮箱形态 `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}`（必须含点号后缀），优先用 jq/python 按字段只替换 `sys:tag:createdBy` 等标签值中的邮箱并保留 IAMUser/账号ID 前缀；不得对整段输出做宽泛 `@` 替换，不得改写其他含 `@` 的标签键值（如 `/UVxo_kSn=`、`Ra1XF@/@...`、`bHn4u@Nx.sAQsErdLL7t` 等特殊字符键值必须原样保留，也不判断其是否为邮箱）；答案任何位置禁止出现完整邮箱，`sys:tag:createdBy` 表格值只写 `IAMUser:ID:***`；脱敏值不标“回执原值”。
