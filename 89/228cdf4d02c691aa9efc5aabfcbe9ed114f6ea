@@ -1,0 +1,18 @@
+plugins/volcengine-database/skills/volcengine-rds-mysql/SKILL.md
+  h_e35746f04f63e9 7,32-33,74-118,127-128,132-133,139,141,150
+skills/specialized/database/volcengine-rds-mysql/SKILL.md
+  h_e35746f04f63e9 7,34-35,76-120,129-130,134-135,141,143,152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "89228cdf4d02c691aa9efc5aabfcbe9ed114f6ea",
+  "prompts": {},
+  "humans": {
+    "h_e35746f04f63e9": {
+      "author": "sunjiachao.st <sunjiachao.st@bytedance.com>"
+    }
+  },
+  "attestation_metadata": {},
+  "remote_transcripts": {}
+}
